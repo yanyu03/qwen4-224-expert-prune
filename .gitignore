@@ -1,0 +1,37 @@
+# 大模型权重与产物（不进 Git）
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.dat
+*.orig
+__pycache__/
+
+# 运行账本与日志
+Usage/
+*.log
+*.log.err
+*.jsonl
+receipts_*.json
+stack-status.json
+
+# 本地配置与密钥
+cloud-gw.env
+.env
+*.bak
+*.bak-*
+*-fault.env
+dsh-gateway.py.bak-*
+
+# 测试残留
+probe-gw.*
+fake_*.py
+fault-gw.*
+
+# 系统与编辑器
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

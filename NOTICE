@@ -1,0 +1,49 @@
+Qwen4-224-Expert-Prime
+Copyright 2026 yanyu03
+
+This product includes software and model weights derived from:
+
+  Qwen4-35B-A3B
+  Copyright 2026 Alibaba Group / Qwen Team
+  Licensed under the Apache License, Version 2.0
+  https://huggingface.co/Qwen/Qwen4-35B-A3B
+
+  Qwen4-35B-A3B-GGUF (quantized distribution)
+  Copyright 2026 Unsloth AI
+  Licensed under the Apache License, Version 2.0
+  https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
+
+Modifications (per Apache License 2.0, Section 4(b)):
+
+  1. Expert pruning: the mixture-of-experts layer expert count was reduced
+     from 256 to 224 on every one of the 40 layers. Experts were selected by
+     imatrix importance scores; the remaining experts, their router rows and
+     their associated tensors were removed, and the GGUF expert-count
+     metadata was rewritten to match (n_expert = 224).
+
+  2. No other architectural change was made: layer count, TopK routing
+     (K = 6), attention, tokenizer, embedding table and KV layout are
+     unmodified from the upstream model.
+
+  3. Additional tooling in this repository (inference gateway, evaluation and
+     benchmarking scripts) is original work by yanyu03 and is released under
+     the Apache License, Version 2.0.
+
+The upstream model card, LICENSE files and download dates are recorded in
+docs/UPSTREAM.md for verification purposes.
+
+This project is not affiliated with, endorsed by, or sponsored by Alibaba
+Group, the Qwen Team, or Unsloth AI. The names "Qwen" and "Unsloth" are used
+only to identify the origin of the derived work, as required by the license.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
