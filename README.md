@@ -18,6 +18,10 @@ tags:
   - 8gb-vram
 ---
 
+[![HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97%20Model-jianghu03%2Fqwen4--35b--a3b--224e-yellow)](https://huggingface.co/jianghu03/qwen4-35b-a3b-224e)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)
+[![GitHub](https://img.shields.io/badge/GitHub-qwen4--224--expert--prune-black)](https://github.com/yanyu03/qwen4-224-expert-prune)
+
 # Qwen4-35B-A3B-224E
 
 > [!Note]
@@ -87,7 +91,8 @@ Qwen4-35B-A3B 的 Q4 量化权重约 30GB，8GB 显存放不下。llama.cpp 一�
 
 ```bash
 # 约 16.5 GB
-hf download <你的HF用户名>/qwen4-35b-a3b-224e --local-dir ./qwen4-224e
+hf download jianghu03/qwen4-35b-a3b-224e qwen4-35b-a3b-224e-UD-IQ4_XS.gguf \
+  --local-dir ./qwen4-224e
 ```
 
 ### 选项二：从上游自行剪枝（可审计）
@@ -167,3 +172,4 @@ llama-server -m ./trunk40-224e.gguf \
     url    = {https://github.com/yanyu03/qwen4-224-expert-prune}
 }
 ```
+
