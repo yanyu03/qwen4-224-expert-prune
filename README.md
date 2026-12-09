@@ -25,6 +25,8 @@ tags:
 
 # Qwen4-35B-A3B-224E
 
+*[English README](README_EN.md)*
+
 > [!Note]
 > 本仓库是 [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) 的**专家剪枝衍生版**：MoE 专家数从 256 裁到 **224**，其余架构不动。
 >
@@ -43,7 +45,7 @@ Qwen4-35B-A3B 的 Q4 量化权重约 30GB，8GB 显存放不下。llama.cpp 一�
 
 ```
 单 token 需跨越 PCIe 的专家字节数 ÷ PCIe 带宽 = decode 上限
-实测 13.3 GB/s ≈ RTX 4060 Ti 的 PCIe 4.0 x16 上限
+实测 13.3 GB/s ≈ 本机 PCIe 4.0 x8 的有效带宽（理论单向 15.75 GB/s）
 ```
 
 减少专家数量，单 token 需要跨越 PCIe 的专家随之减少，专家缓存的命中率上升（实测 decode 阶段命中 87–93%），decode 速度就上来了。
@@ -82,7 +84,7 @@ Qwen4-35B-A3B 的 Q4 量化权重约 30GB，8GB 显存放不下。llama.cpp 一�
 | 专家缓存命中 | — | 87–93% | — |
 | KV 流式读 VRAM 命中 | — | 98.6–98.7% | — |
 
-> 上表数值来自本机单次实测（RTX 4060 Ti 8GB、PCIe 4.0 x16、Strata 0.1.75.2），不是跨硬件通用结论。换卡、换引擎版本都应重测。
+> 上表数值来自本机单次实测（RTX 4060 Laptop 8GB、PCIe 4.0 x8、Strata 0.1.75.2），不是跨硬件通用结论。换卡、换引擎版本都应重测。
 
 **未做完整的 benchmark 跑分对比。** 本仓库不宣称 224E 在 Terminal Bench、FrontierCode 等榜单上的得分；只给出体积、显存、速度三项客观差异，以及主观可用的代码/中文能力（见 `docs/`）。
 
@@ -141,10 +143,10 @@ llama-server -m ./trunk40-224e.gguf \
 
 诚实列出，避免误用：
 
-1. **剪枝按重要性保留，不按功能类别挑选。** 被裁掉的 32 个专家在长尾任务上的影响未做逐项归因，无法保证某类能力不受损。
+1. **剪枝按重要性保留，不按功能类别挑选。**（完整讨论见 [docs/FAQ.md](docs/FAQ.md)） 被裁掉的 32 个专家在长尾任务上的影响未做逐项归因，无法保证某类能力不受损。
 2. **未做多模态回归测试。** 视觉编码器没动，但本仓库没有验证图像/视频输入的输出质量。
 3. **没有官方 benchmark 分数。** 不要拿这个版本声称它等于原版的榜单水平。
-4. **速度结论绑定硬件。** 100 tok/s 是 RTX 4060 Ti 8GB + PCIe 4.0 x16 的数字，换卡须重测。
+4. **速度结论绑定硬件。** 100 tok/s 是 RTX 4060 Laptop 8GB + PCIe 4.0 x8 的数字，换卡须重测。
 5. **TopK 6 会进一步降低能力。** 追求质量请用 TopK 8。
 
 ## 许可与署名
@@ -173,4 +175,6 @@ llama-server -m ./trunk40-224e.gguf \
     url    = {https://github.com/yanyu03/qwen4-224-expert-prune}
 }
 ```
+
+
 
