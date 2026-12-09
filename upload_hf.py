@@ -16,6 +16,10 @@ import os
 import sys
 import time
 
+# 大文件走传统 LFS 而非 xet：实测本机 xet 上传到 135MB 后卡死不动，
+# 禁用后 LFS 通道稳定在 4.5-6 MB/s（2026-12-10 实测）。
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 # 剪枝产物默认在本仓上级目录；也可用 --weight 指定
 WEIGHT = os.environ.get("QWEN4_224E_WEIGHT") or os.path.join(
@@ -99,16 +103,31 @@ def main():
         print("\n[完成] 仅元数据。权重未上传。")
         return
 
-    # 3. 权重（大文件，走分块 + 断点续传）
-    print(f"\n[weight] 开始上传 {human(wsize)}，这一步可能耗时数十分钟到数小时")
-    print(f"[weight] 中断后重跑本脚本会续传，不会从头再来")
+    # 3. 权重（大文件，走 LFS，失败自动重试）
+    print(f"\n[weight] 开始上传 {human(wsize)}，LFS 通道，可能耗时数十分钟")
     t0 = time.time()
-    api.upload_file(
-        path_or_fileobj=weight,
-        path_in_repo=REMOTE_NAME,
-        repo_id=repo_id,
-        commit_message="feat: 上传 224 专家剪枝版权重 (UD-IQ4_XS, 16.51GB)",
-    )
+    last_err = None
+    for attempt in range(1, 4):
+        try:
+            print(f"[weight] 第 {attempt} 次尝试 …", flush=True)
+            api.upload_file(
+                path_or_fileobj=weight,
+                path_in_repo=REMOTE_NAME,
+                repo_id=repo_id,
+                commit_message="feat: 上传 224 专家剪枝版权重 (UD-IQ4_XS, 16.51GB)",
+            )
+            last_err = None
+            break
+        except Exception as e:
+            last_err = e
+            print(f"[weight] 第 {attempt} 次失败: {type(e).__name__}: {str(e)[:160]}", flush=True)
+            if attempt < 3:
+                print(f"[weight] 30 秒后重试（已传分块通常会被复用）", flush=True)
+                time.sleep(30)
+    if last_err is not None:
+        print(f"\n[失败] 三次尝试都未完成: {last_err}")
+        print("       重跑本脚本会继续，已完成的分块不会重传。")
+        sys.exit(2)
     dur = time.time() - t0
     mbps = (wsize / (1024 * 1024)) / dur if dur > 0 else 0
     print(f"[weight] 完成，用时 {dur/60:.1f} 分钟，平均 {mbps:.2f} MB/s")

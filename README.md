@@ -21,6 +21,7 @@ tags:
 [![HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97%20Model-jianghu03%2Fqwen4--35b--a3b--224e-yellow)](https://huggingface.co/jianghu03/qwen4-35b-a3b-224e)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)
 [![GitHub](https://img.shields.io/badge/GitHub-qwen4--224--expert--prune-black)](https://github.com/yanyu03/qwen4-224-expert-prune)
+[![Weights](https://img.shields.io/badge/Weights-16.51%20GiB%20%C2%B7%20UD--IQ4__XS-green)](https://huggingface.co/jianghu03/qwen4-35b-a3b-224e/tree/main)
 
 # Qwen4-35B-A3B-224E
 
