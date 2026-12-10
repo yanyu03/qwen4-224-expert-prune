@@ -1,0 +1,627 @@
+{
+ "summary": {
+  "tag": "e224_think",
+  "tasks": 60,
+  "passed": 45,
+  "pass_at_1": 75.0,
+  "duration_s": 221.1,
+  "avg_ms": 3605.7,
+  "fail_breakdown": {
+   "TypeError: unsupported operand type(s) for -: 'NoneType' and 'float'": 1,
+   "assert": 5,
+   "syntax": 5,
+   "TypeError: must be real number, not NoneType": 1,
+   "TypeError: 'NoneType' object is not iterable": 1,
+   "AttributeError: module 'doctest' has no attribute 'test'. Did you mean: '_test'?": 1,
+   "ModuleNotFoundError: No module named 'dotest'": 1
+  },
+  "engine": "127.0.0.1:8099",
+  "settings": {
+   "temperature": 0.0,
+   "enable_thinking": true,
+   "max_tokens": 512
+  }
+ },
+ "detail": [
+  {
+   "task_id": "HumanEval/0",
+   "ok": true,
+   "reason": "",
+   "ms": 5426.6,
+   "out_tokens": 449,
+   "finish": "stop",
+   "code_len": 1112,
+   "code": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    if not numbers or len(numbers) < 2:\n        return False\n\n    sorted_numbers = sorted(numbers)\n    for i in range(len(sorted_numbers) - 1):\n        if sorted_numbers[i + 1] - sorted_numbers[i] < threshold:\n            return True\n    return False\n\n\nif __name__ == \"__main__\":\n    import doctest\n\n    doctest.testmod()\n\n    print(has_close_elements([1.0, 2.0, 3.0], 0.5))            # False\n    print(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True\n    print(has_close_elements([1.0, 2.0, 5.4, 4.0, 3.1, 4.1], 0.3))  # True\n    print(has_close_elements([1.0, 2.0, 5.4, 0.7, 4.1, 4.0], 0.1))  # False\n    print(has_close_elements([], 0.5))                          # False\n    print(has_close_elements([1.0], 0.5))                       # False\n"
+  },
+  {
+   "task_id": "HumanEval/1",
+   "ok": true,
+   "reason": "",
+   "ms": 4503.4,
+   "out_tokens": 448,
+   "finish": "stop",
+   "code_len": 1336,
+   "code": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n    groups: List[str] = []\n    current: List[str] = []\n    depth = 0\n\n    for char in paren_string:\n        if char == '(':\n            depth += 1\n            current.append(char)\n        elif char == ')':\n            if depth == 0:\n                raise ValueError(\"Unbalanced parentheses: unexpected ')'\")\n            depth -= 1\n            current.append(char)\n            if depth == 0:\n                groups.append(''.join(current))\n                current = []\n        elif char.isspace():\n            continue\n        else:\n            raise ValueError(f\"Invalid character in input: {char!r}\")\n\n    if depth != 0:\n        raise ValueError(\"Unbalanced parentheses: missing ')'\")\n\n    return groups\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(separate_paren_groups('( ) (( )) (( )( ))'))\n"
+  },
+  {
+   "task_id": "HumanEval/2",
+   "ok": true,
+   "reason": "",
+   "ms": 2671.8,
+   "out_tokens": 243,
+   "finish": "stop",
+   "code_len": 522,
+   "code": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    return number - int(number)\n\n\nif __name__ == \"__main__\":\n    print(truncate_number(3.5))      # 0.5\n    print(truncate_number(1.33))     # 0.33\n    print(truncate_number(123.456))  # 0.456\n"
+  },
+  {
+   "task_id": "HumanEval/3",
+   "ok": true,
+   "reason": "",
+   "ms": 2041.2,
+   "out_tokens": 216,
+   "finish": "stop",
+   "code_len": 717,
+   "code": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of account fallls below zero, and\n    at that point function should return True. Otherwise it should return False.\n    >>> below_zero([1, 2, 3])\n    False\n    >>> below_zero([1, 2, -4, 5])\n    True\n    \"\"\"\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(below_zero([1, 2, 3]))\n    print(below_zero([1, 2, -4, 5]))\n"
+  },
+  {
+   "task_id": "HumanEval/4",
+   "ok": false,
+   "reason": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'float'",
+   "ms": 5331.6,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 581,
+   "code": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    if not numbers:\n        raise ValueError(\"mean_absolute_deviation() requires a non-empty list of numbers.\")\n\n    mean = sum(numbers) / len(numbers)"
+  },
+  {
+   "task_id": "HumanEval/5",
+   "ok": true,
+   "reason": "",
+   "ms": 3683.7,
+   "out_tokens": 361,
+   "finish": "stop",
+   "code_len": 696,
+   "code": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    if not numbers:\n        return []\n\n    result: List[int] = [numbers[0]]\n    for num in numbers[1:]:\n        result.append(delimeter)\n        result.append(num)\n    return result\n\n\nif __name__ == \"__main__\":\n    import doctest\n\n    doctest.testmod(verbose=False)\n\n    print(intersperse([], 4))\n    print(intersperse([1, 2, 3], 4))\n    print(intersperse([5], 0))\n    print(intersperse([1, 2, 3, 4, 5], -1))\n"
+  },
+  {
+   "task_id": "HumanEval/6",
+   "ok": true,
+   "reason": "",
+   "ms": 4281.5,
+   "out_tokens": 473,
+   "finish": "stop",
+   "code_len": 1162,
+   "code": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n    result: List[int] = []\n    for group in paren_string.split():\n        current_depth = 0\n        max_depth = 0\n        for char in group:\n            if char == '(':\n                current_depth += 1\n                if current_depth > max_depth:\n                    max_depth = current_depth\n            elif char == ')':\n                current_depth -= 1\n        result.append(max_depth)\n    return result\n\n\nif __name__ == \"__main__\":\n    print(parse_nested_parens('(()()) ((())) () ((())()())'))  # [2, 3, 1, 3]\n    print(parse_nested_parens('(h)'))                        # [1]\n    print(parse_nested_parens('() (xx)'))                    # [1, 1]\n    print(parse_nested_parens('() ((xxx))'))                 # [1, 2]\n"
+  },
+  {
+   "task_id": "HumanEval/7",
+   "ok": true,
+   "reason": "",
+   "ms": 3004.8,
+   "out_tokens": 271,
+   "finish": "stop",
+   "code_len": 691,
+   "code": "from typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [string for string in strings if substring in string]\n\n\nif __name__ == \"__main__\":\n    import doctest\n\n    doctest.testmod()\n    print(filter_by_substring([], 'a'))\n    print(filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a'))\n    print(filter_by_substring(['python', 'list', 'flask'], 'l'))\n    print(filter_by_substring(['abc', 'bcd'], ''))\n"
+  },
+  {
+   "task_id": "HumanEval/8",
+   "ok": true,
+   "reason": "",
+   "ms": 2063.4,
+   "out_tokens": 207,
+   "finish": "stop",
+   "code_len": 641,
+   "code": "from typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    total = 0\n    product = 1\n    for number in numbers:\n        total += number\n        product *= number\n    return (total, product)\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(sum_product([]))\n    print(sum_product([1, 2, 3, 4]))\n"
+  },
+  {
+   "task_id": "HumanEval/9",
+   "ok": true,
+   "reason": "",
+   "ms": 2368.8,
+   "out_tokens": 226,
+   "finish": "stop",
+   "code_len": 678,
+   "code": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    result: List[int] = []\n    current_max = None\n    for number in numbers:\n        if current_max is None or number > current_max:\n            current_max = number\n        result.append(current_max)\n    return result\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(rolling_max([1, 2, 3, 2, 3, 4, 2]))\n    print(rolling_max([]))\n    print(rolling_max([5]))\n"
+  },
+  {
+   "task_id": "HumanEval/10",
+   "ok": false,
+   "reason": "assert",
+   "ms": 6055.1,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 0,
+   "code": ""
+  },
+  {
+   "task_id": "HumanEval/11",
+   "ok": true,
+   "reason": "",
+   "ms": 1395.1,
+   "out_tokens": 117,
+   "finish": "stop",
+   "code_len": 324,
+   "code": "from typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    return ''.join('1' if x != y else '0' for x, y in zip(a, b))\n"
+  },
+  {
+   "task_id": "HumanEval/12",
+   "ok": true,
+   "reason": "",
+   "ms": 2441.7,
+   "out_tokens": 241,
+   "finish": "stop",
+   "code_len": 753,
+   "code": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'a'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:\n        return None\n    result = strings[0]\n    for s in strings[1:]:\n        if len(s) > len(result):\n            result = s\n    return result\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(longest([]))\n    print(longest(['a', 'b', 'c']))\n    print(longest(['a', 'bb', 'ccc']))\n    print(longest(['a', 'bb', 'cc', 'ddd']))\n"
+  },
+  {
+   "task_id": "HumanEval/13",
+   "ok": true,
+   "reason": "",
+   "ms": 1875.7,
+   "out_tokens": 166,
+   "finish": "stop",
+   "code_len": 445,
+   "code": "def greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    >>> greatest_common_divisor(3, 5)\n    1\n    >>> greatest_common_divisor(25, 15)\n    5\n    \"\"\"\n    a, b = abs(a), abs(b)\n    while b:\n        a, b = b, a % b\n    return a\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(greatest_common_divisor(3, 5))\n    print(greatest_common_divisor(25, 15))\n"
+  },
+  {
+   "task_id": "HumanEval/14",
+   "ok": true,
+   "reason": "",
+   "ms": 3457.8,
+   "out_tokens": 290,
+   "finish": "stop",
+   "code_len": 522,
+   "code": "from typing import List\n\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    return [string[:i] for i in range(1, len(string) + 1)]\n\n\nif __name__ == \"__main__\":\n    import doctest\n\n    doctest.testmod()\n    print(all_prefixes(\"abc\"))      # ['a', 'ab', 'abc']\n    print(all_prefixes(\"\"))         # []\n    print(all_prefixes(\"python\"))   # ['p', 'py', 'yth'...] -> prefixes of 'python'\n"
+  },
+  {
+   "task_id": "HumanEval/15",
+   "ok": true,
+   "reason": "",
+   "ms": 2472.3,
+   "out_tokens": 206,
+   "finish": "stop",
+   "code_len": 499,
+   "code": "def string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    if n < 0:\n        return ''\n    return ' '.join(str(i) for i in range(n + 1))\n\n\nif __name__ == '__main__':\n    import doctest\n    dotest = doctest.testmod()\n    print(string_sequence(0))\n    print(string_sequence(5))\n    print(string_sequence(3))\n    print(string_sequence(-1))\n"
+  },
+  {
+   "task_id": "HumanEval/16",
+   "ok": true,
+   "reason": "",
+   "ms": 2867.9,
+   "out_tokens": 251,
+   "finish": "stop",
+   "code_len": 459,
+   "code": "def count_distinct_characters(string: str) -> int:\n    \"\"\" Given a string, find out how many distinct characters (regardless of case) does it consist of\n    >>> count_distinct_characters('xyzXYZ')\n    3\n    >>> count_distinct_characters('Jerry')\n    4\n    \"\"\"\n    return len(set(string.lower()))\n\n\nif __name__ == '__main__':\n    import doctest\n    doctest.testmod()\n    print(count_distinct_characters('xyzXYZ'))\n    print(count_distinct_characters('Jerry'))\n"
+  },
+  {
+   "task_id": "HumanEval/17",
+   "ok": true,
+   "reason": "",
+   "ms": 3714.9,
+   "out_tokens": 387,
+   "finish": "stop",
+   "code_len": 794,
+   "code": "from typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n\n    >>> parse_music('o o| .| o| o| .| .| .| .| o o')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n    \"\"\"\n    notes = {'o': 4, 'o|': 2, '.|': 1}\n    return [notes[token] for token in music_string.split() if token in notes]\n\n\nif __name__ == '__main__':\n    print(parse_music('o o| .| o| o| .| .| .| .| o o'))\n    print(parse_music(''))\n    print(parse_music('o|o|.'))\n"
+  },
+  {
+   "task_id": "HumanEval/18",
+   "ok": false,
+   "reason": "syntax",
+   "ms": 6385.2,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 418,
+   "code": "def how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlaping cases.\n    >>> how_many_times('', 'a')\n    0\n    >>> how_many_times('aaa', 'a')\n    3\n    >>> how_many_times('aaaa', 'aa')\n    3\n    \"\"\"\n    if not substring:\n        return 0\n\n    count = 0\n    length = len(substring)\n    for i in range(len(string) - length + 1"
+  },
+  {
+   "task_id": "HumanEval/19",
+   "ok": true,
+   "reason": "",
+   "ms": 2492.1,
+   "out_tokens": 242,
+   "finish": "stop",
+   "code_len": 814,
+   "code": "from typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    order = ['zero', 'one', 'two', 'three', 'four',\n             'five', 'six', 'seven', 'eight', 'nine']\n    if not numbers:\n        return numbers\n    words = numbers.split()\n    words.sort(key=lambda w: order.index(w))\n    return ' '.join(words)\n\n\nif __name__ == '__main__':\n    print(sort_numbers('three one five'))\n    print(sort_numbers('five four three two one'))\n    print(sort_numbers(''))\n    print(sort_numbers('nine'))\n"
+  },
+  {
+   "task_id": "HumanEval/20",
+   "ok": true,
+   "reason": "",
+   "ms": 4880.1,
+   "out_tokens": 500,
+   "finish": "stop",
+   "code_len": 1288,
+   "code": "from typing import List, Tuple\n\n\ndef find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    \"\"\" From a supplied list of numbers (of length at least two) select and return two that are the closest to each\n    other and return them in order (smaller number, larger number).\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2])\n    (2.0, 2.2)\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0])\n    (2.0, 2.0)\n    \"\"\"\n    if len(numbers) < 2:\n        raise ValueError(\"List must contain at least two numbers\")\n\n    sorted_numbers = sorted(numbers)\n\n    best_first, best_second = sorted_numbers[0], sorted_numbers[1]\n    min_difference = abs(best_second - best_first)\n\n    for i in range(2, len(sorted_numbers)):\n        difference = abs(sorted_numbers[i] - sorted_numbers[i - 1])\n        if difference < min_difference:\n            min_difference = difference\n            best_first = sorted_numbers[i - 1]\n            best_second = sorted_numbers[i]\n\n    return (best_first, best_second)\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2]))\n    print(find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0]))\n    print(find_closest_elements([4.0, 9.0, 1.0, 3.5, 12.0, 8.0]))\n"
+  },
+  {
+   "task_id": "HumanEval/21",
+   "ok": true,
+   "reason": "",
+   "ms": 2676.0,
+   "out_tokens": 292,
+   "finish": "stop",
+   "code_len": 773,
+   "code": "from typing import List\n\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    \"\"\" Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    \"\"\"\n    min_value = min(numbers)\n    max_value = max(numbers)\n    span = max_value - min_value\n    if span == 0:\n        return [0.0 for _ in numbers]\n    return [(number - min_value) / span for number in numbers]\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0]))\n    print(rescale_to_unit([5.0, 5.0]))\n    print(rescale_to_unit([-3.0, 0.0, 3.0, 6.0]))\n"
+  },
+  {
+   "task_id": "HumanEval/22",
+   "ok": true,
+   "reason": "",
+   "ms": 2899.7,
+   "out_tokens": 263,
+   "finish": "stop",
+   "code_len": 484,
+   "code": "from typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers\n    >>> filter_integers(['a', 3.14, 5])\n    [5]\n    >>> filter_integers([1, 2, 3, 'abc', {}, []])\n    [1, 2, 3]\n    \"\"\"\n    return [i for i in values if type(i) == int]\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(filter_integers(['a', 3.14, 5]))\n    print(filter_integers([1, 2, 3, 'abc', {}, []]))\n"
+  },
+  {
+   "task_id": "HumanEval/23",
+   "ok": true,
+   "reason": "",
+   "ms": 1654.7,
+   "out_tokens": 127,
+   "finish": "stop",
+   "code_len": 325,
+   "code": "def strlen(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n    \"\"\"\n    return len(string)\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(strlen(''))      # 0\n    print(strlen('abc'))   # 3\n    print(strlen('hello world'))  # 11\n"
+  },
+  {
+   "task_id": "HumanEval/24",
+   "ok": true,
+   "reason": "",
+   "ms": 5175.2,
+   "out_tokens": 464,
+   "finish": "stop",
+   "code_len": 293,
+   "code": "def largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> largest_divisor(15)\n    5\n    \"\"\"\n    if n <= 0:\n        return 0\n    for i in range(n - 1, 0, -1):\n        if n % i == 0:\n            return i\n    return 1\n"
+  },
+  {
+   "task_id": "HumanEval/25",
+   "ok": true,
+   "reason": "",
+   "ms": 3676.1,
+   "out_tokens": 355,
+   "finish": "stop",
+   "code_len": 1043,
+   "code": "from typing import List\n\n\ndef factorize(n: int) -> List[int]:\n    \"\"\" Return list of prime factors of given integer in the order from smallest to largest.\n    Each of the factors should be listed number of times corresponding to how many times it appeares in factorization.\n    Input number should be equal to the product of all factors\n    >>> factorize(8)\n    [2, 2, 2]\n    >>> factorize(25)\n    [5, 5]\n    >>> factorize(70)\n    [2, 5, 7]\n    \"\"\"\n    factors: List[int] = []\n    if n <= 1:\n        return factors\n\n    n = abs(n)\n\n    while n % 2 == 0:\n        factors.append(2)\n        n //= 2\n\n    divisor = 3\n    while divisor * divisor <= n:\n        if n % divisor == 0:\n            factors.append(divisor)\n            n //= divisor\n        else:\n            divisor += 2\n\n    if n > 1:\n        factors.append(n)\n\n    return factors\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(factorize(8))\n    print(factorize(25))\n    print(factorize(70))\n    print(factorize(1))\n    print(factorize(99999999999991))\n"
+  },
+  {
+   "task_id": "HumanEval/26",
+   "ok": true,
+   "reason": "",
+   "ms": 3007.5,
+   "out_tokens": 297,
+   "finish": "stop",
+   "code_len": 626,
+   "code": "from typing import List\nfrom collections import Counter\n\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    \"\"\" From a list of integers, remove all elements that occur more than once.\n    Keep order of elements left the same as in the input.\n    >>> remove_duplicates([1, 2, 3, 2, 4])\n    [1, 3, 4]\n    \"\"\"\n    counts = Counter(numbers)\n    return [n for n in numbers if counts[n] == 1]\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(remove_duplicates([1, 2, 3, 2, 4]))\n    print(remove_duplicates([1, 2, 3]))\n    print(remove_duplicates([1, 1, 1]))\n    print(remove_duplicates([]))\n"
+  },
+  {
+   "task_id": "HumanEval/27",
+   "ok": true,
+   "reason": "",
+   "ms": 2622.9,
+   "out_tokens": 248,
+   "finish": "stop",
+   "code_len": 426,
+   "code": "def flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    return string.swapcase()\n\n\nif __name__ == '__main__':\n    import doctest\n    doctest.testmod()\n    print(flip_case('Hello'))          # hELLO\n    print(flip_case('The Catcher'))   # tHE cATCHER\n    print(flip_case('123abcDEF!'))    # 123ABCdef!\n"
+  },
+  {
+   "task_id": "HumanEval/28",
+   "ok": true,
+   "reason": "",
+   "ms": 1373.0,
+   "out_tokens": 117,
+   "finish": "stop",
+   "code_len": 378,
+   "code": "from typing import List\n\n\ndef concatenate(strings: List[str]) -> str:\n    \"\"\" Concatenate list of strings into a single string\n    >>> concatenate([])\n    ''\n    >>> concatenate(['a', 'b', 'c'])\n    'abc'\n    \"\"\"\n    return ''.join(strings)\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(concatenate([]))\n    print(concatenate(['a', 'b', 'c']))\n"
+  },
+  {
+   "task_id": "HumanEval/29",
+   "ok": true,
+   "reason": "",
+   "ms": 1688.0,
+   "out_tokens": 165,
+   "finish": "stop",
+   "code_len": 540,
+   "code": "from typing import List\n\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that start with a given prefix.\n    >>> filter_by_prefix([], 'a')\n    []\n    >>> filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a')\n    ['abc', 'array']\n    \"\"\"\n    return [s for s in strings if s.startswith(prefix)]\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(filter_by_prefix([], 'a'))\n    print(filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a'))\n"
+  },
+  {
+   "task_id": "HumanEval/30",
+   "ok": false,
+   "reason": "syntax",
+   "ms": 4738.3,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 19,
+   "code": "def get_positive(l:"
+  },
+  {
+   "task_id": "HumanEval/31",
+   "ok": false,
+   "reason": "assert",
+   "ms": 5079.7,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 0,
+   "code": ""
+  },
+  {
+   "task_id": "HumanEval/32",
+   "ok": false,
+   "reason": "TypeError: must be real number, not NoneType",
+   "ms": 6376.4,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 0,
+   "code": ""
+  },
+  {
+   "task_id": "HumanEval/33",
+   "ok": false,
+   "reason": "TypeError: 'NoneType' object is not iterable",
+   "ms": 6197.0,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 0,
+   "code": ""
+  },
+  {
+   "task_id": "HumanEval/34",
+   "ok": true,
+   "reason": "",
+   "ms": 1620.3,
+   "out_tokens": 146,
+   "finish": "stop",
+   "code_len": 292,
+   "code": "def unique(l: list):\n    \"\"\"Return sorted unique elements in a list\n    >>> unique([5, 3, 5, 2, 3, 3, 9, 0, 123])\n    [0, 2, 3, 5, 9, 123]\n    \"\"\"\n    return sorted(set(l))\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(unique([5, 3, 5, 2, 3, 3, 9, 0, 123]))\n"
+  },
+  {
+   "task_id": "HumanEval/35",
+   "ok": true,
+   "reason": "",
+   "ms": 2307.3,
+   "out_tokens": 226,
+   "finish": "stop",
+   "code_len": 403,
+   "code": "def max_element(l: list):\n    \"\"\"Return maximum element in the list.\n    >>> max_element([1, 2, 3])\n    3\n    >>> max_element([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    123\n    \"\"\"\n    if not l:\n        return None\n    return max(l)\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(max_element([1, 2, 3]))\n    print(max_element([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10]))\n"
+  },
+  {
+   "task_id": "HumanEval/36",
+   "ok": false,
+   "reason": "AttributeError: module 'doctest' has no attribute 'test'. Did you mean: '_test'?",
+   "ms": 5308.8,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 422,
+   "code": "def fizz_buzz(n: int):\n    \"\"\"Return the number of times the digit 7 appears in integers less than n which are divisible by 11 or 13.\n    >>> fizz_buzz(50)\n    0\n    >>> fizz_buzz(78)\n    2\n    >>> fizz_buzz(79)\n    3\n    \"\"\"\n    total = 0\n    for i in range(n):\n        if i % 11 == 0 or i % 13 == 0:\n            total += str(i).count('7')\n    return total\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.test"
+  },
+  {
+   "task_id": "HumanEval/37",
+   "ok": true,
+   "reason": "",
+   "ms": 2266.8,
+   "out_tokens": 225,
+   "finish": "stop",
+   "code_len": 604,
+   "code": "def sort_even(l: list):\n    \"\"\"This function takes a list l and returns a list l' such that\n    l' is identical to l in the odd indicies, while its values at the even indicies are equal\n    to the values of the even indicies of l, but sorted.\n    >>> sort_even([1, 2, 3])\n    [1, 2, 3]\n    >>> sort_even([5, 6, 3, 4])\n    [3, 6, 5, 4]\n    \"\"\"\n    result = l[:]\n    even_values = [result[i] for i in range(len(result)) if i % 2 == 0]\n    even_values.sort()\n    idx = 0\n    for i in range(len(result)):\n        if i % 2 == 0:\n            result[i] = even_values[idx]\n            idx += 1\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/38",
+   "ok": true,
+   "reason": "",
+   "ms": 4666.5,
+   "out_tokens": 488,
+   "finish": "stop",
+   "code_len": 1092,
+   "code": "def encode_cyclic(s: str):\n    \"\"\"\n    returns encoded string by cycling groups of three characters.\n    \"\"\"\n    # split string to groups. Each of length 3.\n    groups = [s[(3 * i):min((3 * i + 3), len(s))] for i in range((len(s) + 2) // 3)]\n    # cycle elements in each group. Unless group has fewer elements than 3.\n    groups = [(group[1:] + group[0]) if len(group) == 3 else group for group in groups]\n    return \"\".join(groups)\n\n\ndef decode_cyclic(s: str):\n    \"\"\"\n    takes as input string encoded with encode_cyclic function. Returns decoded string.\n    \"\"\"\n    # split string to groups. Each of length 3.\n    groups = [s[(3 * i):min((3 * i + 3), len(s))] for i in range((len(s) + 2) // 3)]\n    # cycle elements in each group. Unless group has fewer elements than 3.\n    groups = [(group[-1] + group[:-1]) if len(group) == 3 else group for group in groups]\n    return \"\".join(groups)\n\n\nif __name__ == \"__main__\":\n    test = \"It's Its Wonderful Day in NYC\"\n    encoded = encode_cyclic(test)\n    print(encoded)\n    print(decode_cyclic(encoded))\n    assert decode_cyclic(encoded) == test\n"
+  },
+  {
+   "task_id": "HumanEval/39",
+   "ok": false,
+   "reason": "assert",
+   "ms": 5652.8,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 0,
+   "code": ""
+  },
+  {
+   "task_id": "HumanEval/40",
+   "ok": true,
+   "reason": "",
+   "ms": 4702.0,
+   "out_tokens": 448,
+   "finish": "stop",
+   "code_len": 696,
+   "code": "from itertools import combinations\n\n\ndef triples_sum_to_zero(l: list):\n    \"\"\"\n    triples_sum_to_zero takes a list of integers as an input.\n    it returns True if there are three distinct elements in the list that\n    sum to zero, and False otherwise.\n\n    >>> triples_sum_to_zero([1, 3, 5, 0])\n    False\n    >>> triples_sum_to_zero([1, 3, -2, 1])\n    True\n    >>> triples_sum_to_zero([1, 2, 3, 7])\n    False\n    >>> triples_sum_to_zero([2, 4, -5, 3, 9, 7])\n    True\n    >>> triples_sum_to_zero([1])\n    False\n    \"\"\"\n    for a, b, c in combinations(l, 3):\n        if a + b + c == 0:\n            return True\n    return False\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n"
+  },
+  {
+   "task_id": "HumanEval/41",
+   "ok": true,
+   "reason": "",
+   "ms": 5831.5,
+   "out_tokens": 507,
+   "finish": "stop",
+   "code_len": 1411,
+   "code": "def car_race_collision(n: int):\n    \"\"\"\n    Imagine a road that's a perfectly straight infinitely long line.\n    n cars are driving left to right;  simultaneously, a different set of n cars\n    are driving right to left.   The two sets of cars start out being very far from\n    each other.  All cars move in the same speed.  Two cars are said to collide\n    when a car that's moving left to right hits a car that's moving right to left.\n    However, the cars are infinitely sturdy and strong; as a result, they continue moving\n    in their trajectory as if they did not collide.\n\n    This function outputs the number of such collisions.\n\n    Reasoning:\n    Every car driving left-to-right will meet every car driving right-to-left exactly\n    once (they travel in opposite directions along the same straight line, so each\n    left-to-right car crosses each right-to-left car at exactly one moment).\n    Collisions are counted per ordered pair of cars from different sets, and the cars\n    are indistinguishable in terms of the collision count, so the total is:\n\n        collisions = n * n = n ** 2\n\n    Examples:\n        car_race_collision(3)  # 9\n        car_race_collision(5)  # 25\n        car_race_collision(1)  # 1\n        car_race_collision(0)  # 0\n    \"\"\"\n    return n * n\n\n\nif __name__ == \"__main__\":\n    # simple sanity checks / demo\n    for i in range(6):\n        print(i, \"->\", car_race_collision(i))\n"
+  },
+  {
+   "task_id": "HumanEval/42",
+   "ok": false,
+   "reason": "assert",
+   "ms": 2397.2,
+   "out_tokens": 243,
+   "finish": "stop",
+   "code_len": 0,
+   "code": ""
+  },
+  {
+   "task_id": "HumanEval/43",
+   "ok": false,
+   "reason": "syntax",
+   "ms": 5506.3,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 717,
+   "code": "def pairs_sum_to_zero(l):\n    \"\"\"\n    pairs_sum_to_zero takes a list of integers as an input.\n    it returns True if there are two distinct elements in the list that\n    sum to zero, and False otherwise.\n    >>> pairs_sum_to_zero([1, 3, 5, 0])\n    False\n    >>> pairs_sum_to_zero([1, 3, -2, 1])\n    False\n    >>> pairs_sum_to_zero([1, 2, 3, 7])\n    False\n    >>> pairs_sum_to_zero([2, 4, -5, 3, 5, 7])\n    True\n    >>> pairs_sum_to_zero([1])\n    False\n    \"\"\"\n    n = len(l)\n    for i in range(n):\n        for j in range(i + 1, n):\n            if l[i] + l[j] == 0:\n                return True\n    return False\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(pairs_sum_to_zero([1, 3, 5,"
+  },
+  {
+   "task_id": "HumanEval/44",
+   "ok": true,
+   "reason": "",
+   "ms": 4164.6,
+   "out_tokens": 400,
+   "finish": "stop",
+   "code_len": 803,
+   "code": "def change_base(x: int, base: int):\n    \"\"\"Change numerical base of input number x to base.\n    return string representation after the conversion.\n    base numbers are less than 10.\n    >>> change_base(8, 3)\n    '22'\n    >>> change_base(8, 2)\n    '1000'\n    >>> change_base(7, 2)\n    '111'\n    \"\"\"\n    if x == 0:\n        return '0'\n\n    negative = x < 0\n    n = abs(x)\n\n    digits = []\n    while n > 0:\n        digits.append(str(n % base))\n        n //= base\n\n    result = ''.join(reversed(digits))\n    return '-' + result if negative else result\n\n\nif __name__ == '__main__':\n    import doctest\n    doctest.testmod()\n\n    print(change_base(8, 3))   # 22\n    print(change_base(8, 2))   # 1000\n    print(change_base(7, 2))   # 111\n    print(change_base(0, 5))   # 0\n    print(change_base(-8, 2))  # -1000\n"
+  },
+  {
+   "task_id": "HumanEval/45",
+   "ok": true,
+   "reason": "",
+   "ms": 1641.6,
+   "out_tokens": 130,
+   "finish": "stop",
+   "code_len": 258,
+   "code": "def triangle_area(a, h):\n    \"\"\"Given length of a side and high return area for a triangle.\n    >>> triangle_area(5, 3)\n    7.5\n    \"\"\"\n    return a * h / 2\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(triangle_area(5, 3))\n"
+  },
+  {
+   "task_id": "HumanEval/46",
+   "ok": true,
+   "reason": "",
+   "ms": 4871.2,
+   "out_tokens": 453,
+   "finish": "stop",
+   "code_len": 604,
+   "code": "def fib4(n: int):\n    \"\"\"The Fib4 number sequence is a sequence similar to the Fibbonacci sequnece that's defined as follows:\n    fib4(0) -> 0\n    fib4(1) -> 0\n    fib4(2) -> 2\n    fib4(3) -> 0\n    fib4(n) -> fib4(n-1) + fib4(n-2) + fib4(n-3) + fib4(n-4).\n    \"\"\"\n    base = [0, 0, 2, 0]\n    if n < len(base):\n        return base[n]\n\n    # keep the last four values: (n-4, n-3, n-2, n-1)\n    a, b, c, d = base\n    for _ in range(4, n + 1):\n        a, b, c, d = b, c, d, a + b + c + d\n    return d\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(fib4(5), fib4(6), fib4(7))\n"
+  },
+  {
+   "task_id": "HumanEval/47",
+   "ok": false,
+   "reason": "assert",
+   "ms": 6399.2,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 0,
+   "code": ""
+  },
+  {
+   "task_id": "HumanEval/48",
+   "ok": true,
+   "reason": "",
+   "ms": 1741.0,
+   "out_tokens": 143,
+   "finish": "stop",
+   "code_len": 431,
+   "code": "def is_palindrome(text: str):\n    \"\"\"\n    Checks if given string is a palindrome\n    >>> is_palindrome('')\n    True\n    >>> is_palindrome('aba')\n    True\n    >>> is_palindrome('aaaaa')\n    True\n    >>> is_palindrome('zbcd')\n    False\n    \"\"\"\n    return text == text[::-1]\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(is_palindrome('racecar'))  # True\n    print(is_palindrome('hello'))    # False\n"
+  },
+  {
+   "task_id": "HumanEval/49",
+   "ok": true,
+   "reason": "",
+   "ms": 2238.8,
+   "out_tokens": 209,
+   "finish": "stop",
+   "code_len": 316,
+   "code": "def modp(n: int, p: int):\n    \"\"\"Return 2^n modulo p (be aware of numerics).\n    >>> modp(3, 5)\n    3\n    >>> modp(1101, 101)\n    2\n    >>> modp(0, 101)\n    1\n    >>> modp(3, 11)\n    8\n    >>> modp(100, 101)\n    1\n    \"\"\"\n    return pow(2, n, p)\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n"
+  },
+  {
+   "task_id": "HumanEval/50",
+   "ok": true,
+   "reason": "",
+   "ms": 4000.8,
+   "out_tokens": 431,
+   "finish": "stop",
+   "code_len": 683,
+   "code": "def encode_shift(s: str):\n    \"\"\"\n    returns encoded string by shifting every character by 5 in the alphabet.\n    \"\"\"\n    return \"\".join([chr(((ord(ch) + 5 - ord(\"a\")) % 26) + ord(\"a\")) for ch in s])\n\n\ndef decode_shift(s: str):\n    \"\"\"\n    takes as input string encoded with encode_shift function. Returns decoded string.\n    \"\"\"\n    return \"\".join([chr(((ord(ch) - 5 - ord(\"a\")) % 26) + ord(\"a\")) for ch in s])\n\n\nif __name__ == \"__main__\":\n    test = \"thequickbrownfox\"\n    encoded = encode_shift(test)\n    decoded = decode_shift(encoded)\n\n    print(\"original :\", test)\n    print(\"encoded  :\", encoded)\n    print(\"decoded  :\", decoded)\n    print(\"round trip ok:\", decoded == test)\n"
+  },
+  {
+   "task_id": "HumanEval/51",
+   "ok": false,
+   "reason": "ModuleNotFoundError: No module named 'dotest'",
+   "ms": 3171.8,
+   "out_tokens": 286,
+   "finish": "stop",
+   "code_len": 511,
+   "code": "def remove_vowels(text):\n    \"\"\"\n    remove_vowels is a function that takes string and returns string without vowels.\n    >>> remove_vowels('')\n    ''\n    >>> remove_vowels(\"abcdef\\nghijklm\")\n    'bcdf\\nghjklm'\n    >>> remove_vowels('abcdef')\n    'bcdf'\n    >>> remove_vowels('aaaaa')\n    ''\n    >>> remove_vowels('aaBAA')\n    'B'\n    >>> remove_vowels('zbcd')\n    'zbcd'\n    \"\"\"\n    vowels = 'aeiouAEIOU'\n    return ''.join(ch for ch in text if ch not in vowels)\n\n\nif __name__ == '__main__':\n    import dotest\n"
+  },
+  {
+   "task_id": "HumanEval/52",
+   "ok": true,
+   "reason": "",
+   "ms": 2720.6,
+   "out_tokens": 259,
+   "finish": "stop",
+   "code_len": 423,
+   "code": "def below_threshold(l: list, t: int):\n    \"\"\"Return True if all numbers in the list l are below threshold t.\n    >>> below_threshold([1, 2, 4, 10], 100)\n    True\n    >>> below_threshold([1, 20, 4, 10], 5)\n    False\n    \"\"\"\n    return all(num < t for num in l)\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(below_threshold([1, 2, 4, 10], 100))\n    print(below_threshold([1, 20, 4, 10], 5))\n"
+  },
+  {
+   "task_id": "HumanEval/53",
+   "ok": true,
+   "reason": "",
+   "ms": 1696.9,
+   "out_tokens": 134,
+   "finish": "stop",
+   "code_len": 221,
+   "code": "def add(x: int, y: int):\n    \"\"\"Add two numbers x and y\n    >>> add(2, 3)\n    5\n    >>> add(5, 7)\n    12\n    \"\"\"\n    return x + y\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(add(2, 3))\n"
+  },
+  {
+   "task_id": "HumanEval/54",
+   "ok": false,
+   "reason": "syntax",
+   "ms": 5560.9,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 318,
+   "code": "def same_chars(s0: str, s1: str):\n    \"\"\"\n    Check if two words have the same characters.\n    >>> same_chars('eabcdzzzz', 'dddzzzzzzzddeddabc')\n    True\n    >>> same_chars('abcd', 'dddddddabc')\n    True\n    >>> same_chars('dddddddabc', 'abcd')\n    True\n    >>> same_chars('eabcd', 'dddddddabc')\n    False\n    >>> same"
+  },
+  {
+   "task_id": "HumanEval/55",
+   "ok": true,
+   "reason": "",
+   "ms": 3293.7,
+   "out_tokens": 273,
+   "finish": "stop",
+   "code_len": 353,
+   "code": "def fib(n: int):\n    \"\"\"Return n-th Fibonacci number.\n    >>> fib(10)\n    55\n    >>> fib(1)\n    1\n    >>> fib(8)\n    21\n    \"\"\"\n    if n <= 1:\n        return 1\n    a, b = 1, 1\n    for _ in range(n - 1, 0, -1):\n        a, b = b, a + b\n    return a\n\n\nif __name__ == \"__main__\":\n    import doctest\n\n    doctest.testmod()\n    print(fib(10), fib(1), fib(8))\n"
+  },
+  {
+   "task_id": "HumanEval/56",
+   "ok": false,
+   "reason": "syntax",
+   "ms": 3216.2,
+   "out_tokens": 283,
+   "finish": "stop",
+   "code_len": 764,
+   "code": "def correct_bracketing(brackets: str):\n    \"\"\" brackets is a string of \"<\" and \">\".\n    return True if every opening bracket has a corresponding closing bracket.\n\n    >>> correct_bracketing(\"<\")\n    False\n    >>> correct_bracketing(\"<>\")\n    True\n    >>> correct_bracketing(\"<<><>>\")\n    True\n    >>> correct_bracketing(\"><<>\")\n    False\n    \"\"\"\n    depth = 0\n    for ch in brackets:\n        if ch == \"<\":\n            depth += 1\n        elif ch == \">\":\n            depth -= 1\n            if depth < 0:\n                return False\n        else:\n            # 只允许 \"<\" 和 \">\"，其他字符视为非法输入\n            raise ValueError(\"Invalid character in brackets: %r\" % ch)\n    return depth == 0\n\n\nif __name__ == \"__main__\":\n    import doctype_test if False else None  # placeholder\n"
+  },
+  {
+   "task_id": "HumanEval/57",
+   "ok": true,
+   "reason": "",
+   "ms": 4073.9,
+   "out_tokens": 404,
+   "finish": "stop",
+   "code_len": 655,
+   "code": "def monotonic(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    >>> monotonic([1, 2, 4, 20])\n    True\n    >>> monotonic([1, 20, 4, 10])\n    False\n    >>> monotonic([4, 1, 0, -10])\n    True\n    \"\"\"\n    if len(l) <= 1:\n        return True\n    increasing = all(l[i] <= l[i + 1] for i in range(len(l) - 1))\n    decreasing = all(l[i] >= l[i + 1] for i in range(len(l) - 1))\n    return increasing or decreasing\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n    print(monotonic([1, 2, 4, 20]))   # True\n    print(monotonic([1, 20, 4, 10]))  # False\n    print(monotonic([4, 1, 0, -10]))  # True\n"
+  },
+  {
+   "task_id": "HumanEval/58",
+   "ok": true,
+   "reason": "",
+   "ms": 2562.3,
+   "out_tokens": 254,
+   "finish": "stop",
+   "code_len": 339,
+   "code": "def common(l1: list, l2: list):\n    \"\"\"Return sorted unique common elements for two lists.\n    >>> common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])\n    [1, 5, 653]\n    >>> common([5, 3, 2, 8], [3, 2])\n    [2, 3]\n\n    \"\"\"\n    return sorted(set(l1) & set(l2))\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n"
+  },
+  {
+   "task_id": "HumanEval/59",
+   "ok": true,
+   "reason": "",
+   "ms": 4147.4,
+   "out_tokens": 429,
+   "finish": "stop",
+   "code_len": 518,
+   "code": "def largest_prime_factor(n: int):\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    >>> largest_prime_factor(13195)\n    29\n    >>> largest_prime_factor(2048)\n    2\n    \"\"\"\n    largest = 0\n    while n % 2 == 0:\n        largest = 2\n        n //= 2\n    f = 3\n    while f * f <= n:\n        while n % f == 0:\n            largest = f\n            n //= f\n        f += 2\n    if n > 1:\n        largest = n\n    return largest\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n"
+  }
+ ]
+}

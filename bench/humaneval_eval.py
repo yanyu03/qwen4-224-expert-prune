@@ -31,14 +31,14 @@ INSTRUCTION = "\n\n只输出完整可运行的 Python 代码，用 ```python 代
 TIMEOUT_EXEC = 10
 
 
-def ask(host, port, prompt, max_tokens=512):
+def ask(host, port, prompt, max_tokens=512, thinking=False):
     body = json.dumps({
         "model": "qwen4-35b-a3b-ud-iq4_xs",
         "messages": [{"role": "user", "content": prompt + INSTRUCTION}],
         "max_tokens": max_tokens,
         "temperature": 0.0,
         "stream": False,
-        "chat_template_kwargs": {"enable_thinking": False},
+        "chat_template_kwargs": {"enable_thinking": thinking},
     }).encode()
     t0 = time.time()
     c = http.client.HTTPConnection(host, port, timeout=300)
@@ -106,6 +106,7 @@ def main():
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8099)
     ap.add_argument("--limit", type=int, default=164, help="跑前 N 题")
+    ap.add_argument("--thinking", action="store_true", help="开思考（默认关）")
     args = ap.parse_args()
 
     with gzip.open(DATA, "rt", encoding="utf-8") as f:
@@ -119,7 +120,7 @@ def main():
     t0 = time.time()
     for i, task in enumerate(tasks):
         try:
-            r = ask(args.host, args.port, task["prompt"])
+            r = ask(args.host, args.port, task["prompt"], thinking=args.thinking)
         except Exception as e:
             results.append({"task_id": task["task_id"], "ok": False,
                             "reason": f"request_error: {type(e).__name__}", "ms": 0})
@@ -149,7 +150,7 @@ def main():
         "avg_ms": round(sum(x["ms"] for x in results) / n, 1) if n else 0,
         "fail_breakdown": fails,
         "engine": f"{args.host}:{args.port}",
-        "settings": {"temperature": 0.0, "enable_thinking": False, "max_tokens": 512},
+        "settings": {"temperature": 0.0, "enable_thinking": args.thinking, "max_tokens": 512},
     }
     out_path = os.path.join(HERE, f"results_{args.tag}.json")
     with open(out_path, "w", encoding="utf-8") as f:
@@ -165,3 +166,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
