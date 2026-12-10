@@ -81,16 +81,19 @@ Same machine, same engine, same sampling parameters — only the expert count di
 
 > These numbers come from a single-machine run (RTX 4060 Laptop 8 GB, PCIe 4.0 x8, Strata 0.1.75.2). They are not a cross-hardware claim. Re-measure on a different GPU or engine version.
 
-### HumanEval comparison (164 tasks, measured)
+### Standard benchmarks (5 suites, measured)
 
-| Model | pass@1 | Avg latency | Context | RAM headroom |
-|---|---|---|---|---|
-| **224E (this repo)** | **86.59%** (142/164) | 1917 ms/task | 131072 | 4.3 GB |
-| 256E (upstream) | 85.98% (141/164) | 2360 ms/task | 65536 | 2.0 GB |
+| Benchmark | What it tests | Sample | Score |
+|---|---|---|---|
+| HumanEval | Python function-level coding | 164 (full) | **86.59%** |
+| MBPP | Python function-level coding | 150 / 500 | **66.67%** |
+| GSM8K | Grade-school math word problems | 150 / 1319 | **86.67%** |
+| MMLU | 57-subject knowledge (EN) | 400 / 14042 | **72.25%** |
+| C-Eval (law) | Chinese legal knowledge | 221 (full) | **73.76%** |
 
-One task apart (0.61 pp), which is 0.23x the one-sided standard error (2.66 pp) — **statistically indistinguishable**. Per-task differences split 9 : 8, consistent with decoding non-determinism. Method, limitations and reproduction: **[docs/BENCHMARK.md](docs/BENCHMARK.md)**.
+All with thinking disabled and `temperature=0`, same machine and engine. HumanEval also has a 256E comparison: 224E 86.59% vs 256E 85.98% — one task apart (0.61 pp), 0.23x the standard error (2.66 pp), **statistically indistinguishable**.
 
-Note on the metric: `temperature=0` single greedy sample, not the official pass@1 (which estimates over multiple samples). Not directly comparable to leaderboard numbers. 256E had to run at reduced context on this machine (insufficient RAM).
+Metric caveat: MMLU here is generate-and-parse, not the official logprob scoring; HumanEval is a single greedy sample, not multi-sample pass@1. **Not directly comparable to leaderboard numbers.** Method, scoring pitfalls and six limitations: **[docs/BENCHMARK.md](docs/BENCHMARK.md)**.
 
 ## Quickstart
 
@@ -181,4 +184,5 @@ This project is not affiliated with, endorsed by, or sponsored by Alibaba Group,
     url    = {https://github.com/yanyu03/qwen4-224-expert-prune}
 }
 ```
+
 

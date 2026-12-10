@@ -1,0 +1,6529 @@
+{
+ "tag": "e224",
+ "engine": "127.0.0.1:8099",
+ "settings": {
+  "temperature": 0.0,
+  "enable_thinking": false
+ },
+ "total_duration_min": 14.1,
+ "benchmarks": [
+  {
+   "bench": "mmlu",
+   "n": 400,
+   "correct": 289,
+   "score": 72.25,
+   "duration_s": 208.3,
+   "avg_ms": 520.6,
+   "detail": [
+    {
+     "i": 0,
+     "gold": 1,
+     "pred": 2,
+     "ok": false,
+     "ms": 654.8,
+     "raw": "C"
+    },
+    {
+     "i": 1,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 499.2,
+     "raw": "B"
+    },
+    {
+     "i": 2,
+     "gold": 3,
+     "pred": 1,
+     "ok": false,
+     "ms": 497.8,
+     "raw": "B"
+    },
+    {
+     "i": 3,
+     "gold": 1,
+     "pred": 0,
+     "ok": false,
+     "ms": 693.6,
+     "raw": "**A**\n\nThe phrenic motor neurons (which drive the diaphrag"
+    },
+    {
+     "i": 4,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 454.4,
+     "raw": "C"
+    },
+    {
+     "i": 5,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 477.1,
+     "raw": "C"
+    },
+    {
+     "i": 6,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 453.8,
+     "raw": "C"
+    },
+    {
+     "i": 7,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 501.7,
+     "raw": "D"
+    },
+    {
+     "i": 8,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 457.7,
+     "raw": "D"
+    },
+    {
+     "i": 9,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 530.0,
+     "raw": "**C**"
+    },
+    {
+     "i": 10,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 616.4,
+     "raw": "**D**"
+    },
+    {
+     "i": 11,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 454.9,
+     "raw": "**B**"
+    },
+    {
+     "i": 12,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 489.3,
+     "raw": "D"
+    },
+    {
+     "i": 13,
+     "gold": 0,
+     "pred": 1,
+     "ok": false,
+     "ms": 486.3,
+     "raw": "B"
+    },
+    {
+     "i": 14,
+     "gold": 1,
+     "pred": 2,
+     "ok": false,
+     "ms": 451.0,
+     "raw": "**C**"
+    },
+    {
+     "i": 15,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 613.6,
+     "raw": "**D. 40 kJ/min.**\n\n**Reasoning:**\n\n"
+    },
+    {
+     "i": 16,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 510.5,
+     "raw": "**D**"
+    },
+    {
+     "i": 17,
+     "gold": 2,
+     "pred": 1,
+     "ok": false,
+     "ms": 530.7,
+     "raw": "**B**"
+    },
+    {
+     "i": 18,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 478.9,
+     "raw": "**D**"
+    },
+    {
+     "i": 19,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 545.2,
+     "raw": "**C. phosphocreatine stores.**\n\nFor very high-force contract"
+    },
+    {
+     "i": 20,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 456.6,
+     "raw": "B"
+    },
+    {
+     "i": 21,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 514.2,
+     "raw": "**A**"
+    },
+    {
+     "i": 22,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 486.5,
+     "raw": "D"
+    },
+    {
+     "i": 23,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 587.6,
+     "raw": "**B**"
+    },
+    {
+     "i": 24,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 530.0,
+     "raw": "D"
+    },
+    {
+     "i": 25,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 444.5,
+     "raw": "C"
+    },
+    {
+     "i": 26,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 523.3,
+     "raw": "**D. I and III only**"
+    },
+    {
+     "i": 27,
+     "gold": 3,
+     "pred": 1,
+     "ok": false,
+     "ms": 520.4,
+     "raw": "**B**"
+    },
+    {
+     "i": 28,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 719.2,
+     "raw": "# Answer\n\n**C**\n\nUsing the Boltzmann distribution for EPR"
+    },
+    {
+     "i": 29,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 469.2,
+     "raw": "A"
+    },
+    {
+     "i": 30,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 508.0,
+     "raw": "D"
+    },
+    {
+     "i": 31,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 600.4,
+     "raw": "B"
+    },
+    {
+     "i": 32,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 696.6,
+     "raw": "Wait, let me reconsider. I need to re-explace the problem ca"
+    },
+    {
+     "i": 33,
+     "gold": 0,
+     "pred": 3,
+     "ok": false,
+     "ms": 493.2,
+     "raw": "D"
+    },
+    {
+     "i": 34,
+     "gold": 2,
+     "pred": 3,
+     "ok": false,
+     "ms": 588.3,
+     "raw": "**D**\n\nSubstituting $y = x^2 - 4"
+    },
+    {
+     "i": 35,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 634.4,
+     "raw": "**C. frequency**\n\nWhen a sound wave transitions from one med"
+    },
+    {
+     "i": 36,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 535.3,
+     "raw": "D"
+    },
+    {
+     "i": 37,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 450.3,
+     "raw": "B"
+    },
+    {
+     "i": 38,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 499.5,
+     "raw": "**B**"
+    },
+    {
+     "i": 39,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 648.7,
+     "raw": "**B**\n\nFor a binomial process with $N = 10"
+    },
+    {
+     "i": 40,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 474.2,
+     "raw": "C"
+    },
+    {
+     "i": 41,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 535.0,
+     "raw": "D"
+    },
+    {
+     "i": 42,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 446.2,
+     "raw": "**A**"
+    },
+    {
+     "i": 43,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 630.0,
+     "raw": "**A**\n\nWith a 5-bit tag, there are only 2"
+    },
+    {
+     "i": 44,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 471.3,
+     "raw": "**A**"
+    },
+    {
+     "i": 45,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 457.5,
+     "raw": "**B**"
+    },
+    {
+     "i": 46,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 456.6,
+     "raw": "C"
+    },
+    {
+     "i": 47,
+     "gold": 1,
+     "pred": 3,
+     "ok": false,
+     "ms": 467.3,
+     "raw": "D"
+    },
+    {
+     "i": 48,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 409.9,
+     "raw": "B"
+    },
+    {
+     "i": 49,
+     "gold": 3,
+     "pred": 0,
+     "ok": false,
+     "ms": 477.1,
+     "raw": "A"
+    },
+    {
+     "i": 50,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 454.2,
+     "raw": "B"
+    },
+    {
+     "i": 51,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 410.5,
+     "raw": "D"
+    },
+    {
+     "i": 52,
+     "gold": 1,
+     "pred": 2,
+     "ok": false,
+     "ms": 464.6,
+     "raw": "C"
+    },
+    {
+     "i": 53,
+     "gold": 2,
+     "pred": 0,
+     "ok": false,
+     "ms": 538.9,
+     "raw": "A"
+    },
+    {
+     "i": 54,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 464.6,
+     "raw": "**B**"
+    },
+    {
+     "i": 55,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 458.1,
+     "raw": "B"
+    },
+    {
+     "i": 56,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 447.6,
+     "raw": "B"
+    },
+    {
+     "i": 57,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 601.0,
+     "raw": "**A**\n\nEach alternator's MVA rating: 20 M"
+    },
+    {
+     "i": 58,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 495.2,
+     "raw": "**C**"
+    },
+    {
+     "i": 59,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 488.5,
+     "raw": "C"
+    },
+    {
+     "i": 60,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 501.2,
+     "raw": "D"
+    },
+    {
+     "i": 61,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 569.9,
+     "raw": "A"
+    },
+    {
+     "i": 62,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 509.5,
+     "raw": "B"
+    },
+    {
+     "i": 63,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 538.7,
+     "raw": "D"
+    },
+    {
+     "i": 64,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 487.3,
+     "raw": "C"
+    },
+    {
+     "i": 65,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 466.2,
+     "raw": "B"
+    },
+    {
+     "i": 66,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 420.3,
+     "raw": "A"
+    },
+    {
+     "i": 67,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 451.7,
+     "raw": "A"
+    },
+    {
+     "i": 68,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 463.5,
+     "raw": "D"
+    },
+    {
+     "i": 69,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 423.9,
+     "raw": "B"
+    },
+    {
+     "i": 70,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 677.5,
+     "raw": "# Solution\n\nLet me first identify the argument structure:\n\n*"
+    },
+    {
+     "i": 71,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 603.8,
+     "raw": "B"
+    },
+    {
+     "i": 72,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 569.5,
+     "raw": "D"
+    },
+    {
+     "i": 73,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 549.3,
+     "raw": "**A**"
+    },
+    {
+     "i": 74,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 460.4,
+     "raw": "C"
+    },
+    {
+     "i": 75,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 486.4,
+     "raw": "C"
+    },
+    {
+     "i": 76,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 632.7,
+     "raw": "#C\n\nAs of 2017, approximately 83%"
+    },
+    {
+     "i": 77,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 518.3,
+     "raw": "**D**"
+    },
+    {
+     "i": 78,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 510.6,
+     "raw": "C"
+    },
+    {
+     "i": 79,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 507.0,
+     "raw": "D"
+    },
+    {
+     "i": 80,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 496.4,
+     "raw": "D"
+    },
+    {
+     "i": 81,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 500.7,
+     "raw": "D"
+    },
+    {
+     "i": 82,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 529.1,
+     "raw": "C"
+    },
+    {
+     "i": 83,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 451.2,
+     "raw": "**D**"
+    },
+    {
+     "i": 84,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 490.3,
+     "raw": "D"
+    },
+    {
+     "i": 85,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 402.7,
+     "raw": "B"
+    },
+    {
+     "i": 86,
+     "gold": 3,
+     "pred": 1,
+     "ok": false,
+     "ms": 519.2,
+     "raw": "**B**"
+    },
+    {
+     "i": 87,
+     "gold": 1,
+     "pred": 0,
+     "ok": false,
+     "ms": 493.5,
+     "raw": "**A**"
+    },
+    {
+     "i": 88,
+     "gold": 1,
+     "pred": 0,
+     "ok": false,
+     "ms": 499.5,
+     "raw": "A"
+    },
+    {
+     "i": 89,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 590.6,
+     "raw": "## Answer\n\n**C**\n\n**Reasoning:**\n\nTo determine the correct"
+    },
+    {
+     "i": 90,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 471.7,
+     "raw": "**B**"
+    },
+    {
+     "i": 91,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 620.5,
+     "raw": "C"
+    },
+    {
+     "i": 92,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 476.9,
+     "raw": "**A**"
+    },
+    {
+     "i": 93,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 539.5,
+     "raw": "C"
+    },
+    {
+     "i": 94,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 721.8,
+     "raw": "C"
+    },
+    {
+     "i": 95,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 653.7,
+     "raw": "A"
+    },
+    {
+     "i": 96,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 659.0,
+     "raw": "C"
+    },
+    {
+     "i": 97,
+     "gold": 1,
+     "pred": 0,
+     "ok": false,
+     "ms": 816.9,
+     "raw": "A"
+    },
+    {
+     "i": 98,
+     "gold": 3,
+     "pred": 1,
+     "ok": false,
+     "ms": 717.5,
+     "raw": "B"
+    },
+    {
+     "i": 99,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 453.1,
+     "raw": "C"
+    },
+    {
+     "i": 100,
+     "gold": 3,
+     "pred": 1,
+     "ok": false,
+     "ms": 613.1,
+     "raw": "**B**\n\nThe UN is composed of member states that retain their"
+    },
+    {
+     "i": 101,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 475.8,
+     "raw": "**B**"
+    },
+    {
+     "i": 102,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 484.5,
+     "raw": "B"
+    },
+    {
+     "i": 103,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 437.0,
+     "raw": "D"
+    },
+    {
+     "i": 104,
+     "gold": 0,
+     "pred": 3,
+     "ok": false,
+     "ms": 468.2,
+     "raw": "#D"
+    },
+    {
+     "i": 105,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 512.1,
+     "raw": "B"
+    },
+    {
+     "i": 106,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 469.6,
+     "raw": "D"
+    },
+    {
+     "i": 107,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 492.2,
+     "raw": "A"
+    },
+    {
+     "i": 108,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 498.1,
+     "raw": "C"
+    },
+    {
+     "i": 109,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 483.1,
+     "raw": "C"
+    },
+    {
+     "i": 110,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 442.8,
+     "raw": "D"
+    },
+    {
+     "i": 111,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 455.6,
+     "raw": "B"
+    },
+    {
+     "i": 112,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 494.2,
+     "raw": "B"
+    },
+    {
+     "i": 113,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 455.4,
+     "raw": "C"
+    },
+    {
+     "i": 114,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 494.0,
+     "raw": "C"
+    },
+    {
+     "i": 115,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 434.0,
+     "raw": "D"
+    },
+    {
+     "i": 116,
+     "gold": 0,
+     "pred": 3,
+     "ok": false,
+     "ms": 694.0,
+     "raw": "**D**\n\nThe GDP Deflator = (Real GDP / Nominal GDP"
+    },
+    {
+     "i": 117,
+     "gold": 0,
+     "pred": 3,
+     "ok": false,
+     "ms": 659.2,
+     "raw": "# Answer: D\n\n**Nominal income** increased (from $30"
+    },
+    {
+     "i": 118,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 473.8,
+     "raw": "**D**"
+    },
+    {
+     "i": 119,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 715.5,
+     "raw": "# Answer\n\n**A**\n\nThe Japanese recession causes household inc"
+    },
+    {
+     "i": 120,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 459.7,
+     "raw": "C"
+    },
+    {
+     "i": 121,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 476.6,
+     "raw": "B"
+    },
+    {
+     "i": 122,
+     "gold": 2,
+     "pred": 1,
+     "ok": false,
+     "ms": 556.9,
+     "raw": "B"
+    },
+    {
+     "i": 123,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 666.2,
+     "raw": "$$f(g(x)) = \\frac{1 + \\frac{-2}{"
+    },
+    {
+     "i": 124,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 617.4,
+     "raw": "**C**\n\nFor a regular octagon (8 sides), the number of"
+    },
+    {
+     "i": 125,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 586.8,
+     "raw": "Area = 3x(x+5) = 3x² + "
+    },
+    {
+     "i": 126,
+     "gold": 2,
+     "pred": 0,
+     "ok": false,
+     "ms": 485.0,
+     "raw": "A"
+    },
+    {
+     "i": 127,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 542.9,
+     "raw": "A. 165"
+    },
+    {
+     "i": 128,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 734.1,
+     "raw": "Looking at this problem, I need to find the total payments u"
+    },
+    {
+     "i": 129,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 516.9,
+     "raw": "**A**"
+    },
+    {
+     "i": 130,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 482.5,
+     "raw": "**A**"
+    },
+    {
+     "i": 131,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 425.3,
+     "raw": "D"
+    },
+    {
+     "i": 132,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 457.8,
+     "raw": "C"
+    },
+    {
+     "i": 133,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 487.5,
+     "raw": "C"
+    },
+    {
+     "i": 134,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 495.4,
+     "raw": "**A**"
+    },
+    {
+     "i": 135,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 706.6,
+     "raw": "**C**\n\nThe string length is fixed, so the wavelength is dete"
+    },
+    {
+     "i": 136,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 517.0,
+     "raw": "**A**"
+    },
+    {
+     "i": 137,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 454.7,
+     "raw": "B"
+    },
+    {
+     "i": 138,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 464.2,
+     "raw": "C. 4 s"
+    },
+    {
+     "i": 139,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 592.8,
+     "raw": "**C**\n\nThe magnetic force on a charged particle is given by "
+    },
+    {
+     "i": 140,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 528.8,
+     "raw": "**A**"
+    },
+    {
+     "i": 141,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 444.2,
+     "raw": "D"
+    },
+    {
+     "i": 142,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 467.0,
+     "raw": "**A**"
+    },
+    {
+     "i": 143,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 510.2,
+     "raw": "**D**"
+    },
+    {
+     "i": 144,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 465.5,
+     "raw": "C"
+    },
+    {
+     "i": 145,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 468.5,
+     "raw": "C"
+    },
+    {
+     "i": 146,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 613.5,
+     "raw": "**B**"
+    },
+    {
+     "i": 147,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 521.0,
+     "raw": "D"
+    },
+    {
+     "i": 148,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 610.4,
+     "raw": "**C**\n\nIn Milgram's original experiment, **65%** of"
+    },
+    {
+     "i": 149,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 480.2,
+     "raw": "**D**"
+    },
+    {
+     "i": 150,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 494.4,
+     "raw": "**B**"
+    },
+    {
+     "i": 151,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 428.1,
+     "raw": "D"
+    },
+    {
+     "i": 152,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 498.9,
+     "raw": "B"
+    },
+    {
+     "i": 153,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 620.6,
+     "raw": "**C**\n\nThe contingency model (Rescorla) explains classical c"
+    },
+    {
+     "i": 154,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 432.7,
+     "raw": "C"
+    },
+    {
+     "i": 155,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 497.0,
+     "raw": "D"
+    },
+    {
+     "i": 156,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 474.0,
+     "raw": "A"
+    },
+    {
+     "i": 157,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 520.0,
+     "raw": "C"
+    },
+    {
+     "i": 158,
+     "gold": 3,
+     "pred": 1,
+     "ok": false,
+     "ms": 507.8,
+     "raw": "**B**"
+    },
+    {
+     "i": 159,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 428.5,
+     "raw": "D"
+    },
+    {
+     "i": 160,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 533.9,
+     "raw": "D"
+    },
+    {
+     "i": 161,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 749.2,
+     "raw": "B"
+    },
+    {
+     "i": 162,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 768.5,
+     "raw": "B"
+    },
+    {
+     "i": 163,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 649.6,
+     "raw": "C"
+    },
+    {
+     "i": 164,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 633.5,
+     "raw": "B"
+    },
+    {
+     "i": 165,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 627.4,
+     "raw": "D"
+    },
+    {
+     "i": 166,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 634.6,
+     "raw": "D"
+    },
+    {
+     "i": 167,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 656.5,
+     "raw": "B"
+    },
+    {
+     "i": 168,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 654.4,
+     "raw": "D"
+    },
+    {
+     "i": 169,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 749.5,
+     "raw": "C"
+    },
+    {
+     "i": 170,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 501.8,
+     "raw": "**A**"
+    },
+    {
+     "i": 171,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 720.4,
+     "raw": "B"
+    },
+    {
+     "i": 172,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 768.2,
+     "raw": "D"
+    },
+    {
+     "i": 173,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 656.1,
+     "raw": "C"
+    },
+    {
+     "i": 174,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 481.1,
+     "raw": "**B**"
+    },
+    {
+     "i": 175,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 434.0,
+     "raw": "D"
+    },
+    {
+     "i": 176,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 411.5,
+     "raw": "A"
+    },
+    {
+     "i": 177,
+     "gold": 0,
+     "pred": 1,
+     "ok": false,
+     "ms": 502.6,
+     "raw": "**B**"
+    },
+    {
+     "i": 178,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 445.3,
+     "raw": "C"
+    },
+    {
+     "i": 179,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 475.4,
+     "raw": "**A**"
+    },
+    {
+     "i": 180,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 472.2,
+     "raw": "**D**"
+    },
+    {
+     "i": 181,
+     "gold": 0,
+     "pred": 1,
+     "ok": false,
+     "ms": 478.4,
+     "raw": "B"
+    },
+    {
+     "i": 182,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 438.5,
+     "raw": "**B**"
+    },
+    {
+     "i": 183,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 452.5,
+     "raw": "C"
+    },
+    {
+     "i": 184,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 519.8,
+     "raw": "**B**"
+    },
+    {
+     "i": 185,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 507.1,
+     "raw": "**A**"
+    },
+    {
+     "i": 186,
+     "gold": 1,
+     "pred": 0,
+     "ok": false,
+     "ms": 465.8,
+     "raw": "A"
+    },
+    {
+     "i": 187,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 641.0,
+     "raw": "**D**\n\nHart's distinction between \"being obliged\" (a child"
+    },
+    {
+     "i": 188,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 489.5,
+     "raw": "B"
+    },
+    {
+     "i": 189,
+     "gold": 2,
+     "pred": 1,
+     "ok": false,
+     "ms": 415.1,
+     "raw": "B"
+    },
+    {
+     "i": 190,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 446.0,
+     "raw": "C"
+    },
+    {
+     "i": 191,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 468.7,
+     "raw": "D"
+    },
+    {
+     "i": 192,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 479.6,
+     "raw": "D"
+    },
+    {
+     "i": 193,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 435.0,
+     "raw": "D"
+    },
+    {
+     "i": 194,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 450.2,
+     "raw": "D"
+    },
+    {
+     "i": 195,
+     "gold": 0,
+     "pred": 3,
+     "ok": false,
+     "ms": 711.8,
+     "raw": "## D\n\n**Statement 1: FALSE**\n\nThe set of all rectangles"
+    },
+    {
+     "i": 196,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 599.2,
+     "raw": "**A**\n\nAdding more basis functions increases the model's fle"
+    },
+    {
+     "i": 197,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 719.7,
+     "raw": "**C**\n\n**Statement 1 is True:** Gradient descent (e.g"
+    },
+    {
+     "i": 198,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 480.3,
+     "raw": "**D**"
+    },
+    {
+     "i": 199,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 506.6,
+     "raw": "**C**"
+    },
+    {
+     "i": 200,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 468.9,
+     "raw": "**A**"
+    },
+    {
+     "i": 201,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 528.4,
+     "raw": "**A**"
+    },
+    {
+     "i": 202,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 441.9,
+     "raw": "C"
+    },
+    {
+     "i": 203,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 447.4,
+     "raw": "**C**"
+    },
+    {
+     "i": 204,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 534.5,
+     "raw": "**B**"
+    },
+    {
+     "i": 205,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 453.2,
+     "raw": "D"
+    },
+    {
+     "i": 206,
+     "gold": 1,
+     "pred": 2,
+     "ok": false,
+     "ms": 477.1,
+     "raw": "**C**"
+    },
+    {
+     "i": 207,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 522.9,
+     "raw": "B"
+    },
+    {
+     "i": 208,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 548.4,
+     "raw": "B"
+    },
+    {
+     "i": 209,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 440.2,
+     "raw": "D"
+    },
+    {
+     "i": 210,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 533.4,
+     "raw": "D"
+    },
+    {
+     "i": 211,
+     "gold": 1,
+     "pred": 0,
+     "ok": false,
+     "ms": 488.6,
+     "raw": "**A**"
+    },
+    {
+     "i": 212,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 414.7,
+     "raw": "B"
+    },
+    {
+     "i": 213,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 419.3,
+     "raw": "D"
+    },
+    {
+     "i": 214,
+     "gold": 3,
+     "pred": 0,
+     "ok": false,
+     "ms": 454.1,
+     "raw": "**A**"
+    },
+    {
+     "i": 215,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 457.3,
+     "raw": "B"
+    },
+    {
+     "i": 216,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 423.8,
+     "raw": "C"
+    },
+    {
+     "i": 217,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 427.5,
+     "raw": "A"
+    },
+    {
+     "i": 218,
+     "gold": 0,
+     "pred": 1,
+     "ok": false,
+     "ms": 498.2,
+     "raw": "B"
+    },
+    {
+     "i": 219,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 421.8,
+     "raw": "D"
+    },
+    {
+     "i": 220,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 416.5,
+     "raw": "B"
+    },
+    {
+     "i": 221,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 438.0,
+     "raw": "B"
+    },
+    {
+     "i": 222,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 423.0,
+     "raw": "D"
+    },
+    {
+     "i": 223,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 423.0,
+     "raw": "C"
+    },
+    {
+     "i": 224,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 448.5,
+     "raw": "C"
+    },
+    {
+     "i": 225,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 526.6,
+     "raw": "C"
+    },
+    {
+     "i": 226,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 480.2,
+     "raw": "C"
+    },
+    {
+     "i": 227,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 423.5,
+     "raw": "B"
+    },
+    {
+     "i": 228,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 438.7,
+     "raw": "B"
+    },
+    {
+     "i": 229,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 431.9,
+     "raw": "B"
+    },
+    {
+     "i": 230,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 469.0,
+     "raw": "B"
+    },
+    {
+     "i": 231,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 416.9,
+     "raw": "A"
+    },
+    {
+     "i": 232,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 470.3,
+     "raw": "A"
+    },
+    {
+     "i": 233,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 542.9,
+     "raw": "B"
+    },
+    {
+     "i": 234,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 510.0,
+     "raw": "A"
+    },
+    {
+     "i": 235,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 439.2,
+     "raw": "A"
+    },
+    {
+     "i": 236,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 437.9,
+     "raw": "A"
+    },
+    {
+     "i": 237,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 487.1,
+     "raw": "C"
+    },
+    {
+     "i": 238,
+     "gold": 3,
+     "pred": 1,
+     "ok": false,
+     "ms": 501.6,
+     "raw": "B"
+    },
+    {
+     "i": 239,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 490.7,
+     "raw": "D"
+    },
+    {
+     "i": 240,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 502.1,
+     "raw": "**B**"
+    },
+    {
+     "i": 241,
+     "gold": 1,
+     "pred": 0,
+     "ok": false,
+     "ms": 478.1,
+     "raw": "**A**"
+    },
+    {
+     "i": 242,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 475.2,
+     "raw": "**C**"
+    },
+    {
+     "i": 243,
+     "gold": 2,
+     "pred": 3,
+     "ok": false,
+     "ms": 532.1,
+     "raw": "D"
+    },
+    {
+     "i": 244,
+     "gold": 1,
+     "pred": 0,
+     "ok": false,
+     "ms": 506.8,
+     "raw": "A"
+    },
+    {
+     "i": 245,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 531.2,
+     "raw": "C"
+    },
+    {
+     "i": 246,
+     "gold": 0,
+     "pred": 1,
+     "ok": false,
+     "ms": 529.3,
+     "raw": "B"
+    },
+    {
+     "i": 247,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 557.9,
+     "raw": "D"
+    },
+    {
+     "i": 248,
+     "gold": 2,
+     "pred": 0,
+     "ok": false,
+     "ms": 490.8,
+     "raw": "A"
+    },
+    {
+     "i": 249,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 519.9,
+     "raw": "D"
+    },
+    {
+     "i": 250,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 510.5,
+     "raw": "B"
+    },
+    {
+     "i": 251,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 492.9,
+     "raw": "C"
+    },
+    {
+     "i": 252,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 533.3,
+     "raw": "C"
+    },
+    {
+     "i": 253,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 541.9,
+     "raw": "C"
+    },
+    {
+     "i": 254,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 492.1,
+     "raw": "C"
+    },
+    {
+     "i": 255,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 511.5,
+     "raw": "D"
+    },
+    {
+     "i": 256,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 497.0,
+     "raw": "B"
+    },
+    {
+     "i": 257,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 483.5,
+     "raw": "C"
+    },
+    {
+     "i": 258,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 541.4,
+     "raw": "C"
+    },
+    {
+     "i": 259,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 532.3,
+     "raw": "C"
+    },
+    {
+     "i": 260,
+     "gold": 1,
+     "pred": 0,
+     "ok": false,
+     "ms": 493.9,
+     "raw": "A"
+    },
+    {
+     "i": 261,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 536.1,
+     "raw": "C"
+    },
+    {
+     "i": 262,
+     "gold": 1,
+     "pred": 3,
+     "ok": false,
+     "ms": 541.9,
+     "raw": "D"
+    },
+    {
+     "i": 263,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 488.8,
+     "raw": "C"
+    },
+    {
+     "i": 264,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 575.9,
+     "raw": "C"
+    },
+    {
+     "i": 265,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 580.9,
+     "raw": "B"
+    },
+    {
+     "i": 266,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 509.2,
+     "raw": "C"
+    },
+    {
+     "i": 267,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 505.7,
+     "raw": "C"
+    },
+    {
+     "i": 268,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 475.1,
+     "raw": "C"
+    },
+    {
+     "i": 269,
+     "gold": 1,
+     "pred": 3,
+     "ok": false,
+     "ms": 476.2,
+     "raw": "**D**"
+    },
+    {
+     "i": 270,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 443.4,
+     "raw": "**B**"
+    },
+    {
+     "i": 271,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 575.7,
+     "raw": "**C**"
+    },
+    {
+     "i": 272,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 591.5,
+     "raw": "**A. Visual performance**\n\nDHA (docosahexaeno"
+    },
+    {
+     "i": 273,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 476.1,
+     "raw": "**A**"
+    },
+    {
+     "i": 274,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 492.9,
+     "raw": "**C**"
+    },
+    {
+     "i": 275,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 478.7,
+     "raw": "**D**"
+    },
+    {
+     "i": 276,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 437.2,
+     "raw": "**A**"
+    },
+    {
+     "i": 277,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 504.8,
+     "raw": "**C**"
+    },
+    {
+     "i": 278,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 441.2,
+     "raw": "D"
+    },
+    {
+     "i": 279,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 418.8,
+     "raw": "D"
+    },
+    {
+     "i": 280,
+     "gold": 0,
+     "pred": 3,
+     "ok": false,
+     "ms": 437.1,
+     "raw": "D"
+    },
+    {
+     "i": 281,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 477.8,
+     "raw": "D"
+    },
+    {
+     "i": 282,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 455.3,
+     "raw": "C"
+    },
+    {
+     "i": 283,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 463.5,
+     "raw": "B"
+    },
+    {
+     "i": 284,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 536.4,
+     "raw": "**C**"
+    },
+    {
+     "i": 285,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 480.6,
+     "raw": "**D**"
+    },
+    {
+     "i": 286,
+     "gold": 3,
+     "pred": 1,
+     "ok": false,
+     "ms": 468.2,
+     "raw": "**B**"
+    },
+    {
+     "i": 287,
+     "gold": 0,
+     "pred": 1,
+     "ok": false,
+     "ms": 483.5,
+     "raw": "**B**"
+    },
+    {
+     "i": 288,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 550.6,
+     "raw": "**C**"
+    },
+    {
+     "i": 289,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 492.3,
+     "raw": "**C**"
+    },
+    {
+     "i": 290,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 492.3,
+     "raw": "B"
+    },
+    {
+     "i": 291,
+     "gold": 1,
+     "pred": 0,
+     "ok": false,
+     "ms": 506.2,
+     "raw": "A"
+    },
+    {
+     "i": 292,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 457.4,
+     "raw": "C"
+    },
+    {
+     "i": 293,
+     "gold": 0,
+     "pred": 1,
+     "ok": false,
+     "ms": 453.6,
+     "raw": "B"
+    },
+    {
+     "i": 294,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 632.8,
+     "raw": "The correct answer is **A. chiefdom**.\n\nIn the standard hier"
+    },
+    {
+     "i": 295,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 746.4,
+     "raw": "**D**\n\nAt June 30, year 12, the"
+    },
+    {
+     "i": 296,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 526.9,
+     "raw": "A"
+    },
+    {
+     "i": 297,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 533.8,
+     "raw": "B"
+    },
+    {
+     "i": 298,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 455.7,
+     "raw": "**D**"
+    },
+    {
+     "i": 299,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 460.4,
+     "raw": "**C**"
+    },
+    {
+     "i": 300,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 459.9,
+     "raw": "C"
+    },
+    {
+     "i": 301,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 453.0,
+     "raw": "**B**"
+    },
+    {
+     "i": 302,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 609.6,
+     "raw": "# Solution\n\n**Step 1: Calculate credit sales**\n\n$$\\text"
+    },
+    {
+     "i": 303,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 580.7,
+     "raw": "**A**"
+    },
+    {
+     "i": 304,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 534.2,
+     "raw": "D"
+    },
+    {
+     "i": 305,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 542.2,
+     "raw": "C"
+    },
+    {
+     "i": 306,
+     "gold": 2,
+     "pred": 0,
+     "ok": false,
+     "ms": 595.6,
+     "raw": "A"
+    },
+    {
+     "i": 307,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 548.0,
+     "raw": "D"
+    },
+    {
+     "i": 308,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 548.6,
+     "raw": "A"
+    },
+    {
+     "i": 309,
+     "gold": 1,
+     "pred": 2,
+     "ok": false,
+     "ms": 440.7,
+     "raw": "C"
+    },
+    {
+     "i": 310,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 553.5,
+     "raw": "C"
+    },
+    {
+     "i": 311,
+     "gold": 3,
+     "pred": 0,
+     "ok": false,
+     "ms": 837.3,
+     "raw": "A"
+    },
+    {
+     "i": 312,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 673.1,
+     "raw": "B"
+    },
+    {
+     "i": 313,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 648.2,
+     "raw": "C"
+    },
+    {
+     "i": 314,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 473.9,
+     "raw": "C"
+    },
+    {
+     "i": 315,
+     "gold": 2,
+     "pred": 3,
+     "ok": false,
+     "ms": 502.7,
+     "raw": "D"
+    },
+    {
+     "i": 316,
+     "gold": 2,
+     "pred": 1,
+     "ok": false,
+     "ms": 554.5,
+     "raw": "B"
+    },
+    {
+     "i": 317,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 556.5,
+     "raw": "C"
+    },
+    {
+     "i": 318,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 566.0,
+     "raw": "A"
+    },
+    {
+     "i": 319,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 632.0,
+     "raw": "D"
+    },
+    {
+     "i": 320,
+     "gold": 0,
+     "pred": 1,
+     "ok": false,
+     "ms": 623.8,
+     "raw": "B"
+    },
+    {
+     "i": 321,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 743.2,
+     "raw": "A"
+    },
+    {
+     "i": 322,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 533.6,
+     "raw": "C"
+    },
+    {
+     "i": 323,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 639.8,
+     "raw": "A"
+    },
+    {
+     "i": 324,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 472.9,
+     "raw": "D"
+    },
+    {
+     "i": 325,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 406.0,
+     "raw": "D"
+    },
+    {
+     "i": 326,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 488.5,
+     "raw": "A"
+    },
+    {
+     "i": 327,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 570.6,
+     "raw": "C"
+    },
+    {
+     "i": 328,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 489.3,
+     "raw": "D"
+    },
+    {
+     "i": 329,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 454.9,
+     "raw": "A"
+    },
+    {
+     "i": 330,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 689.3,
+     "raw": "B"
+    },
+    {
+     "i": 331,
+     "gold": 1,
+     "pred": 3,
+     "ok": false,
+     "ms": 501.8,
+     "raw": "D"
+    },
+    {
+     "i": 332,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 763.0,
+     "raw": "D"
+    },
+    {
+     "i": 333,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 542.6,
+     "raw": "C"
+    },
+    {
+     "i": 334,
+     "gold": 3,
+     "pred": 0,
+     "ok": false,
+     "ms": 684.1,
+     "raw": "# Answer\n\n**A**\n\nA physician likely has standing to challeng"
+    },
+    {
+     "i": 335,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 594.4,
+     "raw": "B"
+    },
+    {
+     "i": 336,
+     "gold": 2,
+     "pred": 3,
+     "ok": false,
+     "ms": 591.0,
+     "raw": "D"
+    },
+    {
+     "i": 337,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 482.9,
+     "raw": "**B**"
+    },
+    {
+     "i": 338,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 557.2,
+     "raw": "**C**"
+    },
+    {
+     "i": 339,
+     "gold": 2,
+     "pred": 3,
+     "ok": false,
+     "ms": 625.9,
+     "raw": "D"
+    },
+    {
+     "i": 340,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 1074.9,
+     "raw": "**A. The farmer.**\n\nUnder a **notice-type statute**, the far"
+    },
+    {
+     "i": 341,
+     "gold": 1,
+     "pred": 3,
+     "ok": false,
+     "ms": 881.1,
+     "raw": "D"
+    },
+    {
+     "i": 342,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 945.7,
+     "raw": "C"
+    },
+    {
+     "i": 343,
+     "gold": 2,
+     "pred": 1,
+     "ok": false,
+     "ms": 939.6,
+     "raw": "B"
+    },
+    {
+     "i": 344,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 564.6,
+     "raw": "A"
+    },
+    {
+     "i": 345,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 610.2,
+     "raw": "**A**"
+    },
+    {
+     "i": 346,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 574.0,
+     "raw": "A"
+    },
+    {
+     "i": 347,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 569.0,
+     "raw": "**D**"
+    },
+    {
+     "i": 348,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 502.7,
+     "raw": "**D**"
+    },
+    {
+     "i": 349,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 463.9,
+     "raw": "**B**"
+    },
+    {
+     "i": 350,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 525.7,
+     "raw": "A"
+    },
+    {
+     "i": 351,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 639.1,
+     "raw": "D"
+    },
+    {
+     "i": 352,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 607.0,
+     "raw": "**C**\n\nThis patient has **irritable bowel syndrome (IBS)**"
+    },
+    {
+     "i": 353,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 554.5,
+     "raw": "**C**"
+    },
+    {
+     "i": 354,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 437.4,
+     "raw": "C"
+    },
+    {
+     "i": 355,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 549.2,
+     "raw": "**C**\n\n**G theory** (which refers to the group-factor theory"
+    },
+    {
+     "i": 356,
+     "gold": 2,
+     "pred": 1,
+     "ok": false,
+     "ms": 421.2,
+     "raw": "**B**"
+    },
+    {
+     "i": 357,
+     "gold": 1,
+     "pred": 3,
+     "ok": false,
+     "ms": 433.1,
+     "raw": "D"
+    },
+    {
+     "i": 358,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 471.2,
+     "raw": "**B**"
+    },
+    {
+     "i": 359,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 403.5,
+     "raw": "**C**"
+    },
+    {
+     "i": 360,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 453.0,
+     "raw": "**C**"
+    },
+    {
+     "i": 361,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 458.5,
+     "raw": "**A**"
+    },
+    {
+     "i": 362,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 461.1,
+     "raw": "**A**"
+    },
+    {
+     "i": 363,
+     "gold": 0,
+     "pred": 1,
+     "ok": false,
+     "ms": 446.7,
+     "raw": "**B**"
+    },
+    {
+     "i": 364,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 435.3,
+     "raw": "**B**"
+    },
+    {
+     "i": 365,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 549.7,
+     "raw": "**A**\n\nThis outcome is predicted by **Adler's** theory of"
+    },
+    {
+     "i": 366,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 438.1,
+     "raw": "D"
+    },
+    {
+     "i": 367,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 465.0,
+     "raw": "**C**"
+    },
+    {
+     "i": 368,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 453.6,
+     "raw": "**C**"
+    },
+    {
+     "i": 369,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 627.6,
+     "raw": "**C**\n\nCorrelational research does not have any internal val"
+    },
+    {
+     "i": 370,
+     "gold": 0,
+     "pred": 3,
+     "ok": false,
+     "ms": 469.8,
+     "raw": "D"
+    },
+    {
+     "i": 371,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 409.2,
+     "raw": "B"
+    },
+    {
+     "i": 372,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 443.6,
+     "raw": "C"
+    },
+    {
+     "i": 373,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 441.4,
+     "raw": "D"
+    },
+    {
+     "i": 374,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 457.7,
+     "raw": "A"
+    },
+    {
+     "i": 375,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 524.0,
+     "raw": "C"
+    },
+    {
+     "i": 376,
+     "gold": 2,
+     "pred": 3,
+     "ok": false,
+     "ms": 461.3,
+     "raw": "D"
+    },
+    {
+     "i": 377,
+     "gold": 2,
+     "pred": 0,
+     "ok": false,
+     "ms": 464.8,
+     "raw": "A"
+    },
+    {
+     "i": 378,
+     "gold": 3,
+     "pred": 0,
+     "ok": false,
+     "ms": 584.3,
+     "raw": "A"
+    },
+    {
+     "i": 379,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 616.0,
+     "raw": "B"
+    },
+    {
+     "i": 380,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 569.7,
+     "raw": "A"
+    },
+    {
+     "i": 381,
+     "gold": 1,
+     "pred": 2,
+     "ok": false,
+     "ms": 464.0,
+     "raw": "C"
+    },
+    {
+     "i": 382,
+     "gold": 3,
+     "pred": 1,
+     "ok": false,
+     "ms": 527.2,
+     "raw": "**B**\n\nThe growth in income inequality in the 1980"
+    },
+    {
+     "i": 383,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 458.5,
+     "raw": "**B**"
+    },
+    {
+     "i": 384,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 445.0,
+     "raw": "C"
+    },
+    {
+     "i": 385,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 452.5,
+     "raw": "**B**"
+    },
+    {
+     "i": 386,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 460.2,
+     "raw": "**A**"
+    },
+    {
+     "i": 387,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 428.3,
+     "raw": "C"
+    },
+    {
+     "i": 388,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 417.8,
+     "raw": "B"
+    },
+    {
+     "i": 389,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 468.6,
+     "raw": "A"
+    },
+    {
+     "i": 390,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 423.6,
+     "raw": "C"
+    },
+    {
+     "i": 391,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 435.4,
+     "raw": "**A**"
+    },
+    {
+     "i": 392,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 414.7,
+     "raw": "**C**"
+    },
+    {
+     "i": 393,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 445.4,
+     "raw": "**C**"
+    },
+    {
+     "i": 394,
+     "gold": 1,
+     "pred": 3,
+     "ok": false,
+     "ms": 444.7,
+     "raw": "**D**"
+    },
+    {
+     "i": 395,
+     "gold": 3,
+     "pred": 0,
+     "ok": false,
+     "ms": 488.8,
+     "raw": "**A**"
+    },
+    {
+     "i": 396,
+     "gold": 1,
+     "pred": 2,
+     "ok": false,
+     "ms": 424.6,
+     "raw": "C"
+    },
+    {
+     "i": 397,
+     "gold": 2,
+     "pred": 0,
+     "ok": false,
+     "ms": 393.8,
+     "raw": "**A**"
+    },
+    {
+     "i": 398,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 443.3,
+     "raw": "B"
+    },
+    {
+     "i": 399,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 395.0,
+     "raw": "B"
+    }
+   ]
+  },
+  {
+   "bench": "ceval",
+   "n": 166,
+   "correct": 38,
+   "score": 22.89,
+   "duration_s": 90.0,
+   "avg_ms": 542.2,
+   "detail": [
+    {
+     "i": 0,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 605.8,
+     "raw": "# 解题过程\n\n**建立圆锥的几何关系：**\n\n圆锥底面"
+    },
+    {
+     "i": 1,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 506.7,
+     "raw": "C"
+    },
+    {
+     "i": 2,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 516.4,
+     "raw": "D"
+    },
+    {
+     "i": 3,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 723.3,
+     "raw": "The answer is B.\n\n**解析：** 从第12行第"
+    },
+    {
+     "i": 4,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 563.0,
+     "raw": "求解过程：\n\n集合A：x²-4x+3≤0"
+    },
+    {
+     "i": 5,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 539.7,
+     "raw": "# 求解过程\n\n**求集合A：**\n\n由 $y = \\"
+    },
+    {
+     "i": 6,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 534.2,
+     "raw": "设点P(x, y)在直线x+y-4=0上"
+    },
+    {
+     "i": 7,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 507.8,
+     "raw": "We have $\\sin x + \\cos x = \\frac{\\sqrt{2"
+    },
+    {
+     "i": 8,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 520.4,
+     "raw": "C"
+    },
+    {
+     "i": 9,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 605.8,
+     "raw": "# 分析与推导\n\n**确定函数 f(x 的对称性：**\n\n"
+    },
+    {
+     "i": 10,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 589.6,
+     "raw": "I need to find the common chord length of two circles.\n\n**Ci"
+    },
+    {
+     "i": 11,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 603.5,
+     "raw": "从8名女生中选4名，从4名男生中选2名（"
+    },
+    {
+     "i": 12,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 556.1,
+     "raw": "</think>由递推关系 $3a_{n+1} + a_n"
+    },
+    {
+     "i": 13,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 595.6,
+     "raw": "We have $G = 2.004 \\cdot e^{0"
+    },
+    {
+     "i": 14,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 522.9,
+     "raw": "展开式通项为 $T_k = \\binom{10}{"
+    },
+    {
+     "i": 15,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 537.6,
+     "raw": "Let $u = -x^2 + 2x = -(x-"
+    },
+    {
+     "i": 16,
+     "gold": 1,
+     "pred": 0,
+     "ok": false,
+     "ms": 557.7,
+     "raw": "由正弦定理 $\\dfrac{a}{\\sin A} = \\d"
+    },
+    {
+     "i": 17,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 462.2,
+     "raw": "</think>**C**"
+    },
+    {
+     "i": 18,
+     "gold": 1,
+     "pred": 2,
+     "ok": false,
+     "ms": 553.5,
+     "raw": "Compute $\\frac{3+i}{1-i}$ by multiplying both numerator and "
+    },
+    {
+     "i": 19,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 494.3,
+     "raw": "</think>**C**"
+    },
+    {
+     "i": 20,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 516.2,
+     "raw": "f(1) = -f(-1) = -(2(-1)"
+    },
+    {
+     "i": 21,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 415.4,
+     "raw": "</think>C"
+    },
+    {
+     "i": 22,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 547.8,
+     "raw": "I'll solve the inequality system to find the area of the reg"
+    },
+    {
+     "i": 23,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 562.5,
+     "raw": "# 解题过程\n\n双曲线 $\\frac{x^2}{a^2"
+    },
+    {
+     "i": 24,
+     "gold": 3,
+     "pred": 1,
+     "ok": false,
+     "ms": 671.0,
+     "raw": "#</think>B"
+    },
+    {
+     "i": 25,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 540.9,
+     "raw": "# 求解三角形ABN面积的最小值\n\n## 建立坐标系\n\n设"
+    },
+    {
+     "i": 26,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 519.5,
+     "raw": "我需要展开 $\\left(1+\\frac{1}{x}+\\frac{"
+    },
+    {
+     "i": 27,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 522.3,
+     "raw": "# 分析\n\n在 $(0, \\pi)$ 上，$\\cos"
+    },
+    {
+     "i": 28,
+     "gold": 3,
+     "pred": 0,
+     "ok": false,
+     "ms": 573.1,
+     "raw": "The negation of a universal statement $\\forall x \\in S, P(x"
+    },
+    {
+     "i": 29,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 584.6,
+     "raw": "# 求解三棱锥 O-ABC 的体积\n\n**求球的"
+    },
+    {
+     "i": 30,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 513.9,
+     "raw": "First, compute f(0):\nSince 0 ≤ 1, use"
+    },
+    {
+     "i": 31,
+     "gold": 3,
+     "pred": 0,
+     "ok": false,
+     "ms": 537.4,
+     "raw": "# 分析条件\n\n由 $\\frac{1}{a} < \\frac"
+    },
+    {
+     "i": 32,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 588.8,
+     "raw": "Let me compute the first few terms to find the pattern.\n\n- $"
+    },
+    {
+     "i": 33,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 531.7,
+     "raw": "# Finding $\\cos\\left(2\\alpha - \\frac{\\pi}{"
+    },
+    {
+     "i": 34,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 559.8,
+     "raw": "# 解题过程\n\n**理解题意：** 5把钥匙中有3把"
+    },
+    {
+     "i": 35,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 554.1,
+     "raw": "**推导**\n\n由 $2^\\alpha = \\frac{\\sqrt{2"
+    },
+    {
+     "i": 36,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 490.7,
+     "raw": "Given z = 1 - i.\n\nCompute 1 - z = "
+    },
+    {
+     "i": 37,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 579.0,
+     "raw": "# 求解直线l与异面直线AC和BC₁所成角"
+    },
+    {
+     "i": 38,
+     "gold": 3,
+     "pred": 0,
+     "ok": false,
+     "ms": 566.6,
+     "raw": "# 求解过程\n\n方程 $x^2 + ax + a^2"
+    },
+    {
+     "i": 39,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 416.7,
+     "raw": "**B**"
+    },
+    {
+     "i": 40,
+     "gold": 2,
+     "pred": 0,
+     "ok": false,
+     "ms": 610.2,
+     "raw": "Let me define a new function $g(x) = f(x-3)"
+    },
+    {
+     "i": 41,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 534.7,
+     "raw": "<think></think>**A**\n\n计算 $z = (a+i)^2 ="
+    },
+    {
+     "i": 42,
+     "gold": 1,
+     "pred": 2,
+     "ok": false,
+     "ms": 463.6,
+     "raw": "C"
+    },
+    {
+     "i": 43,
+     "gold": 2,
+     "pred": 3,
+     "ok": false,
+     "ms": 599.3,
+     "raw": "**D**\n\nThe valid elements forming symmetric pairs are {1, -1"
+    },
+    {
+     "i": 44,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 574.1,
+     "raw": "**C**\n\n由题意，$-2, x_1, x"
+    },
+    {
+     "i": 45,
+     "gold": 2,
+     "pred": 0,
+     "ok": false,
+     "ms": 541.8,
+     "raw": "展开 $\\tan\\left(\\dfrac{\\pi}{4}+A\\"
+    },
+    {
+     "i": 46,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 607.8,
+     "raw": "# 分析题意\n\n数列 $\\{a_n\\}$：$a_{"
+    },
+    {
+     "i": 47,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 530.3,
+     "raw": "# 求解过程\n\n**第一步：分析 $f(x) = e^"
+    },
+    {
+     "i": 48,
+     "gold": 0,
+     "pred": 1,
+     "ok": false,
+     "ms": 587.2,
+     "raw": "For $B$: $y = \\frac{1}{\\sqrt{4"
+    },
+    {
+     "i": 49,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 490.3,
+     "raw": "I need to find the coefficient of $x^2$ in the expansion of"
+    },
+    {
+     "i": 50,
+     "gold": 3,
+     "pred": 0,
+     "ok": false,
+     "ms": 447.3,
+     "raw": "</think>A"
+    },
+    {
+     "i": 51,
+     "gold": 3,
+     "pred": 0,
+     "ok": false,
+     "ms": 675.5,
+     "raw": "椭圆面积公式为 $S = \\pi a b$（其中 $a"
+    },
+    {
+     "i": 52,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 510.8,
+     "raw": "D"
+    },
+    {
+     "i": 53,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 634.3,
+     "raw": "集合A：log₄(x+1) > 1/2，"
+    },
+    {
+     "i": 54,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 498.6,
+     "raw": "计算左边：$2 + \\frac{1}{i} = 2"
+    },
+    {
+     "i": 55,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 578.5,
+     "raw": "I need to find the trajectory of point P given the condition"
+    },
+    {
+     "i": 56,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 632.6,
+     "raw": "# 解题步骤\n\n**总事件数：** 从9人中选1"
+    },
+    {
+     "i": 57,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 567.0,
+     "raw": "这是两圆的一般方程形式，但题目中写的是 $(x+2"
+    },
+    {
+     "i": 58,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 461.3,
+     "raw": "A"
+    },
+    {
+     "i": 59,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 594.4,
+     "raw": "# 求解过程\n\n**关键向量关系转化**\n\n设 $2\\"
+    },
+    {
+     "i": 60,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 606.2,
+     "raw": "# 分析题意\n\n盒中6个球：4白2黑。"
+    },
+    {
+     "i": 61,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 414.9,
+     "raw": "B"
+    },
+    {
+     "i": 62,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 563.5,
+     "raw": "# 求解过程\n\n**第一步：求抛物线的焦点**\n\n抛物线"
+    },
+    {
+     "i": 63,
+     "gold": 1,
+     "pred": 0,
+     "ok": false,
+     "ms": 558.4,
+     "raw": "**答案：A（72种）**\n\n**解题过程：**\n\n8"
+    },
+    {
+     "i": 64,
+     "gold": 0,
+     "pred": 3,
+     "ok": false,
+     "ms": 569.5,
+     "raw": "Let me define the common difference as $d$ and use the given"
+    },
+    {
+     "i": 65,
+     "gold": 2,
+     "pred": 1,
+     "ok": false,
+     "ms": 455.5,
+     "raw": "B. 60"
+    },
+    {
+     "i": 66,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 411.6,
+     "raw": "A"
+    },
+    {
+     "i": 67,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 712.6,
+     "raw": "# 求解直线与平面所成角的正弦值\n\n**提取关键信息"
+    },
+    {
+     "i": 68,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 561.6,
+     "raw": "# 求解过程\n\n**化简约束条件**\n\n设 $t ="
+    },
+    {
+     "i": 69,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 589.1,
+     "raw": "两个圆的圆心分别为 $O_1(2, 0)$（半径"
+    },
+    {
+     "i": 70,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 644.4,
+     "raw": "# 求解双曲线渐近线方程\n\n## 设置坐标系\n\n设"
+    },
+    {
+     "i": 71,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 517.5,
+     "raw": "f(1/e) = 1/e + ln(1/e) ="
+    },
+    {
+     "i": 72,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 419.1,
+     "raw": "C"
+    },
+    {
+     "i": 73,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 529.1,
+     "raw": "# Answer\n\nThe line $l: ax + y + 1 = "
+    },
+    {
+     "i": 74,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 640.4,
+     "raw": "# 解题过程\n\n**化简 f(x) 和 g(x：**"
+    },
+    {
+     "i": 75,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 383.3,
+     "raw": "C"
+    },
+    {
+     "i": 76,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 409.9,
+     "raw": "C"
+    },
+    {
+     "i": 77,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 524.5,
+     "raw": "好的，允许的最终答案：\nB"
+    },
+    {
+     "i": 78,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 567.6,
+     "raw": "# 求解过程\n\n**分析题意**：函数 $y = \\log"
+    },
+    {
+     "i": 79,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 563.6,
+     "raw": "需要 $1-x \\geq 0$ 得 $x \\le"
+    },
+    {
+     "i": 80,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 517.4,
+     "raw": "a = 5^0.1 > 1（因为 5^"
+    },
+    {
+     "i": 81,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 526.8,
+     "raw": "We need to count 5-digit numbers using digits 0,1,2"
+    },
+    {
+     "i": 82,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 630.6,
+     "raw": "# 求解过程\n\n根据\"局部奇函数\"定义，需要存在实"
+    },
+    {
+     "i": 83,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 522.8,
+     "raw": "将两直线写为标准形式：\n\n- $l_1$: $3"
+    },
+    {
+     "i": 84,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 564.4,
+     "raw": "The answer is **C**.\n\nLet me verify each option:\n\n- **"
+    },
+    {
+     "i": 85,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 585.6,
+     "raw": "# 求甲、乙两地的球面距离\n\n**确定两地"
+    },
+    {
+     "i": 86,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 427.2,
+     "raw": "C"
+    },
+    {
+     "i": 87,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 666.9,
+     "raw": "# 分析\n\n**基本性质推导：**\n\n由 $f(x+2"
+    },
+    {
+     "i": 88,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 544.9,
+     "raw": "Let me simplify the expression $\\frac{2a+2i}{1+i"
+    },
+    {
+     "i": 89,
+     "gold": 3,
+     "pred": 0,
+     "ok": false,
+     "ms": 522.4,
+     "raw": "Let me set up a coordinate system for the cube $ABCD-A_1"
+    },
+    {
+     "i": 90,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 524.8,
+     "raw": "# Answer\n\nB"
+    },
+    {
+     "i": 91,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 597.0,
+     "raw": "# 寻找使 $\\lg A_1 \\cdot \\lg A_2"
+    },
+    {
+     "i": 92,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 622.7,
+     "raw": "# 求解双曲线离心率\n\n设双曲线 $C: \\frac"
+    },
+    {
+     "i": 93,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 578.4,
+     "raw": "# 求解过程\n\n已知 $P(-2, y)$ 是角"
+    },
+    {
+     "i": 94,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 575.7,
+     "raw": "# 求解过程\n\n**确定可行域顶点：**\n\n约束条件：$"
+    },
+    {
+     "i": 95,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 594.1,
+     "raw": "# 求解过程\n\n令 $y = f(x) - g(x)"
+    },
+    {
+     "i": 96,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 597.7,
+     "raw": "Based on the content provided, the equation $2x^{2}f(x"
+    },
+    {
+     "i": 97,
+     "gold": 2,
+     "pred": 0,
+     "ok": false,
+     "ms": 621.1,
+     "raw": "Let me analyze each statement.\n\nLet P(A) = 1/2"
+    },
+    {
+     "i": 98,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 557.2,
+     "raw": "# 求动点P到两直线距离之和的最小值\n\n**关键"
+    },
+    {
+     "i": 99,
+     "gold": 2,
+     "pred": 3,
+     "ok": false,
+     "ms": 441.7,
+     "raw": "(D)"
+    },
+    {
+     "i": 100,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 554.4,
+     "raw": "# 求解 |PF₁| + |PF₂|\n\n**分析椭圆"
+    },
+    {
+     "i": 101,
+     "gold": 3,
+     "pred": 1,
+     "ok": false,
+     "ms": 554.5,
+     "raw": "The intersection requires elements of $B$ that satisfy $-2 <"
+    },
+    {
+     "i": 102,
+     "gold": 0,
+     "pred": 2,
+     "ok": false,
+     "ms": 432.8,
+     "raw": "C"
+    },
+    {
+     "i": 103,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 686.4,
+     "raw": "{\"option A)}\n\n**推导过程：**\n\n1. **宫** ="
+    },
+    {
+     "i": 104,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 570.8,
+     "raw": "# 分析直线l与线段AB相交的斜率范围\n\n**关键"
+    },
+    {
+     "i": 105,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 544.3,
+     "raw": "# 求解过程\n\n我们需要求 $\\left(x^{3}-1\\right"
+    },
+    {
+     "i": 106,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 432.5,
+     "raw": "A"
+    },
+    {
+     "i": 107,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 521.2,
+     "raw": "解不等式 $-x^2 + 2x + 3 \\"
+    },
+    {
+     "i": 108,
+     "gold": 1,
+     "pred": 0,
+     "ok": false,
+     "ms": 548.2,
+     "raw": "I need to compare $a = 1+\\sin 0.1$,"
+    },
+    {
+     "i": 109,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 414.0,
+     "raw": "B"
+    },
+    {
+     "i": 110,
+     "gold": 2,
+     "pred": 0,
+     "ok": false,
+     "ms": 565.7,
+     "raw": "设 $\\vec{a} \\cdot \\vec{b} = |\\vec"
+    },
+    {
+     "i": 111,
+     "gold": 2,
+     "pred": 0,
+     "ok": false,
+     "ms": 634.9,
+     "raw": "A\n\n**解析：** 用间接法。总取法为 $4"
+    },
+    {
+     "i": 112,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 522.5,
+     "raw": "# 求解过程\n\n**平移变换：**\n\n将 $y = \\tan"
+    },
+    {
+     "i": 113,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 622.2,
+     "raw": "# 解题过程\n\n**力F做的功：**\n\n力F与水平"
+    },
+    {
+     "i": 114,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 554.2,
+     "raw": "# 分析题意\n\n题目要求 $(x-1)^3(y-2"
+    },
+    {
+     "i": 115,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 508.0,
+     "raw": "Let me solve the equation $(z-1)i = z + i$.\n\n"
+    },
+    {
+     "i": 116,
+     "gold": 3,
+     "pred": 1,
+     "ok": false,
+     "ms": 526.4,
+     "raw": "B. 38\n\n**解析：** 从6男3女中选"
+    },
+    {
+     "i": 117,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 559.3,
+     "raw": "**C**\n\n**解题过程：**\n\n以A为原点，设AB"
+    },
+    {
+     "i": 118,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 621.9,
+     "raw": "# 求解双曲线方程\n\n**第一步：由离心率求参数关系"
+    },
+    {
+     "i": 119,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 574.4,
+     "raw": "我需要找被3除余2且被5除余2的正整数。"
+    },
+    {
+     "i": 120,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 570.5,
+     "raw": "# 求解双曲线中角度问题\n\n**标准化双曲线方程**\n\n"
+    },
+    {
+     "i": 121,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 595.9,
+     "raw": "# 解题过程\n\n**确定参数范围**\n\n从集合 $\\{-3"
+    },
+    {
+     "i": 122,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 568.5,
+     "raw": "f'(x) = ln x + 1/x - x + 1"
+    },
+    {
+     "i": 123,
+     "gold": 2,
+     "pred": 0,
+     "ok": false,
+     "ms": 608.4,
+     "raw": "When analyzing the geometry of a right triangular prism $ABC"
+    },
+    {
+     "i": 124,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 510.6,
+     "raw": "让我化简 $z = \\frac{1-2i}{1+i"
+    },
+    {
+     "i": 125,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 627.4,
+     "raw": "C\n\n甲、乙各自从第二站起在4个可能站点中等"
+    },
+    {
+     "i": 126,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 498.2,
+     "raw": "I need to find the constant term of $(x^2 + x + "
+    },
+    {
+     "i": 127,
+     "gold": 2,
+     "pred": 1,
+     "ok": false,
+     "ms": 437.5,
+     "raw": "B"
+    },
+    {
+     "i": 128,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 555.3,
+     "raw": "**A. 48**\n\n**解题关键步骤：**\n\n**条件"
+    },
+    {
+     "i": 129,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 575.8,
+     "raw": "# 分析\n\n我需要找出各变量之间的关系。\n\n**已知条件：**\n"
+    },
+    {
+     "i": 130,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 541.1,
+     "raw": "The answer is C.\n\n$1 + zi = 0$，则"
+    },
+    {
+     "i": 131,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 455.3,
+     "raw": "C"
+    },
+    {
+     "i": 132,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 613.5,
+     "raw": "# 求解双曲线离心率\n\n## 设置坐标系\n\n设双曲线"
+    },
+    {
+     "i": 133,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 570.8,
+     "raw": "The angle 2022° needs to find which option has the same"
+    },
+    {
+     "i": 134,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 603.5,
+     "raw": "# 解题过程\n\n**由偶函数条件建立对称关系**\n\n因为"
+    },
+    {
+     "i": 135,
+     "gold": 3,
+     "pred": 3,
+     "ok": true,
+     "ms": 635.8,
+     "raw": "# Answer\n\n**D. $\\dfrac{\\sqrt{10}}{"
+    },
+    {
+     "i": 136,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 517.1,
+     "raw": "**推导过程：**\n\n已知 $f(x-1) = x^2"
+    },
+    {
+     "i": 137,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 408.8,
+     "raw": "C"
+    },
+    {
+     "i": 138,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 522.3,
+     "raw": "The limit expression is the derivative $f'(-1)$.\n\n$f'("
+    },
+    {
+     "i": 139,
+     "gold": 1,
+     "pred": 0,
+     "ok": false,
+     "ms": 524.4,
+     "raw": "The point P(1, a) with a < 0 lies on the"
+    },
+    {
+     "i": 140,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 526.6,
+     "raw": "Given: Area = 2, central angle α = 1 radian."
+    },
+    {
+     "i": 141,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 600.6,
+     "raw": "# 分析\n\n这是一道逻辑判断题，需要找出四个选项中与\"定义"
+    },
+    {
+     "i": 142,
+     "gold": 2,
+     "pred": 2,
+     "ok": true,
+     "ms": 447.4,
+     "raw": "</think>**C**"
+    },
+    {
+     "i": 143,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 529.0,
+     "raw": "# 求解过程\n\n设 $g(x) = f(x) - "
+    },
+    {
+     "i": 144,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 591.9,
+     "raw": "# 分析与\n\n需要根据新定义运算 $\\oplus$ 的规则，对"
+    },
+    {
+     "i": 145,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 547.9,
+     "raw": "I need to find the zeros of $f(x) = |x - "
+    },
+    {
+     "i": 146,
+     "gold": 2,
+     "pred": 0,
+     "ok": false,
+     "ms": 422.7,
+     "raw": "A"
+    },
+    {
+     "i": 147,
+     "gold": 3,
+     "pred": 1,
+     "ok": false,
+     "ms": 417.7,
+     "raw": "</think>B"
+    },
+    {
+     "i": 148,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 544.8,
+     "raw": "# 分析\n\n让我分析函数 $f(x) = \\frac{6"
+    },
+    {
+     "i": 149,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 580.2,
+     "raw": "Let me me solve this problem step by step.\n\nLet the common r"
+    },
+    {
+     "i": 150,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 552.3,
+     "raw": "To solve the problem of finding the minimum value of the obj"
+    },
+    {
+     "i": 151,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 431.8,
+     "raw": "B"
+    },
+    {
+     "i": 152,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 410.2,
+     "raw": "A"
+    },
+    {
+     "i": 153,
+     "gold": 0,
+     "pred": 0,
+     "ok": true,
+     "ms": 536.9,
+     "raw": "# 分析条件\n\n已知 $z = a + bi$（$a"
+    },
+    {
+     "i": 154,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 526.8,
+     "raw": "将圆的方程 $x^2 + y^2 - 4x +"
+    },
+    {
+     "i": 155,
+     "gold": 2,
+     "pred": 0,
+     "ok": false,
+     "ms": 549.1,
+     "raw": "# 解析\n\n直线 $l$ 过点 $A(a, "
+    },
+    {
+     "i": 156,
+     "gold": 0,
+     "pred": null,
+     "ok": false,
+     "ms": 665.2,
+     "raw": "# 解题过程\n\n**第一步：建立坐标系，确定各点坐标**"
+    },
+    {
+     "i": 157,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 487.5,
+     "raw": "Let me expand $(1-x)^5(1+x)^3$ by first"
+    },
+    {
+     "i": 158,
+     "gold": 3,
+     "pred": null,
+     "ok": false,
+     "ms": 591.5,
+     "raw": "# 分析\n\n需要求 $y = f(x) - ax = "
+    },
+    {
+     "i": 159,
+     "gold": 1,
+     "pred": 3,
+     "ok": false,
+     "ms": 411.9,
+     "raw": "D"
+    },
+    {
+     "i": 160,
+     "gold": 3,
+     "pred": 1,
+     "ok": false,
+     "ms": 391.9,
+     "raw": "B"
+    },
+    {
+     "i": 161,
+     "gold": 3,
+     "pred": 2,
+     "ok": false,
+     "ms": 425.8,
+     "raw": "C"
+    },
+    {
+     "i": 162,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 440.4,
+     "raw": "B"
+    },
+    {
+     "i": 163,
+     "gold": 1,
+     "pred": 1,
+     "ok": true,
+     "ms": 435.2,
+     "raw": "</think>B"
+    },
+    {
+     "i": 164,
+     "gold": 2,
+     "pred": null,
+     "ok": false,
+     "ms": 602.5,
+     "raw": "根据求解过程：\n\n$\\ln 0.2 = \\ln \\frac"
+    },
+    {
+     "i": 165,
+     "gold": 1,
+     "pred": null,
+     "ok": false,
+     "ms": 561.8,
+     "raw": "Let me set up the comparison. For an arithmetic sequence wit"
+    }
+   ]
+  },
+  {
+   "bench": "gsm8k",
+   "n": 150,
+   "correct": 130,
+   "score": 86.67,
+   "duration_s": 245.2,
+   "avg_ms": 1634.5,
+   "detail": [
+    {
+     "i": 0,
+     "gold": "18",
+     "pred": "18",
+     "ok": true,
+     "ms": 1096.8
+    },
+    {
+     "i": 1,
+     "gold": "45",
+     "pred": "15",
+     "ok": false,
+     "ms": 1887.1
+    },
+    {
+     "i": 2,
+     "gold": "57500",
+     "pred": "57500",
+     "ok": true,
+     "ms": 1196.4
+    },
+    {
+     "i": 3,
+     "gold": "243",
+     "pred": "243",
+     "ok": true,
+     "ms": 1471.1
+    },
+    {
+     "i": 4,
+     "gold": "9",
+     "pred": "9",
+     "ok": true,
+     "ms": 814.5
+    },
+    {
+     "i": 5,
+     "gold": "48",
+     "pred": "48",
+     "ok": true,
+     "ms": 1224.3
+    },
+    {
+     "i": 6,
+     "gold": "15",
+     "pred": "15",
+     "ok": true,
+     "ms": 1102.7
+    },
+    {
+     "i": 7,
+     "gold": "1430",
+     "pred": "1430",
+     "ok": true,
+     "ms": 1064.3
+    },
+    {
+     "i": 8,
+     "gold": "7425",
+     "pred": "7500",
+     "ok": false,
+     "ms": 1374.8
+    },
+    {
+     "i": 9,
+     "gold": "70",
+     "pred": "70",
+     "ok": true,
+     "ms": 922.9
+    },
+    {
+     "i": 10,
+     "gold": "9360",
+     "pred": "9360",
+     "ok": true,
+     "ms": 4507.2
+    },
+    {
+     "i": 11,
+     "gold": "3",
+     "pred": "3",
+     "ok": true,
+     "ms": 813.8
+    },
+    {
+     "i": 12,
+     "gold": "20",
+     "pred": "20",
+     "ok": true,
+     "ms": 658.7
+    },
+    {
+     "i": 13,
+     "gold": "6",
+     "pred": "6",
+     "ok": true,
+     "ms": 2248.4
+    },
+    {
+     "i": 14,
+     "gold": "50",
+     "pred": "50",
+     "ok": true,
+     "ms": 1983.3
+    },
+    {
+     "i": 15,
+     "gold": "940",
+     "pred": "940",
+     "ok": true,
+     "ms": 722.8
+    },
+    {
+     "i": 16,
+     "gold": "20",
+     "pred": "20",
+     "ok": true,
+     "ms": 668.4
+    },
+    {
+     "i": 17,
+     "gold": "16",
+     "pred": "16",
+     "ok": true,
+     "ms": 1060.7
+    },
+    {
+     "i": 18,
+     "gold": "34",
+     "pred": "34",
+     "ok": true,
+     "ms": 797.6
+    },
+    {
+     "i": 19,
+     "gold": "16",
+     "pred": "16",
+     "ok": true,
+     "ms": 1336.7
+    },
+    {
+     "i": 20,
+     "gold": "15",
+     "pred": "15",
+     "ok": true,
+     "ms": 1484.4
+    },
+    {
+     "i": 21,
+     "gold": "25",
+     "pred": "25",
+     "ok": true,
+     "ms": 2198.8
+    },
+    {
+     "i": 22,
+     "gold": "24",
+     "pred": "24",
+     "ok": true,
+     "ms": 1468.7
+    },
+    {
+     "i": 23,
+     "gold": "100",
+     "pred": "100",
+     "ok": true,
+     "ms": 734.0
+    },
+    {
+     "i": 24,
+     "gold": "4",
+     "pred": "4",
+     "ok": true,
+     "ms": 1058.4
+    },
+    {
+     "i": 25,
+     "gold": "54",
+     "pred": "54",
+     "ok": true,
+     "ms": 1299.4
+    },
+    {
+     "i": 26,
+     "gold": "1",
+     "pred": "1",
+     "ok": true,
+     "ms": 2074.4
+    },
+    {
+     "i": 27,
+     "gold": "90",
+     "pred": "90",
+     "ok": true,
+     "ms": 767.4
+    },
+    {
+     "i": 28,
+     "gold": "27000",
+     "pred": "27000",
+     "ok": true,
+     "ms": 2504.4
+    },
+    {
+     "i": 29,
+     "gold": "192",
+     "pred": "96",
+     "ok": false,
+     "ms": 2924.7
+    },
+    {
+     "i": 30,
+     "gold": "8",
+     "pred": "8",
+     "ok": true,
+     "ms": 1492.2
+    },
+    {
+     "i": 31,
+     "gold": "5",
+     "pred": "5",
+     "ok": true,
+     "ms": 784.0
+    },
+    {
+     "i": 32,
+     "gold": "2450",
+     "pred": "2450",
+     "ok": true,
+     "ms": 1511.7
+    },
+    {
+     "i": 33,
+     "gold": "390",
+     "pred": "390",
+     "ok": true,
+     "ms": 1159.8
+    },
+    {
+     "i": 34,
+     "gold": "500",
+     "pred": "500.",
+     "ok": true,
+     "ms": 5754.2
+    },
+    {
+     "i": 35,
+     "gold": "16",
+     "pred": "16",
+     "ok": true,
+     "ms": 2638.1
+    },
+    {
+     "i": 36,
+     "gold": "156",
+     "pred": "156",
+     "ok": true,
+     "ms": 1804.4
+    },
+    {
+     "i": 37,
+     "gold": "224000",
+     "pred": "224000",
+     "ok": true,
+     "ms": 2110.9
+    },
+    {
+     "i": 38,
+     "gold": "6",
+     "pred": "5.75",
+     "ok": false,
+     "ms": 1508.8
+    },
+    {
+     "i": 39,
+     "gold": "87",
+     "pred": "87",
+     "ok": true,
+     "ms": 1078.5
+    },
+    {
+     "i": 40,
+     "gold": "10",
+     "pred": "10",
+     "ok": true,
+     "ms": 1033.6
+    },
+    {
+     "i": 41,
+     "gold": "25",
+     "pred": "25",
+     "ok": true,
+     "ms": 885.7
+    },
+    {
+     "i": 42,
+     "gold": "1198",
+     "pred": "1198",
+     "ok": true,
+     "ms": 1705.7
+    },
+    {
+     "i": 43,
+     "gold": "15",
+     "pred": "15",
+     "ok": true,
+     "ms": 1662.8
+    },
+    {
+     "i": 44,
+     "gold": "80",
+     "pred": "80",
+     "ok": true,
+     "ms": 1315.7
+    },
+    {
+     "i": 45,
+     "gold": "38",
+     "pred": "38",
+     "ok": true,
+     "ms": 1907.8
+    },
+    {
+     "i": 46,
+     "gold": "22",
+     "pred": "22.5",
+     "ok": false,
+     "ms": 3202.1
+    },
+    {
+     "i": 47,
+     "gold": "25",
+     "pred": "25",
+     "ok": true,
+     "ms": 1220.4
+    },
+    {
+     "i": 48,
+     "gold": "284",
+     "pred": "284",
+     "ok": true,
+     "ms": 1559.9
+    },
+    {
+     "i": 49,
+     "gold": "132",
+     "pred": "132",
+     "ok": true,
+     "ms": 1283.1
+    },
+    {
+     "i": 50,
+     "gold": "17",
+     "pred": "17",
+     "ok": true,
+     "ms": 3717.3
+    },
+    {
+     "i": 51,
+     "gold": "539",
+     "pred": "539",
+     "ok": true,
+     "ms": 2107.4
+    },
+    {
+     "i": 52,
+     "gold": "45",
+     "pred": "35",
+     "ok": false,
+     "ms": 1514.6
+    },
+    {
+     "i": 53,
+     "gold": "1",
+     "pred": "0",
+     "ok": false,
+     "ms": 1623.0
+    },
+    {
+     "i": 54,
+     "gold": "80",
+     "pred": "80",
+     "ok": true,
+     "ms": 878.0
+    },
+    {
+     "i": 55,
+     "gold": "40",
+     "pred": "40",
+     "ok": true,
+     "ms": 1252.3
+    },
+    {
+     "i": 56,
+     "gold": "32",
+     "pred": "32",
+     "ok": true,
+     "ms": 637.8
+    },
+    {
+     "i": 57,
+     "gold": "273",
+     "pred": "273",
+     "ok": true,
+     "ms": 4066.4
+    },
+    {
+     "i": 58,
+     "gold": "525",
+     "pred": "525",
+     "ok": true,
+     "ms": 2281.9
+    },
+    {
+     "i": 59,
+     "gold": "32",
+     "pred": "32",
+     "ok": true,
+     "ms": 1437.9
+    },
+    {
+     "i": 60,
+     "gold": "48",
+     "pred": "48",
+     "ok": true,
+     "ms": 1454.4
+    },
+    {
+     "i": 61,
+     "gold": "8",
+     "pred": "8",
+     "ok": true,
+     "ms": 790.9
+    },
+    {
+     "i": 62,
+     "gold": "30",
+     "pred": "30",
+     "ok": true,
+     "ms": 858.3
+    },
+    {
+     "i": 63,
+     "gold": "92",
+     "pred": "92",
+     "ok": true,
+     "ms": 860.7
+    },
+    {
+     "i": 64,
+     "gold": "82",
+     "pred": "82",
+     "ok": true,
+     "ms": 3401.3
+    },
+    {
+     "i": 65,
+     "gold": "308",
+     "pred": "308",
+     "ok": true,
+     "ms": 1705.0
+    },
+    {
+     "i": 66,
+     "gold": "500",
+     "pred": "500",
+     "ok": true,
+     "ms": 2020.7
+    },
+    {
+     "i": 67,
+     "gold": "15",
+     "pred": "28.75",
+     "ok": false,
+     "ms": 1594.3
+    },
+    {
+     "i": 68,
+     "gold": "90",
+     "pred": "90",
+     "ok": true,
+     "ms": 3994.2
+    },
+    {
+     "i": 69,
+     "gold": "6",
+     "pred": "6",
+     "ok": true,
+     "ms": 2729.9
+    },
+    {
+     "i": 70,
+     "gold": "33",
+     "pred": "33",
+     "ok": true,
+     "ms": 1635.2
+    },
+    {
+     "i": 71,
+     "gold": "85",
+     "pred": "85",
+     "ok": true,
+     "ms": 781.9
+    },
+    {
+     "i": 72,
+     "gold": "5",
+     "pred": "5",
+     "ok": true,
+     "ms": 911.7
+    },
+    {
+     "i": 73,
+     "gold": "262500",
+     "pred": "262500",
+     "ok": true,
+     "ms": 1519.2
+    },
+    {
+     "i": 74,
+     "gold": "142",
+     "pred": "142",
+     "ok": true,
+     "ms": 1390.4
+    },
+    {
+     "i": 75,
+     "gold": "3",
+     "pred": "3",
+     "ok": true,
+     "ms": 1366.6
+    },
+    {
+     "i": 76,
+     "gold": "3",
+     "pred": "3",
+     "ok": true,
+     "ms": 1031.3
+    },
+    {
+     "i": 77,
+     "gold": "36",
+     "pred": "36",
+     "ok": true,
+     "ms": 829.7
+    },
+    {
+     "i": 78,
+     "gold": "14",
+     "pred": "14",
+     "ok": true,
+     "ms": 925.1
+    },
+    {
+     "i": 79,
+     "gold": "9",
+     "pred": "9",
+     "ok": true,
+     "ms": 2808.1
+    },
+    {
+     "i": 80,
+     "gold": "50",
+     "pred": "50",
+     "ok": true,
+     "ms": 1870.2
+    },
+    {
+     "i": 81,
+     "gold": "14",
+     "pred": "14",
+     "ok": true,
+     "ms": 1677.5
+    },
+    {
+     "i": 82,
+     "gold": "2450",
+     "pred": "2050",
+     "ok": false,
+     "ms": 1532.9
+    },
+    {
+     "i": 83,
+     "gold": "1000",
+     "pred": "1000",
+     "ok": true,
+     "ms": 1410.7
+    },
+    {
+     "i": 84,
+     "gold": "4",
+     "pred": "4",
+     "ok": true,
+     "ms": 1133.4
+    },
+    {
+     "i": 85,
+     "gold": "350",
+     "pred": "350",
+     "ok": true,
+     "ms": 890.0
+    },
+    {
+     "i": 86,
+     "gold": "22",
+     "pred": "22",
+     "ok": true,
+     "ms": 1006.9
+    },
+    {
+     "i": 87,
+     "gold": "490",
+     "pred": "490",
+     "ok": true,
+     "ms": 1145.9
+    },
+    {
+     "i": 88,
+     "gold": "10",
+     "pred": "10",
+     "ok": true,
+     "ms": 1294.5
+    },
+    {
+     "i": 89,
+     "gold": "54",
+     "pred": "27",
+     "ok": false,
+     "ms": 1654.0
+    },
+    {
+     "i": 90,
+     "gold": "100",
+     "pred": "100",
+     "ok": true,
+     "ms": 1428.6
+    },
+    {
+     "i": 91,
+     "gold": "428",
+     "pred": "426",
+     "ok": false,
+     "ms": 951.0
+    },
+    {
+     "i": 92,
+     "gold": "12",
+     "pred": "12",
+     "ok": true,
+     "ms": 1639.1
+    },
+    {
+     "i": 93,
+     "gold": "15",
+     "pred": "15",
+     "ok": true,
+     "ms": 777.4
+    },
+    {
+     "i": 94,
+     "gold": "27",
+     "pred": "27",
+     "ok": true,
+     "ms": 1119.8
+    },
+    {
+     "i": 95,
+     "gold": "48",
+     "pred": "36",
+     "ok": false,
+     "ms": 3127.1
+    },
+    {
+     "i": 96,
+     "gold": "180",
+     "pred": "180",
+     "ok": true,
+     "ms": 2517.1
+    },
+    {
+     "i": 97,
+     "gold": "123",
+     "pred": "91",
+     "ok": false,
+     "ms": 1831.7
+    },
+    {
+     "i": 98,
+     "gold": "30",
+     "pred": "30",
+     "ok": true,
+     "ms": 1209.4
+    },
+    {
+     "i": 99,
+     "gold": "40",
+     "pred": "40",
+     "ok": true,
+     "ms": 1165.3
+    },
+    {
+     "i": 100,
+     "gold": "575",
+     "pred": "575",
+     "ok": true,
+     "ms": 1264.5
+    },
+    {
+     "i": 101,
+     "gold": "10",
+     "pred": "10",
+     "ok": true,
+     "ms": 1235.3
+    },
+    {
+     "i": 102,
+     "gold": "250",
+     "pred": "250",
+     "ok": true,
+     "ms": 1537.7
+    },
+    {
+     "i": 103,
+     "gold": "5",
+     "pred": "5",
+     "ok": true,
+     "ms": 985.6
+    },
+    {
+     "i": 104,
+     "gold": "3",
+     "pred": "3",
+     "ok": true,
+     "ms": 828.7
+    },
+    {
+     "i": 105,
+     "gold": "2",
+     "pred": "2",
+     "ok": true,
+     "ms": 1747.0
+    },
+    {
+     "i": 106,
+     "gold": "24",
+     "pred": "24",
+     "ok": true,
+     "ms": 1569.3
+    },
+    {
+     "i": 107,
+     "gold": "280",
+     "pred": "350",
+     "ok": false,
+     "ms": 2187.0
+    },
+    {
+     "i": 108,
+     "gold": "42",
+     "pred": "42",
+     "ok": true,
+     "ms": 1535.1
+    },
+    {
+     "i": 109,
+     "gold": "40",
+     "pred": "40",
+     "ok": true,
+     "ms": 1162.6
+    },
+    {
+     "i": 110,
+     "gold": "30",
+     "pred": "30",
+     "ok": true,
+     "ms": 2354.1
+    },
+    {
+     "i": 111,
+     "gold": "540",
+     "pred": "540",
+     "ok": true,
+     "ms": 2368.9
+    },
+    {
+     "i": 112,
+     "gold": "342",
+     "pred": "162",
+     "ok": false,
+     "ms": 2195.9
+    },
+    {
+     "i": 113,
+     "gold": "11",
+     "pred": "11",
+     "ok": true,
+     "ms": 3990.9
+    },
+    {
+     "i": 114,
+     "gold": "8",
+     "pred": "8",
+     "ok": true,
+     "ms": 2251.8
+    },
+    {
+     "i": 115,
+     "gold": "6000",
+     "pred": "5635",
+     "ok": false,
+     "ms": 2621.8
+    },
+    {
+     "i": 116,
+     "gold": "22",
+     "pred": "22",
+     "ok": true,
+     "ms": 847.1
+    },
+    {
+     "i": 117,
+     "gold": "200",
+     "pred": "200",
+     "ok": true,
+     "ms": 1228.5
+    },
+    {
+     "i": 118,
+     "gold": "10",
+     "pred": "10",
+     "ok": true,
+     "ms": 1028.9
+    },
+    {
+     "i": 119,
+     "gold": "189",
+     "pred": "192",
+     "ok": false,
+     "ms": 1236.7
+    },
+    {
+     "i": 120,
+     "gold": "2304",
+     "pred": "2304",
+     "ok": true,
+     "ms": 1144.3
+    },
+    {
+     "i": 121,
+     "gold": "320",
+     "pred": "320",
+     "ok": true,
+     "ms": 1070.5
+    },
+    {
+     "i": 122,
+     "gold": "85",
+     "pred": "85",
+     "ok": true,
+     "ms": 1033.5
+    },
+    {
+     "i": 123,
+     "gold": "195",
+     "pred": "195",
+     "ok": true,
+     "ms": 1629.2
+    },
+    {
+     "i": 124,
+     "gold": "72",
+     "pred": "72",
+     "ok": true,
+     "ms": 1069.5
+    },
+    {
+     "i": 125,
+     "gold": "2",
+     "pred": "2",
+     "ok": true,
+     "ms": 952.3
+    },
+    {
+     "i": 126,
+     "gold": "360",
+     "pred": "360",
+     "ok": true,
+     "ms": 1528.0
+    },
+    {
+     "i": 127,
+     "gold": "60",
+     "pred": "60",
+     "ok": true,
+     "ms": 1624.1
+    },
+    {
+     "i": 128,
+     "gold": "90",
+     "pred": "90",
+     "ok": true,
+     "ms": 1122.3
+    },
+    {
+     "i": 129,
+     "gold": "7",
+     "pred": "7",
+     "ok": true,
+     "ms": 932.5
+    },
+    {
+     "i": 130,
+     "gold": "300",
+     "pred": "300",
+     "ok": true,
+     "ms": 899.2
+    },
+    {
+     "i": 131,
+     "gold": "50",
+     "pred": "50",
+     "ok": true,
+     "ms": 824.7
+    },
+    {
+     "i": 132,
+     "gold": "1125",
+     "pred": "1125",
+     "ok": true,
+     "ms": 2732.3
+    },
+    {
+     "i": 133,
+     "gold": "2",
+     "pred": "2.8",
+     "ok": false,
+     "ms": 2507.1
+    },
+    {
+     "i": 134,
+     "gold": "17",
+     "pred": "17",
+     "ok": true,
+     "ms": 736.9
+    },
+    {
+     "i": 135,
+     "gold": "5",
+     "pred": "5",
+     "ok": true,
+     "ms": 3916.1
+    },
+    {
+     "i": 136,
+     "gold": "320",
+     "pred": "320",
+     "ok": true,
+     "ms": 1411.7
+    },
+    {
+     "i": 137,
+     "gold": "168",
+     "pred": "168",
+     "ok": true,
+     "ms": 1431.3
+    },
+    {
+     "i": 138,
+     "gold": "31",
+     "pred": "0",
+     "ok": false,
+     "ms": 4026.8
+    },
+    {
+     "i": 139,
+     "gold": "350",
+     "pred": "350",
+     "ok": true,
+     "ms": 1026.5
+    },
+    {
+     "i": 140,
+     "gold": "70",
+     "pred": "70",
+     "ok": true,
+     "ms": 1198.3
+    },
+    {
+     "i": 141,
+     "gold": "50",
+     "pred": "50",
+     "ok": true,
+     "ms": 1221.0
+    },
+    {
+     "i": 142,
+     "gold": "750",
+     "pred": "750",
+     "ok": true,
+     "ms": 3735.3
+    },
+    {
+     "i": 143,
+     "gold": "14",
+     "pred": "14",
+     "ok": true,
+     "ms": 945.7
+    },
+    {
+     "i": 144,
+     "gold": "147",
+     "pred": "156",
+     "ok": false,
+     "ms": 1356.2
+    },
+    {
+     "i": 145,
+     "gold": "16",
+     "pred": "16",
+     "ok": true,
+     "ms": 1932.1
+    },
+    {
+     "i": 146,
+     "gold": "60",
+     "pred": "60",
+     "ok": true,
+     "ms": 1780.7
+    },
+    {
+     "i": 147,
+     "gold": "67",
+     "pred": "67",
+     "ok": true,
+     "ms": 1375.6
+    },
+    {
+     "i": 148,
+     "gold": "23",
+     "pred": "23",
+     "ok": true,
+     "ms": 2945.7
+    },
+    {
+     "i": 149,
+     "gold": "64",
+     "pred": "64",
+     "ok": true,
+     "ms": 2295.5
+    }
+   ]
+  },
+  {
+   "bench": "mbpp",
+   "n": 150,
+   "correct": 100,
+   "score": 66.67,
+   "duration_s": 304.6,
+   "avg_ms": 1994.4,
+   "detail": [
+    {
+     "i": 0,
+     "ok": true,
+     "why": "",
+     "ms": 5459.2
+    },
+    {
+     "i": 1,
+     "ok": true,
+     "why": "",
+     "ms": 1846.9
+    },
+    {
+     "i": 2,
+     "ok": true,
+     "why": "",
+     "ms": 567.8
+    },
+    {
+     "i": 3,
+     "ok": true,
+     "why": "",
+     "ms": 678.4
+    },
+    {
+     "i": 4,
+     "ok": true,
+     "why": "",
+     "ms": 924.7
+    },
+    {
+     "i": 5,
+     "ok": true,
+     "why": "",
+     "ms": 766.5
+    },
+    {
+     "i": 6,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 5383.8
+    },
+    {
+     "i": 7,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 2006.7
+    },
+    {
+     "i": 8,
+     "ok": true,
+     "why": "",
+     "ms": 868.6
+    },
+    {
+     "i": 9,
+     "ok": false,
+     "why": "SyntaxError: '(' was never closed",
+     "ms": 791.3
+    },
+    {
+     "i": 10,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 2383.3
+    },
+    {
+     "i": 11,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 3238.7
+    },
+    {
+     "i": 12,
+     "ok": true,
+     "why": "",
+     "ms": 1845.1
+    },
+    {
+     "i": 13,
+     "ok": true,
+     "why": "",
+     "ms": 1806.6
+    },
+    {
+     "i": 14,
+     "ok": true,
+     "why": "",
+     "ms": 978.3
+    },
+    {
+     "i": 15,
+     "ok": true,
+     "why": "",
+     "ms": 1312.4
+    },
+    {
+     "i": 16,
+     "ok": true,
+     "why": "",
+     "ms": 781.2
+    },
+    {
+     "i": 17,
+     "ok": true,
+     "why": "",
+     "ms": 6205.2
+    },
+    {
+     "i": 18,
+     "ok": false,
+     "why": "TypeError: list indices must be integers or slices, not floa",
+     "ms": 2056.3
+    },
+    {
+     "i": 19,
+     "ok": true,
+     "why": "",
+     "ms": 1680.4
+    },
+    {
+     "i": 20,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 1187.0
+    },
+    {
+     "i": 21,
+     "ok": true,
+     "why": "",
+     "ms": 965.0
+    },
+    {
+     "i": 22,
+     "ok": true,
+     "why": "",
+     "ms": 6342.3
+    },
+    {
+     "i": 23,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 901.6
+    },
+    {
+     "i": 24,
+     "ok": true,
+     "why": "",
+     "ms": 818.5
+    },
+    {
+     "i": 25,
+     "ok": true,
+     "why": "",
+     "ms": 734.3
+    },
+    {
+     "i": 26,
+     "ok": true,
+     "why": "",
+     "ms": 982.8
+    },
+    {
+     "i": 27,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 711.6
+    },
+    {
+     "i": 28,
+     "ok": true,
+     "why": "",
+     "ms": 5393.4
+    },
+    {
+     "i": 29,
+     "ok": true,
+     "why": "",
+     "ms": 3412.4
+    },
+    {
+     "i": 30,
+     "ok": true,
+     "why": "",
+     "ms": 996.2
+    },
+    {
+     "i": 31,
+     "ok": true,
+     "why": "",
+     "ms": 1116.5
+    },
+    {
+     "i": 32,
+     "ok": true,
+     "why": "",
+     "ms": 1251.2
+    },
+    {
+     "i": 33,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 1335.4
+    },
+    {
+     "i": 34,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 961.2
+    },
+    {
+     "i": 35,
+     "ok": true,
+     "why": "",
+     "ms": 1056.1
+    },
+    {
+     "i": 36,
+     "ok": true,
+     "why": "",
+     "ms": 1670.1
+    },
+    {
+     "i": 37,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 1068.2
+    },
+    {
+     "i": 38,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 715.9
+    },
+    {
+     "i": 39,
+     "ok": true,
+     "why": "",
+     "ms": 6551.4
+    },
+    {
+     "i": 40,
+     "ok": true,
+     "why": "",
+     "ms": 6271.3
+    },
+    {
+     "i": 41,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 3808.5
+    },
+    {
+     "i": 42,
+     "ok": true,
+     "why": "",
+     "ms": 1401.6
+    },
+    {
+     "i": 43,
+     "ok": true,
+     "why": "",
+     "ms": 721.7
+    },
+    {
+     "i": 44,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 922.1
+    },
+    {
+     "i": 45,
+     "ok": true,
+     "why": "",
+     "ms": 646.3
+    },
+    {
+     "i": 46,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 1015.3
+    },
+    {
+     "i": 47,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 946.7
+    },
+    {
+     "i": 48,
+     "ok": true,
+     "why": "",
+     "ms": 618.2
+    },
+    {
+     "i": 49,
+     "ok": true,
+     "why": "",
+     "ms": 815.6
+    },
+    {
+     "i": 50,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 3133.3
+    },
+    {
+     "i": 51,
+     "ok": false,
+     "why": "IndexError: string index out of range",
+     "ms": 4115.2
+    },
+    {
+     "i": 52,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 5960.6
+    },
+    {
+     "i": 53,
+     "ok": true,
+     "why": "",
+     "ms": 1513.3
+    },
+    {
+     "i": 54,
+     "ok": true,
+     "why": "",
+     "ms": 892.1
+    },
+    {
+     "i": 55,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 1081.7
+    },
+    {
+     "i": 56,
+     "ok": true,
+     "why": "",
+     "ms": 932.2
+    },
+    {
+     "i": 57,
+     "ok": true,
+     "why": "",
+     "ms": 622.5
+    },
+    {
+     "i": 58,
+     "ok": true,
+     "why": "",
+     "ms": 558.5
+    },
+    {
+     "i": 59,
+     "ok": true,
+     "why": "",
+     "ms": 1935.9
+    },
+    {
+     "i": 60,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 5896.2
+    },
+    {
+     "i": 61,
+     "ok": true,
+     "why": "",
+     "ms": 2152.9
+    },
+    {
+     "i": 62,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 842.8
+    },
+    {
+     "i": 63,
+     "ok": true,
+     "why": "",
+     "ms": 723.5
+    },
+    {
+     "i": 64,
+     "ok": true,
+     "why": "",
+     "ms": 736.2
+    },
+    {
+     "i": 65,
+     "ok": true,
+     "why": "",
+     "ms": 620.8
+    },
+    {
+     "i": 66,
+     "ok": true,
+     "why": "",
+     "ms": 1169.3
+    },
+    {
+     "i": 67,
+     "ok": true,
+     "why": "",
+     "ms": 543.3
+    },
+    {
+     "i": 68,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 5428.9
+    },
+    {
+     "i": 69,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 5780.5
+    },
+    {
+     "i": 70,
+     "ok": true,
+     "why": "",
+     "ms": 2026.2
+    },
+    {
+     "i": 71,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 2044.1
+    },
+    {
+     "i": 72,
+     "ok": true,
+     "why": "",
+     "ms": 2930.6
+    },
+    {
+     "i": 73,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 5586.6
+    },
+    {
+     "i": 74,
+     "ok": true,
+     "why": "",
+     "ms": 631.5
+    },
+    {
+     "i": 75,
+     "ok": true,
+     "why": "",
+     "ms": 730.0
+    },
+    {
+     "i": 76,
+     "ok": true,
+     "why": "",
+     "ms": 965.4
+    },
+    {
+     "i": 77,
+     "ok": true,
+     "why": "",
+     "ms": 640.7
+    },
+    {
+     "i": 78,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 660.1
+    },
+    {
+     "i": 79,
+     "ok": true,
+     "why": "",
+     "ms": 3546.0
+    },
+    {
+     "i": 80,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 776.7
+    },
+    {
+     "i": 81,
+     "ok": true,
+     "why": "",
+     "ms": 606.5
+    },
+    {
+     "i": 82,
+     "ok": true,
+     "why": "",
+     "ms": 648.8
+    },
+    {
+     "i": 83,
+     "ok": true,
+     "why": "",
+     "ms": 1707.5
+    },
+    {
+     "i": 84,
+     "ok": false,
+     "why": "IndentationError: unindent does not match any outer indentat",
+     "ms": 1861.4
+    },
+    {
+     "i": 85,
+     "ok": true,
+     "why": "",
+     "ms": 6038.3
+    },
+    {
+     "i": 86,
+     "ok": true,
+     "why": "",
+     "ms": 1057.8
+    },
+    {
+     "i": 87,
+     "ok": false,
+     "why": "ValueError: max() iterable argument is empty",
+     "ms": 5656.6
+    },
+    {
+     "i": 88,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 3957.9
+    },
+    {
+     "i": 89,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 709.4
+    },
+    {
+     "i": 90,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 6461.9
+    },
+    {
+     "i": 91,
+     "ok": true,
+     "why": "",
+     "ms": 4545.5
+    },
+    {
+     "i": 92,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 1357.6
+    },
+    {
+     "i": 93,
+     "ok": true,
+     "why": "",
+     "ms": 5420.3
+    },
+    {
+     "i": 94,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 695.6
+    },
+    {
+     "i": 95,
+     "ok": true,
+     "why": "",
+     "ms": 5337.3
+    },
+    {
+     "i": 96,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 3390.4
+    },
+    {
+     "i": 97,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 829.5
+    },
+    {
+     "i": 98,
+     "ok": true,
+     "why": "",
+     "ms": 923.0
+    },
+    {
+     "i": 99,
+     "ok": true,
+     "why": "",
+     "ms": 586.3
+    },
+    {
+     "i": 100,
+     "ok": true,
+     "why": "",
+     "ms": 941.0
+    },
+    {
+     "i": 101,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 926.8
+    },
+    {
+     "i": 102,
+     "ok": true,
+     "why": "",
+     "ms": 940.6
+    },
+    {
+     "i": 103,
+     "ok": true,
+     "why": "",
+     "ms": 2273.0
+    },
+    {
+     "i": 104,
+     "ok": true,
+     "why": "",
+     "ms": 766.5
+    },
+    {
+     "i": 105,
+     "ok": true,
+     "why": "",
+     "ms": 592.3
+    },
+    {
+     "i": 106,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 6250.6
+    },
+    {
+     "i": 107,
+     "ok": false,
+     "why": "NameError: name 'Node' is not defined. Did you mean: 'None'?",
+     "ms": 4692.3
+    },
+    {
+     "i": 108,
+     "ok": true,
+     "why": "",
+     "ms": 5751.3
+    },
+    {
+     "i": 109,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 1212.0
+    },
+    {
+     "i": 110,
+     "ok": true,
+     "why": "",
+     "ms": 1820.4
+    },
+    {
+     "i": 111,
+     "ok": true,
+     "why": "",
+     "ms": 2431.6
+    },
+    {
+     "i": 112,
+     "ok": true,
+     "why": "",
+     "ms": 668.5
+    },
+    {
+     "i": 113,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 4777.4
+    },
+    {
+     "i": 114,
+     "ok": true,
+     "why": "",
+     "ms": 1763.8
+    },
+    {
+     "i": 115,
+     "ok": true,
+     "why": "",
+     "ms": 633.2
+    },
+    {
+     "i": 116,
+     "ok": true,
+     "why": "",
+     "ms": 645.6
+    },
+    {
+     "i": 117,
+     "ok": true,
+     "why": "",
+     "ms": 4359.0
+    },
+    {
+     "i": 118,
+     "ok": true,
+     "why": "",
+     "ms": 637.6
+    },
+    {
+     "i": 119,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 2618.6
+    },
+    {
+     "i": 120,
+     "ok": true,
+     "why": "",
+     "ms": 735.3
+    },
+    {
+     "i": 121,
+     "ok": true,
+     "why": "",
+     "ms": 4590.7
+    },
+    {
+     "i": 122,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 1027.4
+    },
+    {
+     "i": 123,
+     "ok": true,
+     "why": "",
+     "ms": 1176.8
+    },
+    {
+     "i": 124,
+     "ok": true,
+     "why": "",
+     "ms": 667.0
+    },
+    {
+     "i": 125,
+     "ok": true,
+     "why": "",
+     "ms": 1090.2
+    },
+    {
+     "i": 126,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 637.8
+    },
+    {
+     "i": 127,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 885.4
+    },
+    {
+     "i": 128,
+     "ok": true,
+     "why": "",
+     "ms": 555.8
+    },
+    {
+     "i": 129,
+     "ok": true,
+     "why": "",
+     "ms": 533.9
+    },
+    {
+     "i": 130,
+     "ok": true,
+     "why": "",
+     "ms": 2330.1
+    },
+    {
+     "i": 131,
+     "ok": true,
+     "why": "",
+     "ms": 636.9
+    },
+    {
+     "i": 132,
+     "ok": true,
+     "why": "",
+     "ms": 611.8
+    },
+    {
+     "i": 133,
+     "ok": true,
+     "why": "",
+     "ms": 818.8
+    },
+    {
+     "i": 134,
+     "ok": true,
+     "why": "",
+     "ms": 603.5
+    },
+    {
+     "i": 135,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 598.1
+    },
+    {
+     "i": 136,
+     "ok": true,
+     "why": "",
+     "ms": 698.1
+    },
+    {
+     "i": 137,
+     "ok": true,
+     "why": "",
+     "ms": 627.3
+    },
+    {
+     "i": 138,
+     "ok": false,
+     "why": "AssertionError",
+     "ms": 5518.2
+    },
+    {
+     "i": 139,
+     "ok": true,
+     "why": "",
+     "ms": 618.1
+    },
+    {
+     "i": 140,
+     "ok": true,
+     "why": "",
+     "ms": 1455.0
+    },
+    {
+     "i": 141,
+     "ok": true,
+     "why": "",
+     "ms": 2311.6
+    },
+    {
+     "i": 142,
+     "ok": true,
+     "why": "",
+     "ms": 705.2
+    },
+    {
+     "i": 143,
+     "ok": true,
+     "why": "",
+     "ms": 663.9
+    },
+    {
+     "i": 144,
+     "ok": true,
+     "why": "",
+     "ms": 1321.8
+    },
+    {
+     "i": 145,
+     "ok": true,
+     "why": "",
+     "ms": 654.2
+    },
+    {
+     "i": 146,
+     "ok": false,
+     "why": "IndentationError: expected an indented block after function ",
+     "ms": 5709.6
+    },
+    {
+     "i": 147,
+     "ok": true,
+     "why": "",
+     "ms": 1211.4
+    },
+    {
+     "i": 148,
+     "ok": true,
+     "why": "",
+     "ms": 800.8
+    },
+    {
+     "i": 149,
+     "ok": true,
+     "why": "",
+     "ms": 768.8
+    }
+   ]
+  }
+ ]
+}
