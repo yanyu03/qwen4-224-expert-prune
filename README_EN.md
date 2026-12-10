@@ -81,7 +81,16 @@ Same machine, same engine, same sampling parameters — only the expert count di
 
 > These numbers come from a single-machine run (RTX 4060 Laptop 8 GB, PCIe 4.0 x8, Strata 0.1.75.2). They are not a cross-hardware claim. Re-measure on a different GPU or engine version.
 
-**No full benchmark comparison was run.** This repository makes no claim about 224E scores on Terminal Bench, FrontierCode or similar leaderboards. It reports three objective differences (size, VRAM, speed) plus subjectively usable coding and Chinese ability — see `docs/`.
+### HumanEval comparison (164 tasks, measured)
+
+| Model | pass@1 | Avg latency | Context | RAM headroom |
+|---|---|---|---|---|
+| **224E (this repo)** | **86.59%** (142/164) | 1917 ms/task | 131072 | 4.3 GB |
+| 256E (upstream) | 85.98% (141/164) | 2360 ms/task | 65536 | 2.0 GB |
+
+One task apart (0.61 pp), which is 0.23x the one-sided standard error (2.66 pp) — **statistically indistinguishable**. Per-task differences split 9 : 8, consistent with decoding non-determinism. Method, limitations and reproduction: **[docs/BENCHMARK.md](docs/BENCHMARK.md)**.
+
+Note on the metric: `temperature=0` single greedy sample, not the official pass@1 (which estimates over multiple samples). Not directly comparable to leaderboard numbers. 256E had to run at reduced context on this machine (insufficient RAM).
 
 ## Quickstart
 
@@ -172,3 +181,4 @@ This project is not affiliated with, endorsed by, or sponsored by Alibaba Group,
     url    = {https://github.com/yanyu03/qwen4-224-expert-prune}
 }
 ```
+

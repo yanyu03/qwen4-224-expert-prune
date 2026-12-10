@@ -35,3 +35,8 @@ fault-gw.*
 .idea/
 Thumbs.db
 desktop.ini
+
+# Benchmark 结果与题库（体积小，纳入版本控制）
+!bench/results_*.json
+!bench/data/*
+

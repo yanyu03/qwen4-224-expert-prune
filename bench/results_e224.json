@@ -1,0 +1,1664 @@
+{
+ "summary": {
+  "tag": "e224",
+  "tasks": 164,
+  "passed": 142,
+  "pass_at_1": 86.59,
+  "duration_s": 321.8,
+  "avg_ms": 1917.2,
+  "fail_breakdown": {
+   "assert": 18,
+   "AttributeError: 'str' object has no attribute 'swapcases'. Did you mean: 'swapca": 1,
+   "syntax": 2,
+   "indent": 1
+  },
+  "engine": "127.0.0.1:8099",
+  "settings": {
+   "temperature": 0.0,
+   "enable_thinking": false,
+   "max_tokens": 512
+  }
+ },
+ "detail": [
+  {
+   "task_id": "HumanEval/0",
+   "ok": true,
+   "reason": "",
+   "ms": 2022.4,
+   "out_tokens": 173,
+   "finish": "stop",
+   "code_len": 529,
+   "code": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[i] - numbers[j]) < threshold:\n                return True\n    return False\n"
+  },
+  {
+   "task_id": "HumanEval/1",
+   "ok": true,
+   "reason": "",
+   "ms": 2404.4,
+   "out_tokens": 212,
+   "finish": "stop",
+   "code_len": 853,
+   "code": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n    result = []\n    depth = 0\n    current = []\n    for ch in paren_string:\n        if ch == ' ':\n            continue\n        current.append(ch)\n        if ch == '(':\n            depth += 1\n        elif ch == ')':\n            depth -= 1\n        if depth == 0:\n            result.append(''.join(current))\n            current = []\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/2",
+   "ok": true,
+   "reason": "",
+   "ms": 1366.1,
+   "out_tokens": 96,
+   "finish": "stop",
+   "code_len": 351,
+   "code": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    return number % 1\n"
+  },
+  {
+   "task_id": "HumanEval/3",
+   "ok": true,
+   "reason": "",
+   "ms": 1844.7,
+   "out_tokens": 157,
+   "finish": "stop",
+   "code_len": 577,
+   "code": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of account fallls below zero, and\n    at that point function should return True. Otherwise it should return False.\n    >>> below_zero([1, 2, 3])\n    False\n    >>> below_zero([1, 2, -4, 5])\n    True\n    \"\"\"\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n"
+  },
+  {
+   "task_id": "HumanEval/4",
+   "ok": true,
+   "reason": "",
+   "ms": 1785.0,
+   "out_tokens": 151,
+   "finish": "stop",
+   "code_len": 531,
+   "code": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / len(numbers)\n"
+  },
+  {
+   "task_id": "HumanEval/5",
+   "ok": true,
+   "reason": "",
+   "ms": 1864.4,
+   "out_tokens": 147,
+   "finish": "stop",
+   "code_len": 473,
+   "code": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    if not numbers:\n        return []\n    result = [numbers[0]]\n    for i in range(1, len(numbers)):\n        result.append(delimeter)\n        result.append(numbers[i])\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/6",
+   "ok": true,
+   "reason": "",
+   "ms": 2262.5,
+   "out_tokens": 197,
+   "finish": "stop",
+   "code_len": 763,
+   "code": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n    result = []\n    for group in paren_string.split():\n        max_depth = 0\n        current = 0\n        for ch in group:\n            if ch == '(':\n                current += 1\n                max_depth = max(max_depth, current)\n            else:\n                current -= 1\n        result.append(max_depth)\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/7",
+   "ok": true,
+   "reason": "",
+   "ms": 1382.3,
+   "out_tokens": 112,
+   "finish": "stop",
+   "code_len": 380,
+   "code": "from typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [s for s in strings if substring in s]\n"
+  },
+  {
+   "task_id": "HumanEval/8",
+   "ok": true,
+   "reason": "",
+   "ms": 1782.0,
+   "out_tokens": 157,
+   "finish": "stop",
+   "code_len": 492,
+   "code": "from typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    total = 0\n    product = 1\n    for n in numbers:\n        total += n\n        product *= n\n    return (total, product)\n"
+  },
+  {
+   "task_id": "HumanEval/9",
+   "ok": true,
+   "reason": "",
+   "ms": 1862.6,
+   "out_tokens": 152,
+   "finish": "stop",
+   "code_len": 487,
+   "code": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    result = []\n    current_max = None\n    for num in numbers:\n        if current_max is None or num > current_max:\n            current_max = num\n        result.append(current_max)\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/10",
+   "ok": false,
+   "reason": "assert",
+   "ms": 2334.3,
+   "out_tokens": 207,
+   "finish": "stop",
+   "code_len": 757,
+   "code": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if not string:\n        return ''\n    for i in range(len(string), 0, -1):\n        if is_palindrome(string[:i]):\n            return string + string[:i - 1:-1]\n    return string\n"
+  },
+  {
+   "task_id": "HumanEval/11",
+   "ok": true,
+   "reason": "",
+   "ms": 1417.3,
+   "out_tokens": 113,
+   "finish": "stop",
+   "code_len": 324,
+   "code": "from typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    return ''.join('1' if x != y else '0' for x, y in zip(a, b))\n"
+  },
+  {
+   "task_id": "HumanEval/12",
+   "ok": true,
+   "reason": "",
+   "ms": 1780.3,
+   "out_tokens": 153,
+   "finish": "stop",
+   "code_len": 536,
+   "code": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'a'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:\n        return None\n    result = strings[0]\n    for s in strings:\n        if len(s) > len(result):\n            result = s\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/13",
+   "ok": true,
+   "reason": "",
+   "ms": 1280.0,
+   "out_tokens": 95,
+   "finish": "stop",
+   "code_len": 265,
+   "code": "def greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    >>> greatest_common_divisor(3, 5)\n    1\n    >>> greatest_common_divisor(25, 15)\n    5\n    \"\"\"\n    while b:\n        a, b = b, a % b\n    return a\n"
+  },
+  {
+   "task_id": "HumanEval/14",
+   "ok": true,
+   "reason": "",
+   "ms": 1188.2,
+   "out_tokens": 84,
+   "finish": "stop",
+   "code_len": 269,
+   "code": "from typing import List\n\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    return [string[:i] for i in range(1, len(string) + 1)]\n"
+  },
+  {
+   "task_id": "HumanEval/15",
+   "ok": true,
+   "reason": "",
+   "ms": 1215.9,
+   "out_tokens": 92,
+   "finish": "stop",
+   "code_len": 267,
+   "code": "def string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return ' '.join(str(i) for i in range(n + 1))\n"
+  },
+  {
+   "task_id": "HumanEval/16",
+   "ok": true,
+   "reason": "",
+   "ms": 1185.9,
+   "out_tokens": 81,
+   "finish": "stop",
+   "code_len": 296,
+   "code": "def count_distinct_characters(string: str) -> int:\n    \"\"\" Given a string, find out how many distinct characters (regardless of case) does it consist of\n    >>> count_distinct_characters('xyzXYZ')\n    3\n    >>> count_distinct_characters('Jerry')\n    4\n    \"\"\"\n    return len(set(string.lower()))\n"
+  },
+  {
+   "task_id": "HumanEval/17",
+   "ok": true,
+   "reason": "",
+   "ms": 2249.8,
+   "out_tokens": 218,
+   "finish": "stop",
+   "code_len": 636,
+   "code": "from typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n\n    >>> parse_music('o o| .| o| o| .| .| .| .| o o')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n    \"\"\"\n    note_map = {'o': 4, 'o|': 2, '.|': 1}\n    return [note_map[note] for note in music_string.split()]\n"
+  },
+  {
+   "task_id": "HumanEval/18",
+   "ok": true,
+   "reason": "",
+   "ms": 1877.3,
+   "out_tokens": 150,
+   "finish": "stop",
+   "code_len": 481,
+   "code": "def how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlaping cases.\n    >>> how_many_times('', 'a')\n    0\n    >>> how_many_times('aaa', 'a')\n    3\n    >>> how_many_times('aaaa', 'aa')\n    3\n    \"\"\"\n    count = 0\n    start = 0\n    while True:\n        idx = string.find(substring, start)\n        if idx == -1:\n            break\n        count += 1\n        start = idx + 1\n    return count\n"
+  },
+  {
+   "task_id": "HumanEval/19",
+   "ok": true,
+   "reason": "",
+   "ms": 2257.6,
+   "out_tokens": 186,
+   "finish": "stop",
+   "code_len": 622,
+   "code": "from typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    order = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']\n    rank = {word: i for i, word in enumerate(order)}\n    words = numbers.split()\n    words.sort(key=lambda w: rank[w])\n    return ' '.join(words)\n"
+  },
+  {
+   "task_id": "HumanEval/20",
+   "ok": true,
+   "reason": "",
+   "ms": 3125.9,
+   "out_tokens": 268,
+   "finish": "stop",
+   "code_len": 784,
+   "code": "from typing import List, Tuple\n\n\ndef find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    \"\"\" From a supplied list of numbers (of length at least two) select and return two that are the closest to each\n    other and return them in order (smaller number, larger number).\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2])\n    (2.0, 2.2)\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0])\n    (2.0, 2.0)\n    \"\"\"\n    sorted_nums = sorted(numbers)\n    min_diff = float('inf')\n    result = (sorted_nums[0], sorted_nums[1])\n    for i in range(len(sorted_nums) - 1):\n        diff = sorted_nums[i + 1] - sorted_nums[i]\n        if diff < min_diff:\n            min_diff = diff\n            result = (sorted_nums[i], sorted_nums[i + 1])\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/21",
+   "ok": true,
+   "reason": "",
+   "ms": 2171.9,
+   "out_tokens": 188,
+   "finish": "stop",
+   "code_len": 533,
+   "code": "from typing import List\n\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    \"\"\" Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    \"\"\"\n    min_val = min(numbers)\n    max_val = max(numbers)\n    if max_val == min_val:\n        return [0.0] * len(numbers)\n    return [(x - min_val) / (max_val - min_val) for x in numbers]\n"
+  },
+  {
+   "task_id": "HumanEval/22",
+   "ok": true,
+   "reason": "",
+   "ms": 1411.6,
+   "out_tokens": 113,
+   "finish": "stop",
+   "code_len": 318,
+   "code": "from typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers\n    >>> filter_integers(['a', 3.14, 5])\n    [5]\n    >>> filter_integers([1, 2, 3, 'abc', {}, []])\n    [1, 2, 3]\n    \"\"\"\n    return [v for v in values if type(v) is int]\n"
+  },
+  {
+   "task_id": "HumanEval/23",
+   "ok": true,
+   "reason": "",
+   "ms": 940.2,
+   "out_tokens": 53,
+   "finish": "stop",
+   "code_len": 154,
+   "code": "def strlen(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n    \"\"\"\n    return len(string)\n"
+  },
+  {
+   "task_id": "HumanEval/24",
+   "ok": true,
+   "reason": "",
+   "ms": 1405.1,
+   "out_tokens": 96,
+   "finish": "stop",
+   "code_len": 275,
+   "code": "def largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> largest_divisor(15)\n    5\n    \"\"\"\n    i = n // 2\n    while i >= 1:\n        if n % i == 0:\n            return i\n        i -= 1\n    return 1\n"
+  },
+  {
+   "task_id": "HumanEval/25",
+   "ok": false,
+   "reason": "assert",
+   "ms": 1547.1,
+   "out_tokens": 89,
+   "finish": "stop",
+   "code_len": 265,
+   "code": "from typing import List\n\n\ndef factorize(n: int) -> List[int]:\n    factors = []\n    d = 2\n    while d * d * d <= n:\n        while n % d == 0:\n            factors.append(d)\n            n //= d\n        d += 1\n    if n > 1:\n        factors.append(n)\n    return factors\n"
+  },
+  {
+   "task_id": "HumanEval/26",
+   "ok": true,
+   "reason": "",
+   "ms": 1551.7,
+   "out_tokens": 119,
+   "finish": "stop",
+   "code_len": 401,
+   "code": "from typing import List\n\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    \"\"\" From a list of integers, remove all elements that occur more than once.\n    Keep order of elements left the same as in the input.\n    >>> remove_duplicates([1, 2, 3, 2, 4])\n    [1, 3, 4]\n    \"\"\"\n    from collections import Counter\n    counts = Counter(numbers)\n    return [x for x in numbers if counts[x] == 1]\n"
+  },
+  {
+   "task_id": "HumanEval/27",
+   "ok": false,
+   "reason": "AttributeError: 'str' object has no attribute 'swapcases'. Did you mean: 'swapca",
+   "ms": 1062.6,
+   "out_tokens": 58,
+   "finish": "stop",
+   "code_len": 207,
+   "code": "def flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    return string.swapcases()\n"
+  },
+  {
+   "task_id": "HumanEval/28",
+   "ok": true,
+   "reason": "",
+   "ms": 1036.4,
+   "out_tokens": 70,
+   "finish": "stop",
+   "code_len": 241,
+   "code": "from typing import List\n\n\ndef concatenate(strings: List[str]) -> str:\n    \"\"\" Concatenate list of strings into a single string\n    >>> concatenate([])\n    ''\n    >>> concatenate(['a', 'b', 'c'])\n    'abc'\n    \"\"\"\n    return ''.join(strings)\n"
+  },
+  {
+   "task_id": "HumanEval/29",
+   "ok": true,
+   "reason": "",
+   "ms": 1412.8,
+   "out_tokens": 107,
+   "finish": "stop",
+   "code_len": 368,
+   "code": "from typing import List\n\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that start with a given prefix.\n    >>> filter_by_prefix([], 'a')\n    []\n    >>> filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a')\n    ['abc', 'array']\n    \"\"\"\n    return [s for s in strings if s.startswith(prefix)]\n"
+  },
+  {
+   "task_id": "HumanEval/30",
+   "ok": true,
+   "reason": "",
+   "ms": 1623.3,
+   "out_tokens": 139,
+   "finish": "stop",
+   "code_len": 263,
+   "code": "def get_positive(l: list):\n    \"\"\"Return only positive numbers in the list.\n    >>> get_positive([-1, 2, -4, 5, 6])\n    [2, 5, 6]\n    >>> get_positive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    [5, 3, 2, 3, 9, 123, 1]\n    \"\"\"\n    return [x for x in l if x > 0]\n"
+  },
+  {
+   "task_id": "HumanEval/31",
+   "ok": true,
+   "reason": "",
+   "ms": 2317.0,
+   "out_tokens": 193,
+   "finish": "stop",
+   "code_len": 528,
+   "code": "def is_prime(n):\n    \"\"\"Return true if a given number is prime, and false otherwise.\n    >>> is_prime(6)\n    False\n    >>> is_prime(101)\n    True\n    >>> is_prime(11)\n    True\n    >>> is_prime(13441)\n    True\n    >>> is_prime(61)\n    True\n    >>> is_prime(4)\n    False\n    >>> is_prime(1)\n    False\n    \"\"\"\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True\n"
+  },
+  {
+   "task_id": "HumanEval/32",
+   "ok": false,
+   "reason": "assert",
+   "ms": 3790.1,
+   "out_tokens": 371,
+   "finish": "stop",
+   "code_len": 1023,
+   "code": "import math\n\n\ndef poly(xs: list, x: float):\n    \"\"\"\n    Evaluates polynomial with coefficients xs at point x.\n    return xs[0] + xs[1] * x + xs[1] * x^2 + .... xs[n] * x^n\n    \"\"\"\n    return sum([coeff * math.pow(x, i) for i, coeff in enumerate(xs)])\n\n\ndef find_zero(xs: list):\n    \"\"\" xs are coefficients of a polynomial.\n    find_zero find x such that poly(x) = 0.\n    find_zero returns only only zero point, even if there are many.\n    Moreover, find_zero only takes list xs having even number of coefficients\n    and largest non zero coefficient as it guarantees\n    a solution.\n    >>> round(find_zero([1, 2]), 2) # f(x) = 1 + 2x\n    -0.5\n    >>> round(find_zero([-6, 11, -6, 1]), 2) # (x - 1) * (x - 2) * (x - 3) = -6 + 11x - 6x^2 + x^3\n    1.0\n    \"\"\"\n    lo = -1e18\n    hi = 1e18\n    for _ in range(1000):\n        mid = (lo + hi) / 2\n        if poly(xs, mid) > 0:\n            hi = mid\n        else:\n            lo = mid\n    return (lo + hi) / 2\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n"
+  },
+  {
+   "task_id": "HumanEval/33",
+   "ok": false,
+   "reason": "assert",
+   "ms": 2734.2,
+   "out_tokens": 238,
+   "finish": "stop",
+   "code_len": 741,
+   "code": "def sort_third(l: list):\n    \"\"\"This function takes a list l and returns a list l' such that\n    l' is identical to l in the indicies that are not divisible by three, while its values at the indicies that are divisible by three are equal\n    to the values of the corresponding indicies of l, but sorted.\n    >>> sort_third([1, 2, 3])\n    [1, 2, 3]\n    >>> sort_third([5, 6, 3, 4, 8, 9, 2])\n    [2, 6, 3, 4, 8, 9, 5]\n    \"\"\"\n    # Collect indices divisible by three and their values\n    indices = list(range(3, len(l), 3))\n    values = sorted(l[i] for i in indices)\n    \n    # Build result: copy original, then replace sorted values\n    result = l[:]\n    for idx, val in zip(indices, values):\n        result[idx] = val\n    \n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/34",
+   "ok": true,
+   "reason": "",
+   "ms": 1265.8,
+   "out_tokens": 87,
+   "finish": "stop",
+   "code_len": 173,
+   "code": "def unique(l: list):\n    \"\"\"Return sorted unique elements in a list\n    >>> unique([5, 3, 5, 2, 3, 3, 9, 0, 123])\n    [0, 2, 3, 5, 9, 123]\n    \"\"\"\n    return sorted(set(l))\n"
+  },
+  {
+   "task_id": "HumanEval/35",
+   "ok": true,
+   "reason": "",
+   "ms": 1247.1,
+   "out_tokens": 97,
+   "finish": "stop",
+   "code_len": 201,
+   "code": "def max_element(l: list):\n    \"\"\"Return maximum element in the list.\n    >>> max_element([1, 2, 3])\n    3\n    >>> max_element([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    123\n    \"\"\"\n    return max(l)\n"
+  },
+  {
+   "task_id": "HumanEval/36",
+   "ok": true,
+   "reason": "",
+   "ms": 2301.3,
+   "out_tokens": 161,
+   "finish": "stop",
+   "code_len": 360,
+   "code": "def fizz_buzz(n: int):\n    count = 0\n    for i in range(n):\n        if i % 11 == 0 or i % 13 == 0:\n            count += str(i).count('7')\n    return count\n\nif __name__ == '__main__':\n    # Test the examples\n    print(f\"fizz_buzz(50) = {fizz_buzz(50)}\")  # 0\n    print(f\"fizz_buzz(78) = {fizz_buzz(78)}\")  # 2\n    print(f\"fizz_buzz(79) = {fizz_buzz(79)}\")  # 3\n"
+  },
+  {
+   "task_id": "HumanEval/37",
+   "ok": true,
+   "reason": "",
+   "ms": 2246.0,
+   "out_tokens": 195,
+   "finish": "stop",
+   "code_len": 537,
+   "code": "def sort_even(l: list):\n    \"\"\"This function takes a list l and returns a list l' such that\n    l' is identical to l in the odd indicies, while its values at the even indicies are equal\n    to the values of the even indicies of l, but sorted.\n    >>> sort_even([1, 2, 3])\n    [1, 2, 3]\n    >>> sort_even([5, 6, 3, 4])\n    [3, 6, 5, 4]\n    \"\"\"\n    even_vals = [l[i] for i in range(0, len(l), 2)]\n    even_vals.sort()\n    result = l[:]\n    for idx, i in enumerate(range(0, len(l), 2)):\n        result[i] = even_vals[idx]\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/38",
+   "ok": true,
+   "reason": "",
+   "ms": 2817.1,
+   "out_tokens": 275,
+   "finish": "stop",
+   "code_len": 877,
+   "code": "def encode_cyclic(s: str):\n    \"\"\"\n    returns encoded string by cycling groups of three characters.\n    \"\"\"\n    # split string to groups. Each of length 3.\n    groups = [s[(3 * i):min((3 * i + 3), len(s))] for i in range((len(s) + 2) // 3)]\n    # cycle elements in each group. Unless group has fewer elements than 3.\n    groups = [(group[1:] + group[0]) if len(group) == 3 else group for group in groups]\n    return \"\".join(groups)\n\n\ndef decode_cyclic(s: str):\n    \"\"\"\n    takes as input string encoded with encode_cyclic function. Returns decoded string.\n    \"\"\"\n    # split string to groups. Each of length 3.\n    groups = [s[(3 * i):min((3 * i + 3), len(s))] for i in range((len(s) + 2) // 3)]\n    # reverse cycle: rotate right by 1 for groups of length 3\n    groups = [(group[-1] + group[:-1]) if len(group) == 3 else group for group in groups]\n    return \"\".join(groups)\n"
+  },
+  {
+   "task_id": "HumanEval/39",
+   "ok": true,
+   "reason": "",
+   "ms": 3350.3,
+   "out_tokens": 301,
+   "finish": "stop",
+   "code_len": 821,
+   "code": "def is_prime(num):\n    if num < 2:\n        return False\n    if num == 2 or num == 3:\n        return True\n    if num % 2 == 0 or num % 3 == 0:\n        return False\n    i = 5\n    while i * i <= num:\n        if num % i == 0 or num % 6 != 0:\n            pass\n        if num % i == 0:\n            return False\n        if num % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n\n\ndef prime_fib(n: int):\n    \"\"\"\n    prime_fib returns n-th number that is a Fibonacci number and it's also prime.\n    >>> prime_fib(1)\n    2\n    >>> prime_fib(2)\n    3\n    >>> prime_fib(3)\n    5\n    >>> prime_fib(4)\n    13\n    >>> prime_fib(5)\n    89\n    \"\"\"\n    a, b = 1, 2\n    count = 0\n    while True:\n        if is_prime(b):\n            count += 1\n            if count == n:\n                return b\n        a, b = b, a + b\n"
+  },
+  {
+   "task_id": "HumanEval/40",
+   "ok": true,
+   "reason": "",
+   "ms": 2548.9,
+   "out_tokens": 235,
+   "finish": "stop",
+   "code_len": 685,
+   "code": "def triples_sum_to_zero(l: list):\n    \"\"\"\n    triples_sum_to_zero takes a list of integers as an input.\n    it returns True if there are three distinct elements in the list that\n    sum to zero, and False otherwise.\n\n    >>> triples_sum_to_zero([1, 3, 5, 0])\n    False\n    >>> triples_sum_to_zero([1, 3, -2, 1])\n    True\n    >>> triples_sum_to_zero([1, 2, 3, 7])\n    False\n    >>> triples_sum_to_zero([2, 4, -5, 3, 9, 7])\n    True\n    >>> triples_sum_to_zero([1])\n    False\n    \"\"\"\n    n = len(l)\n    for i in range(n):\n        for j in range(i + 1, n):\n            for k in range(j + 1, n):\n                if l[i] + l[j] + l[k] == 0:\n                    return True\n    return False\n"
+  },
+  {
+   "task_id": "HumanEval/41",
+   "ok": true,
+   "reason": "",
+   "ms": 1833.2,
+   "out_tokens": 163,
+   "finish": "stop",
+   "code_len": 662,
+   "code": "def car_race_collision(n: int):\n    \"\"\"\n    Imagine a road that's a perfectly straight infinitely long line.\n    n cars are driving left to right;  simultaneously, a different set of n cars\n    are driving right to left.   The two sets of cars start out being very far from\n    each other.  All cars move in the same speed.  Two cars are said to collide\n    when a car that's moving left to right hits a car that's moving right to left.\n    However, the cars are infinitely sturdy and strong; as a result, they continue moving\n    in their trajectory as if they did not collide.\n\n    This function outputs the number of such collisions.\n    \"\"\"\n    return n * n\n"
+  },
+  {
+   "task_id": "HumanEval/42",
+   "ok": true,
+   "reason": "",
+   "ms": 985.4,
+   "out_tokens": 38,
+   "finish": "stop",
+   "code_len": 108,
+   "code": "def incr_list(l: list):\n    \"\"\"Return list with elements incremented by 1.\"\"\"\n    return [x + 1 for x in l]\n"
+  },
+  {
+   "task_id": "HumanEval/43",
+   "ok": true,
+   "reason": "",
+   "ms": 2330.8,
+   "out_tokens": 211,
+   "finish": "stop",
+   "code_len": 605,
+   "code": "def pairs_sum_to_zero(l):\n    \"\"\"\n    pairs_sum_to_zero takes a list of integers as an input.\n    it returns True if there are two distinct elements in the list that\n    sum to zero, and False otherwise.\n    >>> pairs_sum_to_zero([1, 3, 5, 0])\n    False\n    >>> pairs_sum_to_zero([1, 3, -2, 1])\n    False\n    >>> pairs_sum_to_zero([1, 2, 3, 7])\n    False\n    >>> pairs_sum_to_zero([2, 4, -5, 3, 5, 7])\n    True\n    >>> pairs_sum_to_zero([1])\n    False\n    \"\"\"\n    for i in range(len(l)):\n        for j in range(i + 1, len(l)):\n            if l[i] + l[j] == 0:\n                return True\n    return False\n"
+  },
+  {
+   "task_id": "HumanEval/44",
+   "ok": true,
+   "reason": "",
+   "ms": 1929.2,
+   "out_tokens": 156,
+   "finish": "stop",
+   "code_len": 445,
+   "code": "def change_base(x: int, base: int):\n    \"\"\"Change numerical base of input number x to base.\n    return string representation after the conversion.\n    base numbers are less than 10.\n    >>> change_base(8, 3)\n    '22'\n    >>> change_base(8, 2)\n    '1000'\n    >>> change_base(7, 2)\n    '111'\n    \"\"\"\n    if x == 0:\n        return '0'\n    digits = ''\n    while x > 0:\n        digits = str(x % base) + digits\n        x = x // base\n    return digits\n"
+  },
+  {
+   "task_id": "HumanEval/45",
+   "ok": true,
+   "reason": "",
+   "ms": 1035.1,
+   "out_tokens": 58,
+   "finish": "stop",
+   "code_len": 157,
+   "code": "def triangle_area(a, h):\n    \"\"\"Given length of a side and high return area for a triangle.\n    >>> triangle_area(5, 3)\n    7.5\n    \"\"\"\n    return a * h / 2\n"
+  },
+  {
+   "task_id": "HumanEval/46",
+   "ok": true,
+   "reason": "",
+   "ms": 2063.9,
+   "out_tokens": 127,
+   "finish": "stop",
+   "code_len": 261,
+   "code": "def fib4(n: int):\n    if n == 0:\n        return 0\n    if n == 1:\n        return 0\n    if n == 2:\n        return 2\n    if n == 3:\n        return 0\n    a, b, c, d = 0, 0, 2, 0\n    for _ in range(4, n + 1):\n        a, b, c, d = b, c, d, a + b + c + d\n    return d\n"
+  },
+  {
+   "task_id": "HumanEval/47",
+   "ok": true,
+   "reason": "",
+   "ms": 1825.1,
+   "out_tokens": 145,
+   "finish": "stop",
+   "code_len": 308,
+   "code": "def median(l: list):\n    \"\"\"Return median of elements in the list l.\n    >>> median([3, 1, 2, 4, 5])\n    3\n    >>> median([-10, 4, 6, 1000, 10, 20])\n    15.0\n    \"\"\"\n    s = sorted(l)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    else:\n        return (s[mid - 1] + s[mid]) / 2\n"
+  },
+  {
+   "task_id": "HumanEval/48",
+   "ok": true,
+   "reason": "",
+   "ms": 1372.2,
+   "out_tokens": 87,
+   "finish": "stop",
+   "code_len": 272,
+   "code": "def is_palindrome(text: str):\n    \"\"\"\n    Checks if given string is a palindrome\n    >>> is_palindrome('')\n    True\n    >>> is_palindrome('aba')\n    True\n    >>> is_palindrome('aaaaa')\n    True\n    >>> is_palindrome('zbcd')\n    False\n    \"\"\"\n    return text == text[::-1]\n"
+  },
+  {
+   "task_id": "HumanEval/49",
+   "ok": true,
+   "reason": "",
+   "ms": 1734.6,
+   "out_tokens": 134,
+   "finish": "stop",
+   "code_len": 246,
+   "code": "def modp(n: int, p: int):\n    \"\"\"Return 2^n modulo p (be aware of numerics).\n    >>> modp(3, 5)\n    3\n    >>> modp(1101, 101)\n    2\n    >>> modp(0, 101)\n    1\n    >>> modp(3, 11)\n    8\n    >>> modp(100, 101)\n    1\n    \"\"\"\n    return pow(2, n, p)\n"
+  },
+  {
+   "task_id": "HumanEval/50",
+   "ok": true,
+   "reason": "",
+   "ms": 1631.0,
+   "out_tokens": 133,
+   "finish": "stop",
+   "code_len": 413,
+   "code": "def encode_shift(s: str):\n    \"\"\"\n    returns encoded string by shifting every character by 5 in the alphabet.\n    \"\"\"\n    return \"\".join([chr(((ord(ch) + 5 - ord(\"a\")) % 26) + ord(\"a\")) for ch in s])\n\n\ndef decode_shift(s: str):\n    \"\"\"\n    takes as input string encoded with encode_shift function. Returns decoded string.\n    \"\"\"\n    return \"\".join([chr(((ord(ch) - 5 - ord(\"a\")) % 26) + ord(\"a\")) for ch in s])\n"
+  },
+  {
+   "task_id": "HumanEval/51",
+   "ok": true,
+   "reason": "",
+   "ms": 1987.0,
+   "out_tokens": 158,
+   "finish": "stop",
+   "code_len": 444,
+   "code": "def remove_vowels(text):\n    \"\"\"\n    remove_vowels is a function that takes string and returns string without vowels.\n    >>> remove_vowels('')\n    ''\n    >>> remove_vowels(\"abcdef\\nghijklm\")\n    'bcdf\\nghjklm'\n    >>> remove_vowels('abcdef')\n    'bcdf'\n    >>> remove_vowels('aaaaa')\n    ''\n    >>> remove_vowels('aaBAA')\n    'B'\n    >>> remove_vowels('zbcd')\n    'zbcd'\n    \"\"\"\n    return ''.join(c for c in text if c.lower() not in 'aeiou')\n"
+  },
+  {
+   "task_id": "HumanEval/52",
+   "ok": true,
+   "reason": "",
+   "ms": 1344.2,
+   "out_tokens": 100,
+   "finish": "stop",
+   "code_len": 260,
+   "code": "def below_threshold(l: list, t: int):\n    \"\"\"Return True if all numbers in the list l are below threshold t.\n    >>> below_threshold([1, 2, 4, 10], 100)\n    True\n    >>> below_threshold([1, 20, 4, 10], 5)\n    False\n    \"\"\"\n    return all(num < t for num in l)\n"
+  },
+  {
+   "task_id": "HumanEval/53",
+   "ok": true,
+   "reason": "",
+   "ms": 1426.7,
+   "out_tokens": 85,
+   "finish": "stop",
+   "code_len": 200,
+   "code": "def add(x: int, y: int):\n    \"\"\"Add two numbers x and y\n    >>> add(2, 3)\n    5\n    >>> add(5, 7)\n    12\n    \"\"\"\n    return x + y\n\n\nif __name__ == '__main__':\n    import doctest\n    doctest.testmod()\n"
+  },
+  {
+   "task_id": "HumanEval/54",
+   "ok": true,
+   "reason": "",
+   "ms": 2034.9,
+   "out_tokens": 161,
+   "finish": "stop",
+   "code_len": 459,
+   "code": "def same_chars(s0: str, s1: str):\n    \"\"\"\n    Check if two words have the same characters.\n    >>> same_chars('eabcdzzzz', 'dddzzzzzzzddeddabc')\n    True\n    >>> same_chars('abcd', 'dddddddabc')\n    True\n    >>> same_chars('dddddddabc', 'abcd')\n    True\n    >>> same_chars('eabcd', 'dddddddabc')\n    False\n    >>> same_chars('abcd', 'dddddddabce')\n    False\n    >>> same_chars('eabcdzzzz', 'dddzzzzzzzddddabc')\n    False\n    \"\"\"\n    return set(s0) == set(s1)\n"
+  },
+  {
+   "task_id": "HumanEval/55",
+   "ok": true,
+   "reason": "",
+   "ms": 1693.1,
+   "out_tokens": 110,
+   "finish": "stop",
+   "code_len": 239,
+   "code": "def fib(n: int):\n    \"\"\"Return n-th Fibonacci number.\n    >>> fib(10)\n    55\n    >>> fib(1)\n    1\n    >>> fib(8)\n    21\n    \"\"\"\n    if n <= 1:\n        return 1\n    a, b = 1, 1\n    for _ in range(2, n):\n        a, b = b, a + b\n    return b\n"
+  },
+  {
+   "task_id": "HumanEval/56",
+   "ok": true,
+   "reason": "",
+   "ms": 1907.6,
+   "out_tokens": 154,
+   "finish": "stop",
+   "code_len": 542,
+   "code": "def correct_bracketing(brackets: str):\n    \"\"\" brackets is a string of \"<\" and \">\".\n    return True if every opening bracket has a corresponding closing bracket.\n\n    >>> correct_bracketing(\"<\")\n    False\n    >>> correct_bracketing(\"<>\")\n    True\n    >>> correct_bracketing(\"<<><>>\")\n    True\n    >>> correct_bracketing(\"><<>\")\n    False\n    \"\"\"\n    count = 0\n    for b in brackets:\n        if b == \"<\":\n            count += 1\n        else:\n            if count == 0:\n                return False\n            count -= 1\n    return count == 0\n"
+  },
+  {
+   "task_id": "HumanEval/57",
+   "ok": true,
+   "reason": "",
+   "ms": 1720.7,
+   "out_tokens": 147,
+   "finish": "stop",
+   "code_len": 366,
+   "code": "def monotonic(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    >>> monotonic([1, 2, 4, 20])\n    True\n    >>> monotonic([1, 20, 4, 10])\n    False\n    >>> monotonic([4, 1, 0, -10])\n    True\n    \"\"\"\n    return all(l[i] <= l[i + 1] for i in range(len(l) - 1)) or \\\n           all(l[i] >= l[i + 1] for i in range(len(l) - 1))\n"
+  },
+  {
+   "task_id": "HumanEval/58",
+   "ok": true,
+   "reason": "",
+   "ms": 1690.9,
+   "out_tokens": 142,
+   "finish": "stop",
+   "code_len": 269,
+   "code": "def common(l1: list, l2: list):\n    \"\"\"Return sorted unique common elements for two lists.\n    >>> common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])\n    [1, 5, 653]\n    >>> common([5, 3, 2, 8], [3, 2])\n    [2, 3]\n\n    \"\"\"\n    return sorted(set(l1) & set(l2))\n"
+  },
+  {
+   "task_id": "HumanEval/59",
+   "ok": false,
+   "reason": "assert",
+   "ms": 2085.6,
+   "out_tokens": 165,
+   "finish": "stop",
+   "code_len": 465,
+   "code": "def largest_prime_factor(n: int):\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    >>> largest_prime_factor(13195)\n    29\n    >>> largest_prime_factor(2048)\n    2\n    \"\"\"\n    largest = 0\n    while n % 2 == 0:\n        largest = 2\n        n //= 2\n    f = 3\n    while f * f * f <= n:\n        if n % f == 0:\n            n //= f\n            largest = f\n        else:\n            f += 2\n    if n == 1:\n        return largest\n    return n\n"
+  },
+  {
+   "task_id": "HumanEval/60",
+   "ok": true,
+   "reason": "",
+   "ms": 1696.6,
+   "out_tokens": 125,
+   "finish": "stop",
+   "code_len": 260,
+   "code": "def sum_to_n(n: int):\n    \"\"\"sum_to_n is a function that sums numbers from 1 to n.\n    >>> sum_to_n(30)\n    465\n    >>> sum_to_n(100)\n    5050\n    >>> sum_to_n(5)\n    15\n    >>> sum_to_n(10)\n    55\n    >>> sum_to_n(1)\n    1\n    \"\"\"\n    return n * (n + 1) // 2\n"
+  },
+  {
+   "task_id": "HumanEval/61",
+   "ok": true,
+   "reason": "",
+   "ms": 1876.5,
+   "out_tokens": 156,
+   "finish": "stop",
+   "code_len": 553,
+   "code": "def correct_bracketing(brackets: str):\n    \"\"\" brackets is a string of \"(\" and \")\".\n    return True if every opening bracket has a corresponding closing bracket.\n\n    >>> correct_bracketing(\"(\")\n    False\n    >>> correct_bracketing(\"()\")\n    True\n    >>> correct_bracketing(\"(()())\")\n    True\n    >>> correct_bracketing(\")(()\")\n    False\n    \"\"\"\n    depth = 0\n    for ch in brackets:\n        if ch == \"(\":\n            depth += 1\n        elif ch == \")\":\n            depth -= 1\n            if depth < 0:\n                return False\n    return depth == 0\n"
+  },
+  {
+   "task_id": "HumanEval/62",
+   "ok": true,
+   "reason": "",
+   "ms": 1542.9,
+   "out_tokens": 136,
+   "finish": "stop",
+   "code_len": 334,
+   "code": "def derivative(xs: list):\n    \"\"\" xs represent coefficients of a polynomial.\n    xs[0] + xs[1] * x + xs[2] * x^2 + ....\n     Return derivative of this polynomial in the same form.\n    >>> derivative([3, 1, 2, 4, 5])\n    [1, 4, 12, 20]\n    >>> derivative([1, 2, 3])\n    [2, 6]\n    \"\"\"\n    return [i * xs[i] for i in range(1, len(xs))]\n"
+  },
+  {
+   "task_id": "HumanEval/63",
+   "ok": true,
+   "reason": "",
+   "ms": 2771.3,
+   "out_tokens": 247,
+   "finish": "stop",
+   "code_len": 620,
+   "code": "def fibfib(n: int):\n    \"\"\"The FibFib number sequence is a sequence similar to the Fibbonacci sequnece that's defined as follows:\n    fibfib(0) == 0\n    fibfib(1) == 0\n    fibfib(2) == 1\n    fibfib(n) == fibfib(n-1) + fibfib(n-2) + fibfib(n-3).\n    Please write a function to efficiently compute the n-th element of the fibfib number sequence.\n    >>> fibfib(1)\n    0\n    >>> fibfib(5)\n    4\n    >>> fibfib(8)\n    24\n    \"\"\"\n    if n == 0:\n        return 0\n    if n == 1:\n        return 0\n    if n == 2:\n        return 1\n    a, b, c = 0, 0, 1\n    for _ in range(3, n + 1):\n        a, b, c = b, c, a + b + c\n    return c\n"
+  },
+  {
+   "task_id": "HumanEval/64",
+   "ok": false,
+   "reason": "syntax",
+   "ms": 5815.9,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 1540,
+   "code": "def vowels_count(s):\n    \"\"\"Write a function vowels_count which takes a string representing\n    a word as input and returns the number of vowels in the string.\n    Vowels in this case are 'a', 'e', 'i', 'o', 'u'. Here, 'y' is also a\n    vowel, but only when it is at the end of the given word.\n\n    Example:\n    >>> vowels_count(\"abcde\")\n    2\n    >>> vowels_count(\"ACEDY\")\n    3\n    \"\"\"\n    vowels = set(\"aeiouAEIOU\")\n    count = 0\n    for i, ch in enumerate(s):\n        if ch in vowels:\n            count += 1\n        elif ch in \"Yy\" and i == len(s) - 1:\n            count += 1\n    return count\n\n\n# Test cases\nassert vowels_count(\"abcde\") == 2\nassert vowels_count(\"ACEDY\") == 3\nassert vowels_count(\"\") == 0\nassert vowels_count(\"y\") == 1\nassert vowels_count(\"Y\") == 1\nassert vowels_count(\"aeiou\") == 5\nassert vowels_count(\"AEIOU\") == 5\nassert vowels_count(\"bcdfg\") == 0\nassert vowels_count(\"BCDFG\") == 0\nassert vowels_count(\"yyy\") == 1\nassert vowels_count(\"YyY\") == 1\nassert vowels_count(\"why\") == 1\nassert vowels_count(\"why not\") == 2\nassert vowels_count(\"rhythm\") == 0\nassert vowels_count(\"a\") == 1\nassert vowels_count(\"EJjJjj\") == 0\nassert vowels_count(\"luminous\") == 4\nassert vowels_count(\"luminousy\") == 5\nassert vowels_count(\"Olive\") == 3\nassert vowels_count(\"OliveY\") == 3\nassert vowels_count(\"yYyYy\") == 3\nassert vowels_count(\"12345\") == 0\nassert vowels_count(\"1a2e3i\") == 3\nassert vowels_count(\"hmmmm\") == 0\nassert vowels_count(\"mmm\") == 0\nassert vowels_count(\"mmmY\") == 1\nassert vowels_count(\"mmmM\") == 0\nassert vowels_count(\"aei"
+  },
+  {
+   "task_id": "HumanEval/65",
+   "ok": true,
+   "reason": "",
+   "ms": 1227.7,
+   "out_tokens": 57,
+   "finish": "stop",
+   "code_len": 152,
+   "code": "def circular_shift(x, shift):\n    s = str(x)\n    n = len(s)\n    if shift > n:\n        return s[::-1]\n    return s[-shift:] + s[:-shift] if shift else s\n"
+  },
+  {
+   "task_id": "HumanEval/66",
+   "ok": true,
+   "reason": "",
+   "ms": 922.5,
+   "out_tokens": 27,
+   "finish": "stop",
+   "code_len": 66,
+   "code": "def digitSum(s):\n    return sum(ord(c) for c in s if c.isupper())\n"
+  },
+  {
+   "task_id": "HumanEval/67",
+   "ok": true,
+   "reason": "",
+   "ms": 1265.2,
+   "out_tokens": 47,
+   "finish": "stop",
+   "code_len": 135,
+   "code": "def fruit_distribution(s, n):\n    import re\n    numbers = list(map(int, re.findall(r'\\d+', s)))\n    return n - numbers[0] - numbers[1]\n"
+  },
+  {
+   "task_id": "HumanEval/68",
+   "ok": true,
+   "reason": "",
+   "ms": 1828.2,
+   "out_tokens": 93,
+   "finish": "stop",
+   "code_len": 289,
+   "code": "def pluck(arr):\n    best_val = None\n    best_idx = -1\n    for i, v in enumerate(arr):\n        if v % 2 == 0:\n            if best_val is None or v < best_val:\n                best_val = v\n                best_idx = i\n    if best_idx == -1:\n        return []\n    return [best_val, best_idx]\n"
+  },
+  {
+   "task_id": "HumanEval/69",
+   "ok": true,
+   "reason": "",
+   "ms": 1305.6,
+   "out_tokens": 59,
+   "finish": "stop",
+   "code_len": 214,
+   "code": "def search(lst):\n    from collections import Counter\n    freq = Counter(lst)\n    result = -1\n    for num, count in freq.items():\n        if count >= num and num > result:\n            result = num\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/70",
+   "ok": true,
+   "reason": "",
+   "ms": 1746.9,
+   "out_tokens": 100,
+   "finish": "stop",
+   "code_len": 382,
+   "code": "def strange_sort_list(lst):\n    sorted_lst = sorted(lst)\n    result = []\n    left, right = 0, len(sorted_lst) - 1\n    ascending = True\n    while left <= right:\n        if ascending:\n            result.append(sorted_lst[left])\n            left += 1\n        else:\n            result.append(sorted_lst[right])\n            right -= 1\n        ascending = not ascending\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/71",
+   "ok": false,
+   "reason": "assert",
+   "ms": 6190.0,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 1445,
+   "code": "def triangle_area(a, b, c):\n    '''\n    Given the lengths of the three sides of a triangle. Return the area of\n    the triangle rounded to 2 decimal points if the three sides form a valid triangle. \n    Otherwise return -1\n    Three sides make a valid triangle when the sum of any two sides is greater \n    than the third side.\n    Example:\n    triangle_area(3, 4, 5) == 6.00\n    triangle_area(1, 2, 10) == -1\n    '''\n    if a + b <= c or a + c <= b or b + c <= a:\n        return -1\n    # Using the formula: area = sqrt(AB + BC + AC^2 - 3*AB*AC*BC... wait,\n    # actually for a triangle with sides a, b, c, we can use the formula:\n    # area = sqrt(s(s-a)(s-b)(s-c)) where s is semi-perimeter? No, that won't work.\n    # Let me think...\n    # Actually, the area of a triangle given three sides can be computed using:\n    # area = sqrt(s * (s - a) * (s - b) * (s - c)) where s = (a + b + c) / 2\n    # Wait, that's for a triangle with vertices, but here we have sides.\n    # Let me use the formula: area = sqrt(s * (s - a) * (s - b) * (s - c)) / something?\n    # Actually, I think I need to use the formula for a triangle with sides a, b, c:\n    # area = sqrt(s * (s - a) * (s - b) * (s - c)) where s = (a + b + c) / 2\n    # But that's for a triangle with vertices. Let me check the example.\n    # For a=3, b=4, c=5: s = (3+4+5)/2 = 6\n    # area = sqrt(6 * (6-3) * (6-4) * (6-5)) = sqrt(6 * 3 * 2 * 1) = sqrt(36) = 6\n    # That matches the example"
+  },
+  {
+   "task_id": "HumanEval/72",
+   "ok": true,
+   "reason": "",
+   "ms": 1126.6,
+   "out_tokens": 30,
+   "finish": "stop",
+   "code_len": 63,
+   "code": "def will_it_fly(q, w):\n    return q == q[::-1] and sum(q) <= w\n"
+  },
+  {
+   "task_id": "HumanEval/73",
+   "ok": true,
+   "reason": "",
+   "ms": 1353.7,
+   "out_tokens": 60,
+   "finish": "stop",
+   "code_len": 162,
+   "code": "def smallest_change(arr):\n    count = 0\n    n = len(arr)\n    for i in range(n // 2):\n        if arr[i] != arr[n - 1 - i]:\n            count += 1\n    return count\n"
+  },
+  {
+   "task_id": "HumanEval/74",
+   "ok": true,
+   "reason": "",
+   "ms": 1538.5,
+   "out_tokens": 82,
+   "finish": "stop",
+   "code_len": 215,
+   "code": "def total_match(lst1, lst2):\n    sum1 = sum(len(s) for s in lst1)\n    sum2 = sum(len(s) for s in lst2)\n    if sum1 < sum2:\n        return lst1\n    elif sum2 < sum1:\n        return lst2\n    else:\n        return lst1\n"
+  },
+  {
+   "task_id": "HumanEval/75",
+   "ok": true,
+   "reason": "",
+   "ms": 3786.9,
+   "out_tokens": 306,
+   "finish": "stop",
+   "code_len": 1080,
+   "code": "def is_multiply_prime(a):\n    def is_prime(n):\n        if n < 2:\n            return False\n        for i in range(2, int(n**0.5) + 1):\n            if n % i == 0:\n                return False\n        return True\n\n    def count_factors(n, target):\n        count = 0\n        d = 2\n        while d * d <= n:\n            while n % d == 0:\n                count += 1\n                n //= d\n                if count > target:\n                    return False\n            d += 1\n        if n > 1:\n            count += 1\n        return count == target\n\n    if a < 2:\n        return False\n    # Check if it's a product of exactly 3 prime numbers (with repetition allowed)\n    # Factorize a and check if it has exactly 3 prime factors\n    def factorize(n):\n        factors = []\n        d = 2\n        while d * d <= n:\n            while n % d == 0:\n                factors.append(d)\n                n //= d\n            d += 1\n        if n > 1:\n            factors.append(n)\n        return factors\n\n    factors = factorize(a)\n    return len(factors) == 3 and all(is_prime(f) for f in factors)\n"
+  },
+  {
+   "task_id": "HumanEval/76",
+   "ok": true,
+   "reason": "",
+   "ms": 1283.5,
+   "out_tokens": 60,
+   "finish": "stop",
+   "code_len": 154,
+   "code": "def is_simple_power(x, n):\n    if x == 1:\n        return True\n    if n <= 1:\n        return False\n    while x % n == 0:\n        x //= n\n    return x == 1\n"
+  },
+  {
+   "task_id": "HumanEval/77",
+   "ok": true,
+   "reason": "",
+   "ms": 1411.3,
+   "out_tokens": 79,
+   "finish": "stop",
+   "code_len": 194,
+   "code": "def iscube(a):\n    import math\n    r = round(abs(a) ** (1/3))\n    for i in range(r - 1, r + 2):\n        if i ** 3 == abs(a) or (a < 0 and -i ** 3 == a):\n            return True\n    return False\n"
+  },
+  {
+   "task_id": "HumanEval/78",
+   "ok": true,
+   "reason": "",
+   "ms": 1378.2,
+   "out_tokens": 48,
+   "finish": "stop",
+   "code_len": 108,
+   "code": "def hex_key(num):\n    primes = {'2', '3', '5', '7', 'B', 'D'}\n    return sum(1 for c in num if c in primes)\n"
+  },
+  {
+   "task_id": "HumanEval/79",
+   "ok": true,
+   "reason": "",
+   "ms": 1074.2,
+   "out_tokens": 28,
+   "finish": "stop",
+   "code_len": 74,
+   "code": "def decimal_to_binary(decimal):\n    return \"db\" + bin(decimal)[2:] + \"db\"\n"
+  },
+  {
+   "task_id": "HumanEval/80",
+   "ok": true,
+   "reason": "",
+   "ms": 1271.5,
+   "out_tokens": 62,
+   "finish": "stop",
+   "code_len": 166,
+   "code": "def is_happy(s):\n    if len(s) < 3:\n        return False\n    for i in range(len(s) - 2):\n        if len(set(s[i:i+3])) != 3:\n            return False\n    return True\n"
+  },
+  {
+   "task_id": "HumanEval/81",
+   "ok": true,
+   "reason": "",
+   "ms": 4837.1,
+   "out_tokens": 464,
+   "finish": "stop",
+   "code_len": 1568,
+   "code": "def numerical_letter_grade(grades):\n    \"\"\"It is the last week of the semester and the teacher has to give the grades\n    to students. The teacher has been making her own algorithm for grading.\n    The only problem is, she has lost the code she used for grading.\n    She has given you a list of GPAs for some students and you have to write \n    a function that can output a list of letter grades using the following table:\n             GPA       |    Letter grade\n              4.0                A+\n            > 3.7                A \n            > 3.3                A- \n            > 3.0                B+\n            > 2.7                B \n            > 2.3                B-\n            > 2.0                C+\n            > 1.7                C\n            > 1.3                C-\n            > 1.0                D+ \n            > 0.7                D \n            > 0.0                D-\n              0.0                E\n    \"\"\"\n    thresholds = [\n        (4.0, 'A+'),\n        (3.7, 'A'),\n        (3.3, 'A-'),\n        (3.0, 'B+'),\n        (2.7, 'B'),\n        (2.3, 'B-'),\n        (2.0, 'C+'),\n        (1.7, 'C'),\n        (1.3, 'C-'),\n        (1.0, 'D+'),\n        (0.7, 'D'),\n        (0.0, 'D-'),\n        (0.0, 'E'),\n    ]\n    result = []\n    for gpa in grades:\n        if gpa == 4.0:\n            result.append('A+')\n        elif gpa == 0.0:\n            result.append('E')\n        else:\n            for threshold, letter in thresholds:\n                if gpa > threshold:\n                    result.append(letter)\n                    break\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/82",
+   "ok": false,
+   "reason": "assert",
+   "ms": 1875.0,
+   "out_tokens": 138,
+   "finish": "stop",
+   "code_len": 471,
+   "code": "def prime_length(string):\n    \"\"\"Write a function that takes a string and returns True if the string\n    length is a prime number or False otherwise\n    Examples\n    prime_length('Hello') == True\n    prime_length('abcdcba') == True\n    prime_length('kittens') == True\n    prime_length('orange') == False\n    \"\"\"\n    n = len(string)\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0) + 1):\n        if n % i == 0:\n            return False\n    return True\n"
+  },
+  {
+   "task_id": "HumanEval/83",
+   "ok": false,
+   "reason": "assert",
+   "ms": 2349.9,
+   "out_tokens": 185,
+   "finish": "stop",
+   "code_len": 441,
+   "code": "def starts_one_ends(n):\n    \"\"\"\n    Given a positive integer n, return the count of the numbers of n-digit\n    positive integers that start or end with 1.\n    \"\"\"\n    if n == 1:\n        return 10\n    # Numbers starting with 1: 10^(n-1)\n    # Numbers ending with 1: 9 * 10^(n-2)\n    # Numbers starting AND ending with 1: 10^(n-2)\n    # By inclusion-exclusion: 10^(n-1) + 9*10^(n-2) - 10^(n-2)\n    return 10**(n-1) + 9 * 10**(n-2) - 10**(n-2)\n"
+  },
+  {
+   "task_id": "HumanEval/84",
+   "ok": false,
+   "reason": "assert",
+   "ms": 1164.3,
+   "out_tokens": 47,
+   "finish": "stop",
+   "code_len": 113,
+   "code": "def solve(N):\n    total = 0\n    s = bin(N)[2:]\n    for c in s:\n        total += int(c)\n    return bin(total)[2:]\n"
+  },
+  {
+   "task_id": "HumanEval/85",
+   "ok": true,
+   "reason": "",
+   "ms": 1266.3,
+   "out_tokens": 87,
+   "finish": "stop",
+   "code_len": 240,
+   "code": "def add(lst):\n    \"\"\"Given a non-empty list of integers lst. add the even elements that are at odd indices..\n\n\n    Examples:\n        add([4, 2, 6, 7]) ==> 2 \n    \"\"\"\n    return sum(x for i, x in enumerate(lst) if i % 2 == 1 and x % 2 == 0)\n"
+  },
+  {
+   "task_id": "HumanEval/86",
+   "ok": true,
+   "reason": "",
+   "ms": 2539.1,
+   "out_tokens": 221,
+   "finish": "stop",
+   "code_len": 867,
+   "code": "def anti_shuffle(s):\n    \"\"\"\n    Write a function that takes a string and returns an ordered version of it.\n    Ordered version of string, is a string where all words (separated by space)\n    are replaced by a new word where all the characters arranged in\n    ascending order based on ascii value.\n    Note: You should keep the order of words and blank spaces in the sentence.\n\n    For example:\n    anti_shuffle('Hi') returns 'Hi'\n    anti_shuffle('hello') returns 'ehllo'\n    anti_shuffle('Hello World!!!') returns 'Hello !!!Wdlor'\n    \"\"\"\n    result = []\n    word = []\n    for ch in s:\n        if ch == ' ':\n            if word:\n                result.append(''.join(sorted(word)))\n                word = []\n            result.append(ch)\n        else:\n            word.append(ch)\n    if word:\n        result.append(''.join(sorted(word)))\n    return ''.join(result)\n"
+  },
+  {
+   "task_id": "HumanEval/87",
+   "ok": true,
+   "reason": "",
+   "ms": 1531.8,
+   "out_tokens": 74,
+   "finish": "stop",
+   "code_len": 238,
+   "code": "def get_row(lst, x):\n    result = []\n    for i, row in enumerate(lst):\n        cols = [j for j, val in enumerate(row) if val == x]\n        cols.sort(reverse=True)\n        for j in cols:\n            result.append((i, j))\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/88",
+   "ok": true,
+   "reason": "",
+   "ms": 1305.5,
+   "out_tokens": 64,
+   "finish": "stop",
+   "code_len": 189,
+   "code": "def sort_array(array):\n    if not array:\n        return []\n    s = array[0] + array[-1]\n    if s % 2 == 0:\n        return sorted(array, reverse=True)\n    else:\n        return sorted(array)\n"
+  },
+  {
+   "task_id": "HumanEval/89",
+   "ok": true,
+   "reason": "",
+   "ms": 1648.2,
+   "out_tokens": 103,
+   "finish": "stop",
+   "code_len": 294,
+   "code": "def encrypt(s):\n    result = ''\n    for ch in s:\n        if ch.isupper():\n            result += chr((ord(ch) - ord('A') + 4) % 26 + ord('A'))\n        elif ch.islower():\n            result += chr((ord(ch) - ord('a') + 4) % 26 + ord('a'))\n        else:\n            result += ch\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/90",
+   "ok": true,
+   "reason": "",
+   "ms": 974.5,
+   "out_tokens": 36,
+   "finish": "stop",
+   "code_len": 105,
+   "code": "def next_smallest(lst):\n    unique = sorted(set(lst))\n    return unique[1] if len(unique) >= 2 else None\n"
+  },
+  {
+   "task_id": "HumanEval/91",
+   "ok": false,
+   "reason": "assert",
+   "ms": 1813.7,
+   "out_tokens": 152,
+   "finish": "stop",
+   "code_len": 497,
+   "code": "def is_bored(S):\n    \"\"\"\n    You'll be given a string of words, and your task is to count the number\n    of boredoms. A boredom is a sentence that starts with the word \"I\".\n    Sentences are delimited by '.', '?' or '!'.\n   \n    For example:\n    >>> is_bored(\"Hello world\")\n    0\n    >>> is_bored(\"The sky is blue. The sun is shining. I love this weather\")\n    1\n    \"\"\"\n    import re\n    sentences = re.split(r'[.?!]', S)\n    return sum(1 for s in map(str.strip, sentences) if s.startswith('I'))\n"
+  },
+  {
+   "task_id": "HumanEval/92",
+   "ok": true,
+   "reason": "",
+   "ms": 1296.3,
+   "out_tokens": 59,
+   "finish": "stop",
+   "code_len": 148,
+   "code": "def any_int(x, y, z):\n    if not all(isinstance(n, int) for n in (x, y, z)):\n        return False\n    return x + y == z or x + z == y or y + z == x\n"
+  },
+  {
+   "task_id": "HumanEval/93",
+   "ok": false,
+   "reason": "assert",
+   "ms": 7185.1,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 796,
+   "code": "def encode(message):\n    vowels = 'aeiou'\n    result = []\n    for ch in message:\n        if ch.isalpha():\n            # swap case\n            if ch.islower():\n                c = ch.upper()\n            else:\n                c = ch.lower()\n            # replace vowel with 2 places ahead\n            lower = c.lower()\n            if lower in vowels:\n                idx = ord(lower) - ord('a')\n                c = chr((idx + 2) % 26 + ord('a'))\n                if c.isupper() != ch.isupper():\n                    pass\n                # preserve case after vowel replacement\n                if ch.isupper():\n                    c = c.upper()\n                else:\n                    c = c.lower()\n            result.append(c)\n        else:\n            result.append(ch)\n    return ''.join(result)\n"
+  },
+  {
+   "task_id": "HumanEval/94",
+   "ok": true,
+   "reason": "",
+   "ms": 2357.3,
+   "out_tokens": 147,
+   "finish": "stop",
+   "code_len": 462,
+   "code": "def skjkasdkd(lst):\n    def is_prime(n):\n        if n < 2:\n            return False\n        if n < 4:\n            return True\n        if n % 2 == 0:\n            return False\n        i = 3\n        while i * i <= n:\n            if n % i == 0:\n                return False\n            i += 2\n        return True\n\n    primes = [n for n in lst if is_prime(n)]\n    if not primes:\n        return 0\n    largest = max(primes)\n    return sum(int(d) for d in str(largest))\n"
+  },
+  {
+   "task_id": "HumanEval/95",
+   "ok": true,
+   "reason": "",
+   "ms": 1466.4,
+   "out_tokens": 87,
+   "finish": "stop",
+   "code_len": 300,
+   "code": "def check_dict_case(dict):\n    if not dict:\n        return False\n    keys = list(dict.keys())\n    if not all(isinstance(k, str) for k in keys):\n        return False\n    if all(k.islower() for k in keys):\n        return True\n    if all(k.isupper() for k in keys):\n        return True\n    return False\n"
+  },
+  {
+   "task_id": "HumanEval/96",
+   "ok": true,
+   "reason": "",
+   "ms": 1799.7,
+   "out_tokens": 118,
+   "finish": "stop",
+   "code_len": 311,
+   "code": "def count_up_to(n):\n    if n <= 2:\n        return []\n    is_prime = [True] * n\n    is_prime[0] = is_prime[1] = False\n    for i in range(2, int(n ** 0.5) + 1):\n        if is_prime[i]:\n            for j in range(i * i, n, i):\n                is_prime[j] = False\n    return [i for i in range(2, n) if is_prime[i]]\n"
+  },
+  {
+   "task_id": "HumanEval/97",
+   "ok": true,
+   "reason": "",
+   "ms": 888.2,
+   "out_tokens": 30,
+   "finish": "stop",
+   "code_len": 57,
+   "code": "def multiply(a, b):\n    return abs(a % 10) * abs(b % 10)\n"
+  },
+  {
+   "task_id": "HumanEval/98",
+   "ok": true,
+   "reason": "",
+   "ms": 1628.2,
+   "out_tokens": 129,
+   "finish": "stop",
+   "code_len": 375,
+   "code": "def count_upper(s):\n    \"\"\"\n    Given a string s, count the number of uppercase vowels in even indices.\n    \n    For example:\n    count_upper('aBCdEf') returns 1\n    count_upper('abcdefg') returns 0\n    count_upper('dBBE') returns 0\n    \"\"\"\n    count = 0\n    for i in range(0, len(s), 2):\n        if s[i] in ('A', 'E', 'I', 'O', 'U'):\n            count += 1\n    return count\n"
+  },
+  {
+   "task_id": "HumanEval/99",
+   "ok": false,
+   "reason": "assert",
+   "ms": 1294.9,
+   "out_tokens": 58,
+   "finish": "stop",
+   "code_len": 181,
+   "code": "def closest_integer(value):\n    import math\n    num = float(value)\n    floor_num = math.floor(num)\n    if num - floor_num == 0.5:\n        return floor_num + 1\n    return round(num)\n"
+  },
+  {
+   "task_id": "HumanEval/100",
+   "ok": true,
+   "reason": "",
+   "ms": 1979.2,
+   "out_tokens": 182,
+   "finish": "stop",
+   "code_len": 603,
+   "code": "def make_a_pile(n):\n    \"\"\"\n    Given a positive integer n, you have to make a pile of n levels of stones.\n    The first level has n stones.\n    The number of stones in the next level is:\n        - the next odd number if n is odd.\n        - the next even number if n is even.\n    Return the number of stones in each level in a list, where element at index\n    i represents the number of stones in the level (i+1).\n\n    Examples:\n    >>> make_a_pile(3)\n    [3, 5, 7]\n    \"\"\"\n    result = [n]\n    current = n\n    for _ in range(1, n):\n        current += 2\n        result.append(current)\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/101",
+   "ok": true,
+   "reason": "",
+   "ms": 1549.5,
+   "out_tokens": 132,
+   "finish": "stop",
+   "code_len": 432,
+   "code": "def words_string(s):\n    \"\"\"\n    You will be given a string of words separated by commas or spaces. Your task is\n    to split the string into words and return an array of the words.\n    \n    For example:\n    words_string(\"Hi, my name is John\") == [\"Hi\", \"my\", \"name\", \"is\", \"John\"]\n    words_string(\"One, two, three, four, five, six\") == [\"One\", \"two\", \"three\", \"four\", \"five\", \"six\"]\n    \"\"\"\n    return s.replace(\",\", \" \").split()\n"
+  },
+  {
+   "task_id": "HumanEval/102",
+   "ok": false,
+   "reason": "assert",
+   "ms": 1909.1,
+   "out_tokens": 140,
+   "finish": "stop",
+   "code_len": 414,
+   "code": "def choose_num(x, y):\n    \"\"\"This function takes two positive numbers x and y and returns the\n    biggest even integer number that is in the range [x, y] inclusive. If \n    there's no such number, then the function should return -1.\n\n    For example:\n    choose_num(12, 15) = 14\n    choose_num(13, 12) = -1\n    \"\"\"\n    if x > y:\n        return -1\n    if y % 2 == 0:\n        return y\n    else:\n        return y - 1\n"
+  },
+  {
+   "task_id": "HumanEval/103",
+   "ok": true,
+   "reason": "",
+   "ms": 1509.9,
+   "out_tokens": 63,
+   "finish": "stop",
+   "code_len": 161,
+   "code": "def rounded_avg(n, m):\n    if n > m:\n        return -1\n    total = sum(range(n, m + 1))\n    count = m - n + 1\n    avg = round(total / count)\n    return bin(avg)\n"
+  },
+  {
+   "task_id": "HumanEval/104",
+   "ok": true,
+   "reason": "",
+   "ms": 1998.1,
+   "out_tokens": 166,
+   "finish": "stop",
+   "code_len": 479,
+   "code": "def unique_digits(x):\n    \"\"\"Given a list of positive integers x. return a sorted list of all \n    elements that hasn't any even digit.\n\n    Note: Returned list should be sorted in increasing order.\n    \n    For example:\n    >>> unique_digits([15, 33, 1422, 1])\n    [1, 15, 33]\n    >>> unique_digits([152, 323, 1422, 10])\n    []\n    \"\"\"\n    result = []\n    for num in x:\n        if all(int(d) % 2 != 0 for d in str(num)):\n            result.append(num)\n    return sorted(result)\n"
+  },
+  {
+   "task_id": "HumanEval/105",
+   "ok": true,
+   "reason": "",
+   "ms": 1951.3,
+   "out_tokens": 110,
+   "finish": "stop",
+   "code_len": 259,
+   "code": "def by_length(arr):\n    names = {\n        1: \"One\", 2: \"Two\", 3: \"Three\", 4: \"Four\",\n        5: \"Five\", 6: \"Six\", 7: \"Seven\", 8: \"Eight\", 9: \"Nine\"\n    }\n    filtered = sorted([x for x in arr if 1 <= x <= 9])\n    return [names[x] for x in reversed(filtered)]\n"
+  },
+  {
+   "task_id": "HumanEval/106",
+   "ok": true,
+   "reason": "",
+   "ms": 1551.3,
+   "out_tokens": 96,
+   "finish": "stop",
+   "code_len": 272,
+   "code": "def f(n):\n    result = []\n    for i in range(1, n + 1):\n        if i % 2 == 0:\n            fact = 1\n            for j in range(1, i + 1):\n                fact *= j\n            result.append(fact)\n        else:\n            result.append(i * (i + 1) // 2)\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/107",
+   "ok": true,
+   "reason": "",
+   "ms": 2974.7,
+   "out_tokens": 304,
+   "finish": "stop",
+   "code_len": 893,
+   "code": "def even_odd_palindrome(n):\n    \"\"\"\n    Given a positive integer n, return a tuple that has the number of even and odd\n    integer palindromes that fall within the range(1, n), inclusive.\n\n    Example 1:\n\n        Input: 3\n        Output: (1, 2)\n        Explanation:\n        Integer palindrome are 1, 2, 3. one of them is even, and two of them are odd.\n\n    Example 2:\n\n        Input: 12\n        Output: (4, 6)\n        Explanation:\n        Integer palindrome are 1, 2, 3, 4, 5, 6, 7, 8, 9, 11. four of them are even, and 6 of them are odd.\n\n    Note:\n        1. 1 <= n <= 10^3\n        2. returned tuple has the number of even and odd integer palindromes respectively.\n    \"\"\"\n    even = 0\n    odd = 0\n    for i in range(1, n + 1):\n        s = str(i)\n        if s == s[::-1]:\n            if i % 2 == 0:\n                even += 1\n            else:\n                odd += 1\n    return (even, odd)\n"
+  },
+  {
+   "task_id": "HumanEval/108",
+   "ok": true,
+   "reason": "",
+   "ms": 1799.9,
+   "out_tokens": 106,
+   "finish": "stop",
+   "code_len": 319,
+   "code": "def count_nums(arr):\n    def digit_sum(n):\n        neg = n < 0\n        digits = [int(d) for d in str(abs(n))]\n        if digits:\n            digits[0] = -digits[0] if neg else digits[0]\n        return sum(digits)\n    \n    count = 0\n    for n in arr:\n        if digit_sum(n) > 0:\n            count += 1\n    return count\n"
+  },
+  {
+   "task_id": "HumanEval/109",
+   "ok": true,
+   "reason": "",
+   "ms": 1784.8,
+   "out_tokens": 91,
+   "finish": "stop",
+   "code_len": 247,
+   "code": "def move_one_ball(arr):\n    if not arr:\n        return True\n    n = len(arr)\n    # Find the number of elements that are out of order (arr[i] > arr[(i+1) % n])\n    drops = sum(1 for i in range(n) if arr[i] > arr[(i + 1) % n])\n    return drops <= 1\n"
+  },
+  {
+   "task_id": "HumanEval/110",
+   "ok": true,
+   "reason": "",
+   "ms": 1653.6,
+   "out_tokens": 82,
+   "finish": "stop",
+   "code_len": 191,
+   "code": "def exchange(lst1, lst2):\n    odd_in_lst1 = sum(1 for x in lst1 if x % 2 != 0)\n    even_in_lst2 = sum(1 for x in lst2 if x % 2 == 0)\n    return \"YES\" if odd_in_lst1 <= even_in_lst2 else \"NO\"\n"
+  },
+  {
+   "task_id": "HumanEval/111",
+   "ok": true,
+   "reason": "",
+   "ms": 1389.4,
+   "out_tokens": 75,
+   "finish": "stop",
+   "code_len": 264,
+   "code": "def histogram(test):\n    if not test:\n        return {}\n    from collections import Counter\n    counts = Counter(test.split())\n    if not counts:\n        return {}\n    max_count = max(counts.values())\n    return {k: v for k, v in counts.items() if v == max_count}\n"
+  },
+  {
+   "task_id": "HumanEval/112",
+   "ok": true,
+   "reason": "",
+   "ms": 1034.1,
+   "out_tokens": 40,
+   "finish": "stop",
+   "code_len": 119,
+   "code": "def reverse_delete(s,c):\n    result = ''.join(ch for ch in s if ch not in c)\n    return result, result == result[::-1]\n"
+  },
+  {
+   "task_id": "HumanEval/113",
+   "ok": true,
+   "reason": "",
+   "ms": 2685.2,
+   "out_tokens": 266,
+   "finish": "stop",
+   "code_len": 823,
+   "code": "def odd_count(lst):\n    \"\"\"Given a list of strings, where each string consists of only digits, return a list.\n    Each element i of the output should be \"the number of odd elements in the\n    string i of the input.\" where all the i's should be replaced by the number\n    of odd digits in the i'th string of the input.\n\n    >>> odd_count(['1234567'])\n    [\"the number of odd elements 4n the str4ng 4 of the 4nput.\"]\n    >>> odd_count(['3',\"11111111\"])\n    [\"the number of odd elements 1n the str1ng 1 of the 1nput.\",\n     \"the number of odd elements 8n the str8ng 8 of the 8nput.\"]\n    \"\"\"\n    result = []\n    for s in lst:\n        count = sum(1 for c in s if int(c) % 2 == 1)\n        result.append(\n            f\"the number of odd elements {count}n the str{count}ng {count} of the {count}nput.\"\n        )\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/114",
+   "ok": true,
+   "reason": "",
+   "ms": 1454.9,
+   "out_tokens": 75,
+   "finish": "stop",
+   "code_len": 220,
+   "code": "def minSubArraySum(nums):\n    min_ending = nums[0]\n    min_global = nums[0]\n    for num in nums[1:]:\n        min_ending = min(num, min_ending + num)\n        min_global = min(min_global, min_ending)\n    return min_global\n"
+  },
+  {
+   "task_id": "HumanEval/115",
+   "ok": true,
+   "reason": "",
+   "ms": 1313.6,
+   "out_tokens": 60,
+   "finish": "stop",
+   "code_len": 188,
+   "code": "def max_fill(grid, capacity):\n    import math\n    total = 0\n    for row in grid:\n        water = sum(row)\n        total += math.ceil(water / capacity) if water > 0 else 0\n    return total\n"
+  },
+  {
+   "task_id": "HumanEval/116",
+   "ok": true,
+   "reason": "",
+   "ms": 1192.6,
+   "out_tokens": 48,
+   "finish": "stop",
+   "code_len": 139,
+   "code": "def sort_array(arr):\n    def count_ones(n):\n        return bin(abs(n)).count('1')\n    return sorted(arr, key=lambda x: (count_ones(x), x))\n"
+  },
+  {
+   "task_id": "HumanEval/117",
+   "ok": true,
+   "reason": "",
+   "ms": 1667.4,
+   "out_tokens": 91,
+   "finish": "stop",
+   "code_len": 293,
+   "code": "def select_words(s, n):\n    if not s:\n        return []\n    vowels = set('aeiouAEIOU')\n    result = []\n    for word in s.split():\n        consonants = sum(1 for c in word if c.isalpha() and c.lower() not in vowels)\n        if consonants == n:\n            result.append(word)\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/118",
+   "ok": true,
+   "reason": "",
+   "ms": 1734.7,
+   "out_tokens": 107,
+   "finish": "stop",
+   "code_len": 306,
+   "code": "def get_closest_vowel(word):\n    vowels = set('aeiouAEIOU')\n    for i in range(len(word) - 1, 0, -1):\n        if word[i] in vowels:\n            if i + 1 < len(word) and word[i + 1] not in vowels:\n                if i - 1 >= 0 and word[i - 1] not in vowels:\n                    return word[i]\n    return \"\"\n"
+  },
+  {
+   "task_id": "HumanEval/119",
+   "ok": false,
+   "reason": "syntax",
+   "ms": 1703.1,
+   "out_tokens": 105,
+   "finish": "stop",
+   "code_len": 347,
+   "code": "def match_parens(lst):\n    def is_good(s):\n        balance = 0\n        for c in s:\n            if c == '('\n                balance += 1\n            else:\n                balance -= 1\n            if balance < 0:\n                return False\n        return balance == 0\n\n    a, b = lst\n    return 'Yes' if is_good(a + b) or is_good(b + a) else 'No'\n"
+  },
+  {
+   "task_id": "HumanEval/120",
+   "ok": false,
+   "reason": "assert",
+   "ms": 948.0,
+   "out_tokens": 23,
+   "finish": "stop",
+   "code_len": 62,
+   "code": "def maximum(arr, k):\n    return sorted(arr, reverse=True)[:k]\n"
+  },
+  {
+   "task_id": "HumanEval/121",
+   "ok": true,
+   "reason": "",
+   "ms": 1017.5,
+   "out_tokens": 40,
+   "finish": "stop",
+   "code_len": 93,
+   "code": "def solution(lst):\n    return sum(x for i, x in enumerate(lst) if i % 2 == 0 and x % 2 != 0)\n"
+  },
+  {
+   "task_id": "HumanEval/122",
+   "ok": true,
+   "reason": "",
+   "ms": 1131.6,
+   "out_tokens": 53,
+   "finish": "stop",
+   "code_len": 140,
+   "code": "def add_elements(arr, k):\n    total = 0\n    for i in range(k):\n        if -99 <= arr[i] <= 99:\n            total += arr[i]\n    return total\n"
+  },
+  {
+   "task_id": "HumanEval/123",
+   "ok": true,
+   "reason": "",
+   "ms": 2297.1,
+   "out_tokens": 164,
+   "finish": "stop",
+   "code_len": 574,
+   "code": "def get_odd_collatz(n):\n    \"\"\"\n    Given a positive integer n, return a sorted list that has the odd numbers in collatz sequence.\n    \"\"\"\n    seen = set()\n    odd_numbers = []\n    current = n\n    while current != 1:\n        if current not in seen:\n            seen.add(current)\n            if current % 2 != 0:\n                odd_numbers.append(current)\n        if current % 2 == 0:\n            current = current // 2\n        else:\n            current = 3 * current + 1\n    # current == 1\n    if 1 not in seen:\n        odd_numbers.append(1)\n    return sorted(odd_numbers)\n"
+  },
+  {
+   "task_id": "HumanEval/124",
+   "ok": true,
+   "reason": "",
+   "ms": 3304.2,
+   "out_tokens": 259,
+   "finish": "stop",
+   "code_len": 757,
+   "code": "def valid_date(date):\n    if not date:\n        return False\n    parts = date.split('-')\n    if len(parts) != 3:\n        return False\n    mm, dd, yyyy = parts\n    if not mm or not dd or not yyyy:\n        return False\n    if not mm.isdigit() or not dd.isdigit() or not yyyy.isdigit():\n        return False\n    if len(mm) != 2 or len(dd) != 2 or len(yyyy) != 4:\n        return False\n    month = int(mm)\n    day = int(dd)\n    if month < 1 or month > 12:\n        return False\n    if day < 1:\n        return False\n    if month in [1, 3, 5, 7, 8, 10, 12]:\n        if day > 31:\n            return False\n    elif month in [4, 6, 9, 11]:\n        if day > 30:\n            return False\n    elif month == 2:\n        if day > 29:\n            return False\n    return True\n"
+  },
+  {
+   "task_id": "HumanEval/125",
+   "ok": true,
+   "reason": "",
+   "ms": 1727.7,
+   "out_tokens": 108,
+   "finish": "stop",
+   "code_len": 348,
+   "code": "def split_words(txt):\n    if ' ' in txt or '\\t' in txt or '\\n' in txt:\n        return txt.split()\n    elif ',' in txt:\n        return txt.split(',')\n    else:\n        count = 0\n        for ch in txt:\n            if ch.isalpha() and ch.islower():\n                if (ord(ch) - ord('a')) % 2 == 1:\n                    count += 1\n        return count\n"
+  },
+  {
+   "task_id": "HumanEval/126",
+   "ok": true,
+   "reason": "",
+   "ms": 1835.9,
+   "out_tokens": 110,
+   "finish": "stop",
+   "code_len": 353,
+   "code": "def is_sorted(lst):\n    # Check for more than 1 duplicate of the same number\n    seen = {}\n    for num in lst:\n        seen[num] = seen.get(num, 0) + 1\n        if seen[num] > 2:\n            return False\n\n    # Check if sorted in ascending order\n    for i in range(len(lst) - 1):\n        if lst[i] > lst[i + 1]:\n            return False\n\n    return True\n"
+  },
+  {
+   "task_id": "HumanEval/127",
+   "ok": false,
+   "reason": "assert",
+   "ms": 2157.2,
+   "out_tokens": 138,
+   "finish": "stop",
+   "code_len": 429,
+   "code": "def intersection(interval1, interval2):\n    def is_prime(n):\n        if n < 2:\n            return False\n        for i in range(2, int(n ** 2) + 1):\n            if n % i == 0:\n                return False\n        return True\n\n    start = max(interval1[0], interval2[0])\n    end = min(interval1[1], interval2[1])\n\n    if start > end:\n        return \"NO\"\n\n    length = end - start + 1\n    return \"YES\" if is_prime(length) else \"NO\"\n"
+  },
+  {
+   "task_id": "HumanEval/128",
+   "ok": true,
+   "reason": "",
+   "ms": 1447.9,
+   "out_tokens": 92,
+   "finish": "stop",
+   "code_len": 256,
+   "code": "def prod_signs(arr):\n    if not arr:\n        return None\n    sign = 1\n    for n in arr:\n        if n > 0:\n            s = 1\n        elif n < 0:\n            s = -1\n        else:\n            s = 0\n        sign *= s\n    return sum(abs(n) for n in arr) * sign\n"
+  },
+  {
+   "task_id": "HumanEval/129",
+   "ok": false,
+   "reason": "indent",
+   "ms": 6988.8,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 1805,
+   "code": "def minPath(grid, k):\n    n = len(grid)\n    # Find position of 1\n    r1, c1 = 0, 0\n    for i in range(n):\n        for j in range(n):\n            if grid[i][j] == 1:\n                r1, c1 = i, j\n                break\n    \n    # Find neighbors of 1\n    neighbors = []\n    for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:\n        nr, nc = r1 + dr, c1 + dc\n        if 0 <= nr < n and 0 <= nc < n:\n            neighbors.append(grid[nr][nc])\n    \n    # If k is even, we can oscillate between 1 and its smallest neighbor\n    # If k is odd, we need an odd number of steps from 1, so we need a different approach\n    if k % 2 == 0:\n        # Even length: oscillate between 1 and min neighbor\n        min_neighbor = min(neighbors)\n        result = []\n        for i in range(k):\n            if i % 2 == 0:\n                result.append(1)\n            else:\n                result.append(min_neighbor)\n        return result\n    else:\n        # Odd length: we need to find the second smallest value\n        # that allows us to oscillate\n        # If we have at least one neighbor, we can oscillate between 1 and that neighbor\n        # for k-1 steps (even), then we need to handle the odd case\n        # Actually for odd k, we need to use a different strategy\n        # We need to find the minimum value that we can reach in an odd number of steps\n        # from 1, and then oscillate\n        # The simplest approach: find the smallest neighbor, oscillate between 1 and it\n        # for k-1 steps, then add 1 at the end\n        # Actually, let me reconsider\n        # For odd k, we can oscillate between 1 and its smallest neighbor for k steps\n        # but that won't work since k is odd means we start at 1 and end at neighbor\n        # Better: we need to oscillate between 1 and something for k steps starting and"
+  },
+  {
+   "task_id": "HumanEval/130",
+   "ok": false,
+   "reason": "assert",
+   "ms": 6352.9,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 389,
+   "code": "def tri(n):\n    if n == 0:\n        return [1]\n    if n == 1:\n        return [1, 3]\n    result = [0] * (n + 1)\n    result[0] = 1\n    result[1] = 3\n    for i in range(2, n + 1):\n        if i % 2 == 0:\n            result[i] = 1 + i // 2\n        else:\n            result[i] = result[i - 1] + result[i - 2] + result[i + 1] if i + 1 <= n else result[i - 1] + result[i - 2] + 3\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/131",
+   "ok": true,
+   "reason": "",
+   "ms": 1349.2,
+   "out_tokens": 66,
+   "finish": "stop",
+   "code_len": 194,
+   "code": "def digits(n):\n    product = 1\n    has_odd = False\n    for d in str(n):\n        if int(d) % 2 == 1:\n            product *= int(d)\n            has_odd = True\n    return product if has_odd else 0\n"
+  },
+  {
+   "task_id": "HumanEval/132",
+   "ok": false,
+   "reason": "assert",
+   "ms": 5843.0,
+   "out_tokens": 512,
+   "finish": "length",
+   "code_len": 2041,
+   "code": "def is_nested(string):\n    '''\n    Create a function that takes a string as input which contains only square brackets.\n    The function should return True if and only if there is a valid subsequence of brackets \n    where at least one bracket in the subsequence is nested.\n\n    is_nested('[[]]') ➞ True\n    is_nested('[]]]]]]][[[[[]') ➞ False\n    is_nested('[][]') ➞ False\n    is_nested('[]') ➞ False\n    is_nested('[[][]]') ➞ True\n    is_nested('[[]][[') ➞ True\n    '''\n    # Check if the string contains only square brackets\n    if not all(c in '[]' for c in string):\n        return False\n    \n    # Check if the string is balanced\n    balance = 0\n    for c in string:\n        if c == '[':\n            balance += 1\n        else:\n            balance -= 1\n        if balance < 0:\n            return False\n    \n    if balance != 0:\n        return False\n    \n    # Check if there's at least one nested bracket pair\n    # A nested bracket means there's a '[' immediately followed by '['\n    # or a ']' immediately followed by ']'\n    # But we need to check within the balanced context\n    # Simple approach: check if \"[[\" or \"]]\" exists in the string\n    # Actually, let's think more carefully\n    # We need to find a subsequence that is valid (balanced) and has nesting\n    # The simplest approach: check if the string contains \"[[\" or \"]]\" as a pattern\n    # But that might not be sufficient for all cases\n    \n    # Let's use a different approach:\n    # For each balanced substring, check if it has nesting\n    # Actually, the simplest: if we see \"[[\" or \"]]\" in the balanced string, it's nested\n    # Wait, let me reconsider\n    \n    # The problem asks: return True if there exists a valid subsequence where at least one bracket is nested\n    # A nested bracket means: for a pair of matching brackets, there's another pair inside them\n    # So we need to check if any bracket pair contains another bracket pair inside it\n    \n    # For the balanced string, check if \"[[\" appears (two consecutive opening brackets)\n    # or \"]]\" appears (two"
+  },
+  {
+   "task_id": "HumanEval/133",
+   "ok": true,
+   "reason": "",
+   "ms": 994.0,
+   "out_tokens": 31,
+   "finish": "stop",
+   "code_len": 82,
+   "code": "import math\n\ndef sum_squares(lst):\n    return sum(math.ceil(x) ** 2 for x in lst)\n"
+  },
+  {
+   "task_id": "HumanEval/134",
+   "ok": true,
+   "reason": "",
+   "ms": 1426.5,
+   "out_tokens": 89,
+   "finish": "stop",
+   "code_len": 301,
+   "code": "def check_if_last_char_is_a_letter(txt):\n    last_char = txt[-1] if txt else ''\n    if not last_char.isalpha():\n        return False\n    # Check if the last character is not part of a word (i.e., it's a single-character word)\n    parts = txt.split()\n    return len(parts[-1]) == 1 if parts else False\n"
+  },
+  {
+   "task_id": "HumanEval/135",
+   "ok": true,
+   "reason": "",
+   "ms": 1657.7,
+   "out_tokens": 146,
+   "finish": "stop",
+   "code_len": 482,
+   "code": "def can_arrange(arr):\n    \"\"\"Create a function which returns the largest index of an element which\n    is not greater than or equal to the element immediately preceding it. If\n    no such element exists then return -1. The given array will not contain\n    duplicate values.\n\n    Examples:\n    can_arrange([1,2,4,3,5]) = 3\n    can_arrange([1,2,3]) = -1\n    \"\"\"\n    result = -1\n    for i in range(1, len(arr)):\n        if arr[i] < arr[i - 1]:\n            result = i\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/136",
+   "ok": true,
+   "reason": "",
+   "ms": 2223.8,
+   "out_tokens": 212,
+   "finish": "stop",
+   "code_len": 658,
+   "code": "def largest_smallest_integers(lst):\n    '''\n    Create a function that returns a tuple (a, b), where 'a' is\n    the largest of negative integers, and 'b' is the smallest\n    of positive integers in a list.\n    If there is no negative or positive integers, return them as None.\n\n    Examples:\n    largest_smallest_integers([2, 4, 1, 3, 5, 7]) == (None, 1)\n    largest_smallest_integers([]) == (None, None)\n    largest_smallest_integers([0]) == (None, None)\n    '''\n    negatives = [x for x in lst if x < 0]\n    positives = [x for x in lst if x > 0]\n    a = max(negatives) if negatives else None\n    b = min(positives) if positives else None\n    return (a, b)\n"
+  },
+  {
+   "task_id": "HumanEval/137",
+   "ok": true,
+   "reason": "",
+   "ms": 2332.1,
+   "out_tokens": 215,
+   "finish": "stop",
+   "code_len": 687,
+   "code": "def compare_one(a, b):\n    \"\"\"\n    Create a function that takes integers, floats, or strings representing\n    real numbers, and returns the larger variable in its given variable type.\n    Return None if the values are equal.\n    Note: If a real number is represented as a string, the floating point might be . or ,\n\n    compare_one(1, 2.5) ➞ 2.5\n    compare_one(1, \"2,3\") ➞ \"2,3\"\n    compare_one(\"5,1\", \"6\") ➞ \"6\"\n    compare_one(\"1\", 1) ➞ None\n    \"\"\"\n    def to_float(x):\n        if isinstance(x, str):\n            return float(x.replace(\",\", \".\"))\n        return float(x)\n\n    fa = to_float(a)\n    fb = to_float(b)\n\n    if fa == fb:\n        return None\n    return a if fa > fb else b\n"
+  },
+  {
+   "task_id": "HumanEval/138",
+   "ok": true,
+   "reason": "",
+   "ms": 1218.8,
+   "out_tokens": 93,
+   "finish": "stop",
+   "code_len": 296,
+   "code": "def is_equal_to_sum_even(n):\n    \"\"\"Evaluate whether the given number n can be written as the sum of exactly 4 positive even numbers\n    Example\n    is_equal_to_sum_even(4) == False\n    is_equal_to_sum_even(6) == False\n    is_equal_to_sum_even(8) == True\n    \"\"\"\n    return n >= 8 and n % 2 == 0\n"
+  },
+  {
+   "task_id": "HumanEval/139",
+   "ok": true,
+   "reason": "",
+   "ms": 1608.6,
+   "out_tokens": 135,
+   "finish": "stop",
+   "code_len": 371,
+   "code": "def special_factorial(n):\n    \"\"\"The Brazilian factorial is defined as:\n    brazilian_factorial(n) = n! * (n-1)! * (n-2)! * ... * 1!\n    where n > 0\n\n    For example:\n    >>> special_factorial(4)\n    288\n    \"\"\"\n    result = 1\n    for i in range(1, n + 1):\n        fact = 1\n        for j in range(1, i + 1):\n            fact *= j\n        result *= fact\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/140",
+   "ok": true,
+   "reason": "",
+   "ms": 2051.3,
+   "out_tokens": 169,
+   "finish": "stop",
+   "code_len": 597,
+   "code": "def fix_spaces(text):\n    result = []\n    i = 0\n    n = len(text)\n    while i < n:\n        if text[i] == ' ':\n            j = i\n            while j < n and text[j] == ' ':\n                j += j - i + 1  # dummy\n            # count consecutive spaces\n            j = i\n            while j < n and text[j] == ' ':\n                j += 1\n            count = j - i\n            if count > 2:\n                result.append('-')\n            else:\n                result.append('_' * count)\n            i = j\n        else:\n            result.append(text[i])\n            i += 1\n    return ''.join(result)\n"
+  },
+  {
+   "task_id": "HumanEval/141",
+   "ok": true,
+   "reason": "",
+   "ms": 3766.2,
+   "out_tokens": 411,
+   "finish": "stop",
+   "code_len": 1474,
+   "code": "def file_name_check(file_name):\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    'Yes' if the the file's name is valid, and returns 'No' otherwise.\n    A file's name is considered to be valid if and only if all the following conditions \n    are met:\n    - There should not be more than three digits ('0'-'9') in the file's name.\n    - The file's name contains exactly one dot '.'\n    - The substring before the dot should not be empty, and it starts with a letter from \n    the latin alphapet ('a'-'z' and 'A'-'Z').\n    - The substring after the dot should be one of these: ['txt', 'exe', 'dll']\n    Examples:\n    file_name_check(\"example.txt\") # => 'Yes'\n    file_name_check(\"1example.dll\") # => 'No' (the name should start with a latin alphapet letter)\n    \"\"\"\n    # Check: exactly one dot\n    if file_name.count('.') != 1:\n        return 'No'\n\n    dot_index = file_name.index('.')\n    name_part = file_name[:dot_index]\n    ext_part = file_name[dot_index + 1:]\n\n    # Check: substring before dot should not be empty and starts with a letter\n    if not name_part or not name_part[0].isalpha():\n        return 'No'\n\n    # Check: substring after dot should be one of the valid extensions\n    if ext_part not in ('txt', 'exe', 'dll'):\n        return 'No'\n\n    # Check: no more than three digits in the file's name\n    digit_count = sum(1 for c in file_name if c.isdigit())\n    if digit_count > 3:\n        return 'No'\n\n    return 'Yes'\n"
+  },
+  {
+   "task_id": "HumanEval/142",
+   "ok": true,
+   "reason": "",
+   "ms": 1341.5,
+   "out_tokens": 79,
+   "finish": "stop",
+   "code_len": 226,
+   "code": "def sum_squares(lst):\n    total = 0\n    for i, n in enumerate(lst):\n        if i % 3 == 0:\n            total += n ** 2\n        elif i % 4 == 0:\n            total += n ** 3\n        else:\n            total += n\n    return total\n"
+  },
+  {
+   "task_id": "HumanEval/143",
+   "ok": true,
+   "reason": "",
+   "ms": 2649.8,
+   "out_tokens": 254,
+   "finish": "stop",
+   "code_len": 957,
+   "code": "def words_in_sentence(sentence):\n    \"\"\"\n    You are given a string representing a sentence,\n    the sentence contains some words separated by a space,\n    and you have to return a string that contains the words from the original sentence,\n    whose lengths are prime numbers,\n    the order of the words in the new string should be the same as the original one.\n\n    Example 1:\n        Input: sentence = \"This is a test\"\n        Output: \"is\"\n\n    Example 2:\n        Input: sentence = \"lets go for swimming\"\n        Output: \"go for\"\n\n    Constraints:\n        * 1 <= len(sentence) <= 100\n        * sentence contains only letters\n    \"\"\"\n    from math import sqrt\n\n    def is_prime(n):\n        if n < 2:\n            return False\n        for i in range(2, int(sqrt(n)) + 1):\n            if n % i == 0:\n                return False\n        return True\n\n    words = sentence.split()\n    result = [w for w in words if is_prime(len(w))]\n    return ' '.join(result)\n"
+  },
+  {
+   "task_id": "HumanEval/144",
+   "ok": true,
+   "reason": "",
+   "ms": 2353.8,
+   "out_tokens": 221,
+   "finish": "stop",
+   "code_len": 776,
+   "code": "def simplify(x, n):\n    \"\"\"Your task is to implement a function that will simplify the expression\n    x * n. The function returns True if x * n evaluates to a whole number and False\n    otherwise. Both x and n, are string representation of a fraction, and have the following format,\n    <numerator>/<denominator> where both numerator and denominator are positive whole numbers.\n\n    You can assume that x, and n are valid fractions, and do not have zero as denominator.\n\n    simplify(\"1/5\", \"5/1\") = True\n    simplify(\"1/6\", \"2/1\") = False\n    simplify(\"7/10\", \"10/2\") = False\n    \"\"\"\n    from fractions import Fraction\n    x1, x2 = x.split('/')\n    n1, n2 = n.split('/')\n    result = Fraction(int(x1), int(x2)) * Fraction(int(n1), int(n2))\n    return result.denominator == 1\n"
+  },
+  {
+   "task_id": "HumanEval/145",
+   "ok": false,
+   "reason": "assert",
+   "ms": 1091.4,
+   "out_tokens": 52,
+   "finish": "stop",
+   "code_len": 166,
+   "code": "def order_by_points(nums):\n    def digit_sum(n):\n        return sum(int(d) for d in str(abs(n)))\n    return sorted(nums, key=lambda x: (digit_sum(x), nums.index(x)))\n"
+  },
+  {
+   "task_id": "HumanEval/146",
+   "ok": true,
+   "reason": "",
+   "ms": 1177.5,
+   "out_tokens": 77,
+   "finish": "stop",
+   "code_len": 209,
+   "code": "def specialFilter(nums):\n    count = 0\n    for num in nums:\n        if num > 10:\n            s = str(num)\n            if int(s[0]) % 2 == 1 and int(s[-1]) % 2 == 1:\n                count += 1\n    return count\n"
+  },
+  {
+   "task_id": "HumanEval/147",
+   "ok": true,
+   "reason": "",
+   "ms": 2016.7,
+   "out_tokens": 153,
+   "finish": "stop",
+   "code_len": 420,
+   "code": "def get_max_triples(n):\n    count = [0, 0, 0]\n    for i in range(1, n + 1):\n        val = i * i - i + 1\n        count[val % 3] += 1\n    \n    # Triples with all three from same remainder group\n    result = 0\n    for r in range(3):\n        result += (count[r] * (count[r] - 1) * (count[r] - 2)) // 6\n    \n    # Triples with one from each remainder group\n    result += count[0] * count[1] * count[2]\n    \n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/148",
+   "ok": true,
+   "reason": "",
+   "ms": 1812.1,
+   "out_tokens": 121,
+   "finish": "stop",
+   "code_len": 336,
+   "code": "def bf(planet1, planet2):\n    planets = [\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\"]\n    if planet1 not in planets or planet2 not in planets:\n        return ()\n    i1, i2 = planets.index(planet1), planets.index(planet2)\n    start, end = min(i1, i2), max(i1, i2)\n    return tuple(planets[start+1:end])\n"
+  },
+  {
+   "task_id": "HumanEval/149",
+   "ok": true,
+   "reason": "",
+   "ms": 1135.5,
+   "out_tokens": 43,
+   "finish": "stop",
+   "code_len": 108,
+   "code": "def sorted_list_sum(lst):\n    return sorted([s for s in lst if len(s) % 2 == 0], key=lambda x: (len(x), x))\n"
+  },
+  {
+   "task_id": "HumanEval/150",
+   "ok": true,
+   "reason": "",
+   "ms": 1346.1,
+   "out_tokens": 97,
+   "finish": "stop",
+   "code_len": 285,
+   "code": "def x_or_y(n, x, y):\n    \"\"\"A simple program which should return the value of x if n is \n    a prime number and should return the value of y otherwise.\"\"\"\n    if n < 2:\n        return y\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return y\n    return x\n"
+  },
+  {
+   "task_id": "HumanEval/151",
+   "ok": true,
+   "reason": "",
+   "ms": 1515.0,
+   "out_tokens": 81,
+   "finish": "stop",
+   "code_len": 279,
+   "code": "def double_the_difference(lst):\n    total = 0\n    for n in lst:\n        if isinstance(n, bool):\n            continue\n        if not isinstance(n, int):\n            continue\n        if n < 0:\n            continue\n        if n % 2 != 0:\n            total += n * n\n    return total\n"
+  },
+  {
+   "task_id": "HumanEval/152",
+   "ok": true,
+   "reason": "",
+   "ms": 934.7,
+   "out_tokens": 31,
+   "finish": "stop",
+   "code_len": 78,
+   "code": "def compare(game,guess):\n    return [abs(g - h) for g, h in zip(game, guess)]\n"
+  },
+  {
+   "task_id": "HumanEval/153",
+   "ok": true,
+   "reason": "",
+   "ms": 1476.4,
+   "out_tokens": 82,
+   "finish": "stop",
+   "code_len": 271,
+   "code": "def Strongest_Extension(class_name, extensions):\n    def strength(ext):\n        cap = sum(1 for c in ext if c.isupper())\n        low = sum(1 for c in ext if c.islower())\n        return cap - low\n\n    best = max(extensions, key=strength)\n    return f\"{class_name}.{best}\"\n"
+  },
+  {
+   "task_id": "HumanEval/154",
+   "ok": true,
+   "reason": "",
+   "ms": 1166.3,
+   "out_tokens": 56,
+   "finish": "stop",
+   "code_len": 167,
+   "code": "def cycpattern_check(a , b):\n    n = len(b)\n    for i in range(n):\n        rotation = b[i:] + b[:i]\n        if rotation in a:\n            return True\n    return False\n"
+  },
+  {
+   "task_id": "HumanEval/155",
+   "ok": true,
+   "reason": "",
+   "ms": 1543.9,
+   "out_tokens": 131,
+   "finish": "stop",
+   "code_len": 386,
+   "code": "def even_odd_count(num):\n    \"\"\"Given an integer. return a tuple that has the number of even and odd digits respectively.\n\n     Example:\n        even_odd_count(-12) ==> (1, 1)\n        even_odd_count(123) ==> (1, 2)\n    \"\"\"\n    even = 0\n    odd = 0\n    for ch in str(abs(num)):\n        if int(ch) % 2 == 0:\n            even += 1\n        else:\n            odd += 1\n    return (even, odd)\n"
+  },
+  {
+   "task_id": "HumanEval/156",
+   "ok": true,
+   "reason": "",
+   "ms": 2966.7,
+   "out_tokens": 260,
+   "finish": "stop",
+   "code_len": 677,
+   "code": "def int_to_mini_roman(number):\n    \"\"\"\n    Given a positive integer, obtain its roman numeral equivalent as a string,\n    and return it in lowercase.\n    Restrictions: 1 <= num <= 1000\n\n    Examples:\n    >>> int_to_mini_roman(19) == 'xix'\n    >>> int_to_mini_roman(152) == 'clii'\n    >>> int_to_mini_roman(426) == 'cdxxvi'\n    \"\"\"\n    values = [\n        (1000, 'm'), (900, 'cm'), (500, 'd'), (400, 'cd'),\n        (100, 'c'), (90, 'xc'), (50, 'l'), (40, 'xl'),\n        (10, 'x'), (9, 'ix'), (5, 'v'), (4, 'iv'),\n        (1, 'i')\n    ]\n    result = ''\n    for val, sym in values:\n        while number >= val:\n            result += sym\n            number -= val\n    return result\n"
+  },
+  {
+   "task_id": "HumanEval/157",
+   "ok": true,
+   "reason": "",
+   "ms": 2257.3,
+   "out_tokens": 197,
+   "finish": "stop",
+   "code_len": 578,
+   "code": "def right_angle_triangle(a, b, c):\n    '''\n    Given the lengths of the three sides of a triangle. Return True if the three\n    sides form a right-angled triangle, False otherwise.\n    A right-angled triangle is a triangle in which one angle is right angle or \n    90 degree.\n    Example:\n    right_angle_triangle(3, 4, 5) == True\n    right_angle_triangle(1, 2, 3) == False\n    '''\n    sides = sorted([a, b, c])\n    # For a right-angled triangle with legs a, b and hypotenuse c:\n    # a^2 + b^2 = c^2  =>  a^2 + b^2 - c^2 = 0\n    return sides[0]**2 + sides[1]**2 == sides[2]**2\n"
+  },
+  {
+   "task_id": "HumanEval/158",
+   "ok": true,
+   "reason": "",
+   "ms": 1437.1,
+   "out_tokens": 141,
+   "finish": "stop",
+   "code_len": 518,
+   "code": "def find_max(words):\n    \"\"\"Write a function that accepts a list of strings.\n    The list contains different words. Return the word with maximum number\n    of unique characters. If multiple strings have maximum number of unique\n    characters, return the one which comes first in lexicographical order.\n\n    find_max([\"name\", \"of\", \"string\"]) == \"string\"\n    find_max([\"name\", \"enam\", \"game\"]) == \"enam\"\n    find_max([\"aaaaaaa\", \"bb\" ,\"cc\"]) == \"aaaaaaa\"\n    \"\"\"\n    return min(words, key=lambda w: (-len(set(w)), w))\n"
+  },
+  {
+   "task_id": "HumanEval/159",
+   "ok": true,
+   "reason": "",
+   "ms": 1003.9,
+   "out_tokens": 42,
+   "finish": "stop",
+   "code_len": 117,
+   "code": "def eat(number, need, remaining):\n    to_eat = min(need, remaining)\n    return [number + to_eat, remaining - to_eat]\n"
+  },
+  {
+   "task_id": "HumanEval/160",
+   "ok": true,
+   "reason": "",
+   "ms": 1026.7,
+   "out_tokens": 60,
+   "finish": "stop",
+   "code_len": 175,
+   "code": "def do_algebra(operator, operand):\n    expr = str(operand[0])\n    for i, op in enumerate(operator):\n        expr += ' ' + op + ' ' + str(operand[i + 1])\n    return eval(expr)\n"
+  },
+  {
+   "task_id": "HumanEval/161",
+   "ok": true,
+   "reason": "",
+   "ms": 1203.9,
+   "out_tokens": 94,
+   "finish": "stop",
+   "code_len": 352,
+   "code": "def solve(s):\n    result = []\n    for ch in s:\n        if ch.isalpha():\n            if ch.islower():\n                result.append(ch.upper())\n            else:\n                result.append(ch.lower())\n        else:\n            result.append(ch)\n    if not any(ch.isalpha() for ch in s):\n        return ''.join(reversed(s))\n    return ''.join(result)\n"
+  },
+  {
+   "task_id": "HumanEval/162",
+   "ok": true,
+   "reason": "",
+   "ms": 1265.4,
+   "out_tokens": 119,
+   "finish": "stop",
+   "code_len": 340,
+   "code": "import hashlib\n\ndef string_to_md5(text):\n    \"\"\"\n    Given a string 'text', return its md5 hash equivalent string.\n    If 'text' is an empty string, return None.\n\n    >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n    \"\"\"\n    if not text:\n        return None\n    return hashlib.md5(text.encode('utf-8')).hexdigest()\n"
+  },
+  {
+   "task_id": "HumanEval/163",
+   "ok": true,
+   "reason": "",
+   "ms": 1638.9,
+   "out_tokens": 160,
+   "finish": "stop",
+   "code_len": 391,
+   "code": "def generate_integers(a, b):\n    \"\"\"\n    Given two positive integers a and b, return the even digits between a\n    and b, in ascending order.\n\n    For example:\n    generate_integers(2, 8) => [2, 4, 6, 8]\n    generate_integers(8, 2) => [2, 4, 6, 8]\n    generate_integers(10, 14) => []\n    \"\"\"\n    if a > b:\n        a, b = b, a\n    return [i for i in range(a, b + 1) if i % 2 == 0 and i < 10]\n"
+  }
+ ]
+}
